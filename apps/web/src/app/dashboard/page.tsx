@@ -2,9 +2,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
+import Link from 'next/link';
 
-type Farm = { id: string; name: string; state: string; sizeHectares: number; farmType: string };
-
+type Farm = {
+  id: string;
+  name: string;
+  state: string;
+  sizeHectares: number;
+  farmType: string;
+  _count?: { plots: number };
+};
 const input = 'w-full border rounded px-3 py-2';
 
 export default function Dashboard() {
@@ -83,11 +90,17 @@ export default function Dashboard() {
       </form>
 
       {farms.length === 0 && <p>No farms yet.</p>}
-      {farms.map((farm) => (
-        <div key={farm.id} className="border rounded p-3 mb-2 bg-white">
+            {farms.map((farm) => (
+        <Link
+          key={farm.id}
+          href={`/farms/${farm.id}`}
+          className="block border rounded p-3 mb-2 bg-white hover:bg-green-50"
+        >
           <p className="font-semibold">{farm.name}</p>
-          <p className="text-sm">{farm.state} · {farm.sizeHectares} ha · {farm.farmType}</p>
-        </div>
+          <p className="text-sm">
+            {farm.state} · {farm.sizeHectares} ha · {farm.farmType} · {farm._count?.plots ?? 0} plots
+          </p>
+        </Link>
       ))}
     </main>
   );
