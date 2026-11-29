@@ -1,0 +1,24 @@
+{
+  "name": "lyephagricai",
+  "private": true,
+  "scripts": {
+    "dev:api": "pnpm --filter api start:dev",
+    "dev:web": "pnpm --filter web dev",
+    "db:migrate": "pnpm --filter @lyeph/database migrate",
+    "db:build": "pnpm --filter @lyeph/database build",
+    "db:generate": "pnpm --filter @lyeph/database generate",
+    "db:seed": "pnpm --filter @lyeph/database seed",
+    "db:studio": "pnpm --filter @lyeph/database studio"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma",
+      "esbuild",
+      "@nestjs/core",
+      "sharp",
+      "unrs-resolver"
+    ]
+  }
+}
