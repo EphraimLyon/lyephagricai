@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { api, num, str } from '@/lib/api';
-import { livestockEmoji, todayISO } from '@/lib/format';
+import { livestockEmoji, money, todayISO } from '@/lib/format';
 import {
   Alert,
   AppShell,
@@ -45,6 +45,8 @@ type Batch = {
   stats: { initialCount: number; current: number; mortality: number; sold: number; mortalityRate: number };
 };
 
+type FinSummary = { income: string; expenses: string; profit: string };
+
 const RECORD_TYPES = ['FEEDING', 'VACCINATION', 'TREATMENT', 'WEIGHT', 'MORTALITY', 'SALE', 'OTHER'];
 const COUNT_TYPES = ['MORTALITY', 'SALE'];
 
@@ -58,33 +60,47 @@ const recordStyle: Record<string, { emoji: string; bg: string }> = {
   OTHER: { emoji: '📝', bg: 'bg-gray-100' },
 };
 
-export default function LivestockBatchPage({ params }: { params: { id: string } }) {
+export default function LivestockBatchPage({ params }: { params: { livestockId: string } }) {
   const router = useRouter();
+  const livestockId = params.livestockId;
   const [batch, setBatch] = useState<Batch | null>(null);
+  const [fin, setFin] = useState<FinSummary | null>(null);
   const [recType, setRecType] = useState('FEEDING');
   const [formKey, setFormKey] = useState(0);
   const [error, setError] = useState('');
 
-  const load = useCallback(async () => {
-    try {
-      setBatch(await api<Batch>(`/livestock/${params.id}`));
-      setError('');
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  }, [params.id]);
+const load = useCallback(async () => {
+  if (!livestockId) {
+    setError('Livestock ID is missing from the URL.');
+    return;
+  }
+
+  try {
+    setBatch(await api<Batch>(`/livestock/${livestockId}`));
+    setError('');
+  } catch (e) {
+    setError((e as Error).message);
+  }
+}, [livestockId]);
 
   useEffect(() => {
     if (!localStorage.getItem('token')) router.push('/login');
     else load();
   }, [load, router]);
 
+  useEffect(() => {
+    if (!batch) return;
+    api<FinSummary>(`/farms/${batch.farm.id}/finance/summary?livestockBatchId=${batch.id}`)
+      .then(setFin)
+      .catch(() => setFin(null));
+  }, [batch?.id, batch?.farm.id]);
+
   async function addRecord(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const needsCount = COUNT_TYPES.includes(recType);
     try {
-      await api(`/livestock/${params.id}/records`, {
+      await api(`/livestock/${livestockId}/records`, {
         method: 'POST',
         body: JSON.stringify({
           type: recType,
@@ -106,7 +122,7 @@ export default function LivestockBatchPage({ params }: { params: { id: string } 
   async function deleteRecord(recordId: string) {
     if (!confirm('Delete this record? Mortality and sales will be added back to the head count.')) return;
     try {
-      await api(`/livestock/${params.id}/records/${recordId}`, { method: 'DELETE' });
+      await api(`/livestock/${params.livestockId}/records/${recordId}`, { method: 'DELETE' });
       load();
     } catch (err) {
       setError((err as Error).message);
@@ -115,7 +131,7 @@ export default function LivestockBatchPage({ params }: { params: { id: string } 
 
   async function changeStatus(status: string) {
     try {
-      await api(`/livestock/${params.id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+      await api(`/livestock/${params.livestockId}`, { method: 'PATCH', body: JSON.stringify({ status }) });
       load();
     } catch (err) {
       setError((err as Error).message);
@@ -125,7 +141,7 @@ export default function LivestockBatchPage({ params }: { params: { id: string } 
   async function deleteBatch() {
     if (!batch || !confirm('Delete this batch and all its records? This cannot be undone.')) return;
     try {
-      await api(`/livestock/${params.id}`, { method: 'DELETE' });
+      await api(`/livestock/${params.livestockId}`, { method: 'DELETE' });
       router.push(`/farms/${batch.farm.id}/livestock`);
     } catch (err) {
       setError((err as Error).message);
@@ -191,7 +207,33 @@ export default function LivestockBatchPage({ params }: { params: { id: string } 
           <Stat label="Sold" value={s.sold} />
         </div>
       </Card>
-
+      {fin && (
+        <>
+          <SectionTitle
+            title="Batch finances"
+            action={
+              <Link
+                href={`/farms/${batch.farm.id}/finance`}
+                className="text-sm font-semibold text-emerald-700 hover:underline"
+              >
+                Open finance →
+              </Link>
+            }
+          />
+          <div className="grid grid-cols-3 gap-3">
+            <Stat label="Income" value={<span className="text-base">{money(fin.income)}</span>} />
+            <Stat label="Expenses" value={<span className="text-base">{money(fin.expenses)}</span>} />
+            <Stat
+              label="Profit"
+              value={
+                <span className={`text-base ${Number(fin.profit) >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>
+                  {money(fin.profit)}
+                </span>
+              }
+            />
+          </div>
+        </>
+      )}
       <SectionTitle title="Add a record" />
       <Card>
         <form key={formKey} onSubmit={addRecord} className="grid gap-4 sm:grid-cols-2">

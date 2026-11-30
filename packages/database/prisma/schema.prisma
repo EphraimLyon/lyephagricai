@@ -215,9 +215,12 @@ model FinanceTransaction {
   date        DateTime
   description String?
   createdAt   DateTime            @default(now())
+    livestockBatchId String?
+  livestockBatch   LivestockBatch? @relation(fields: [livestockBatchId], references: [id], onDelete: SetNull)
 
   @@index([farmId, date])
   @@index([cropCycleId])
+  @@index([livestockBatchId])
 }
 
 // ----------------------------- LIVESTOCK ----------------------------
@@ -261,6 +264,7 @@ model LivestockBatch {
   source       String?
   status       LivestockStatus  @default(ACTIVE)
   records      LivestockRecord[]
+  transactions FinanceTransaction[]
   createdAt    DateTime         @default(now())
   updatedAt    DateTime         @updatedAt
 

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api, num, str } from '@/lib/api';
-import { CATEGORIES, categoryLabel, money, todayISO } from '@/lib/format';
+import { CATEGORIES, categoryLabel, livestockEmoji, money, todayISO } from '@/lib/format';
 import {
   Alert,
   AppShell,
@@ -29,6 +29,7 @@ type Tx = {
   date: string;
   description?: string | null;
   cropCycle?: { id: string; cropName: string } | null;
+  livestockBatch?: { id: string; name: string; type: string } | null;
 };
 type Breakdown = { category: string; amount: string }[];
 type Summary = {
@@ -41,6 +42,39 @@ type Summary = {
 };
 type TxPage = { items: Tx[]; total: number; page: number; pages: number };
 type Cycle = { id: string; cropName: string; status: string; plot: { name: string } };
+type Batch = { id: string; name: string; type: string };
+
+// A scope is '' (whole farm), 'crop:<id>' or 'batch:<id>'.
+function scopeParams(scope: string, params: URLSearchParams) {
+  if (scope.startsWith('crop:')) params.set('cropCycleId', scope.slice(5));
+  if (scope.startsWith('batch:')) params.set('livestockBatchId', scope.slice(6));
+}
+
+function ScopeOptions({ cycles, batches, emptyLabel }: { cycles: Cycle[]; batches: Batch[]; emptyLabel: string }) {
+  return (
+    <>
+      <option value="">{emptyLabel}</option>
+      {cycles.length > 0 && (
+        <optgroup label="Crops">
+          {cycles.map((c) => (
+            <option key={c.id} value={`crop:${c.id}`}>
+              🌱 {c.cropName} · {c.plot.name}
+            </option>
+          ))}
+        </optgroup>
+      )}
+      {batches.length > 0 && (
+        <optgroup label="Livestock">
+          {batches.map((b) => (
+            <option key={b.id} value={`batch:${b.id}`}>
+              {livestockEmoji[b.type] ?? '🐾'} {b.name}
+            </option>
+          ))}
+        </optgroup>
+      )}
+    </>
+  );
+}
 
 export default function FinancePage({ params }: { params: { id: string } }) {
   const router = useRouter();
@@ -48,16 +82,17 @@ export default function FinancePage({ params }: { params: { id: string } }) {
 
   const [farmName, setFarmName] = useState('');
   const [cycles, setCycles] = useState<Cycle[]>([]);
+  const [batches, setBatches] = useState<Batch[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [txPage, setTxPage] = useState<TxPage | null>(null);
-  const [cycleFilter, setCycleFilter] = useState('');
+  const [scope, setScope] = useState('');
   const [typeFilter, setTypeFilter] = useState<'' | TxType>('');
   const [pageNo, setPageNo] = useState(1);
   const [formType, setFormType] = useState<TxType>('EXPENSE');
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState('');
 
-  // Farm name and crop cycles (loaded once)
+  // Farm name, crop cycles and livestock batches (loaded once)
   useEffect(() => {
     if (!localStorage.getItem('token')) {
       router.push('/login');
@@ -66,10 +101,12 @@ export default function FinancePage({ params }: { params: { id: string } }) {
     Promise.all([
       api<{ name: string }>(`/farms/${farmId}`),
       api<Cycle[]>(`/farms/${farmId}/crop-cycles`),
+      api<Batch[]>(`/farms/${farmId}/livestock`),
     ])
-      .then(([farm, c]) => {
+      .then(([farm, c, b]) => {
         setFarmName(farm.name);
         setCycles(c);
+        setBatches(b);
       })
       .catch((e: Error) => setError(e.message));
   }, [farmId, router]);
@@ -77,7 +114,7 @@ export default function FinancePage({ params }: { params: { id: string } }) {
   // Summary and transactions (reload when filters change)
   const load = useCallback(async () => {
     const base = new URLSearchParams();
-    if (cycleFilter) base.set('cropCycleId', cycleFilter);
+    scopeParams(scope, base);
 
     const list = new URLSearchParams(base);
     if (typeFilter) list.set('type', typeFilter);
@@ -95,7 +132,7 @@ export default function FinancePage({ params }: { params: { id: string } }) {
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [farmId, cycleFilter, typeFilter, pageNo]);
+  }, [farmId, scope, typeFilter, pageNo]);
 
   useEffect(() => {
     if (localStorage.getItem('token')) load();
@@ -105,6 +142,7 @@ export default function FinancePage({ params }: { params: { id: string } }) {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
+    const link = String(f.get('link') ?? '');
     try {
       await api(`/farms/${farmId}/transactions`, {
         method: 'POST',
@@ -113,7 +151,8 @@ export default function FinancePage({ params }: { params: { id: string } }) {
           category: str(f.get('category')),
           amount: num(f.get('amount')),
           date: str(f.get('date')),
-          cropCycleId: str(f.get('cropCycleId')),
+          cropCycleId: link.startsWith('crop:') ? link.slice(5) : undefined,
+          livestockBatchId: link.startsWith('batch:') ? link.slice(6) : undefined,
           description: str(f.get('description')),
         }),
       });
@@ -164,23 +203,18 @@ export default function FinancePage({ params }: { params: { id: string } }) {
         </Button>
       </div>
 
-      {/* Filter by crop cycle */}
+      {/* Filter by crop or livestock batch */}
       <div className="mt-6 max-w-xs">
         <Field label="Show figures for">
           <select
-            value={cycleFilter}
+            value={scope}
             onChange={(e) => {
-              setCycleFilter(e.target.value);
+              setScope(e.target.value);
               setPageNo(1);
             }}
             className={inputCls}
           >
-            <option value="">Whole farm</option>
-            {cycles.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.cropName} · {c.plot.name}
-              </option>
-            ))}
+            <ScopeOptions cycles={cycles} batches={batches} emptyLabel="Whole farm" />
           </select>
         </Field>
       </div>
@@ -246,14 +280,9 @@ export default function FinancePage({ params }: { params: { id: string } }) {
             <Field label="Date">
               <input name="date" type="date" required defaultValue={todayISO()} className={inputCls} />
             </Field>
-            <Field label="Crop cycle (optional)">
-              <select name="cropCycleId" className={inputCls} defaultValue="">
-                <option value="">Not linked to a crop</option>
-                {cycles.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.cropName} · {c.plot.name}
-                  </option>
-                ))}
+            <Field label="Link to (optional)">
+              <select name="link" className={inputCls} defaultValue="">
+                <ScopeOptions cycles={cycles} batches={batches} emptyLabel="Not linked to a crop or batch" />
               </select>
             </Field>
             <div className="sm:col-span-2">
@@ -346,6 +375,11 @@ export default function FinancePage({ params }: { params: { id: string } }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="font-semibold text-gray-900">{categoryLabel(t.category)}</p>
                   {t.cropCycle && <Badge>🌱 {t.cropCycle.cropName}</Badge>}
+                  {t.livestockBatch && (
+                    <Badge>
+                      {livestockEmoji[t.livestockBatch.type] ?? '🐾'} {t.livestockBatch.name}
+                    </Badge>
+                  )}
                 </div>
                 <p className="text-sm text-gray-500">
                   {fmtDate(t.date)}

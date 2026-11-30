@@ -41,13 +41,12 @@ export class FinanceController {
   ) {
     return this.finance.remove(req.user.id, farmId, id);
   }
-
   @Get('finance/summary')
   summary(
     @Req() req: any,
     @Param('farmId', ParseUUIDPipe) farmId: string,
     @Query() q: SummaryQuery,
   ) {
-    return this.finance.summary(req.user.id, farmId, q.cropCycleId);
+    return this.finance.summary(req.user.id, farmId, q);
   }
 }

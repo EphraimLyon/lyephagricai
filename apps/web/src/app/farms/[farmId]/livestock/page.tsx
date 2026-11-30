@@ -31,9 +31,9 @@ type Batch = {
   stats: { initialCount: number; current: number; mortality: number; sold: number; mortalityRate: number };
 };
 
-export default function LivestockListPage({ params }: { params: { id: string } }) {
+export default function LivestockListPage({ params }: { params: { farmId: string } }) {
   const router = useRouter();
-  const farmId = params.id;
+  const farmId = params.farmId;
   const [farmName, setFarmName] = useState('');
   const [batches, setBatches] = useState<Batch[] | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -164,7 +164,7 @@ export default function LivestockListPage({ params }: { params: { id: string } }
           {batches.map((b) => (
             <Link
               key={b.id}
-              href={`/livestock/${b.id}`}
+              href={`/farms/${farmId}/livestock/${b.id}`}
               className="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
             >
               <div className="flex items-start justify-between gap-2">
