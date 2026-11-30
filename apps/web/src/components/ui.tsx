@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 
 /* ---------- helpers ---------- */
 export const inputCls =
@@ -68,6 +68,22 @@ export function Logo({ light = false }: { light?: boolean }) {
 /* ---------- layout ---------- */
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
+  const [roles, setRoles] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const user = JSON.parse(localStorage.getItem('user') ?? 'null');
+      if (Array.isArray(user?.roles)) setRoles(user.roles);
+    } catch {}
+  }, []);
+
+  const isFarmer = roles.includes('FARMER');
+  const links = [
+    ...(isFarmer ? [{ href: '/dashboard', label: 'My farms' }] : []),
+    { href: '/marketplace', label: 'Marketplace' },
+    ...(isFarmer ? [{ href: '/marketplace/my-listings', label: 'My listings' }] : []),
+    { href: '/marketplace/requests', label: 'Orders' },
+  ];
 
   function logout() {
     localStorage.removeItem('token');
@@ -78,20 +94,23 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-20 border-b border-emerald-100 bg-white/80 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <Link href="/dashboard">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+          <Link href={isFarmer ? '/dashboard' : '/marketplace'} className="shrink-0">
             <Logo />
           </Link>
-          <nav className="flex items-center gap-1">
-            <Link
-              href="/dashboard"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-emerald-50 hover:text-emerald-800"
-            >
-              My farms
-            </Link>
+          <nav className="flex items-center gap-1 overflow-x-auto">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-emerald-50 hover:text-emerald-800"
+              >
+                {l.label}
+              </Link>
+            ))}
             <button
               onClick={logout}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-red-50 hover:text-red-700"
+              className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-red-50 hover:text-red-700"
             >
               Log out
             </button>

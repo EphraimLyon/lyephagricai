@@ -51,4 +51,6 @@ export const livestockEmoji: Record<string, string> = {
 
 // 'OTHER_EXPENSE' becomes 'Other expense'
 export const titleCase = (s: string) =>
-  s.charAt(0) + s.slice(1).toLowerCase().replace(/_/g, ' ');
+  s.charAt(0) + s.slice(1).toLowerCase().replace(/_/g, ' ');\
+
+export const LISTING_UNITS = ['kg', 'bag', 'tonne', 'crate', 'basket', 'bunch', 'piece', 'litre'] as const;

@@ -2,6 +2,7 @@
 export {
   CATEGORIES_BY_TYPE as CATEGORIES,
   LIVESTOCK_TYPES,
+  LISTING_UNITS,
   livestockEmoji,
   titleCase as categoryLabel,
 } from '@lyeph/shared';

@@ -74,6 +74,8 @@ model User {
   farms         Farm[]
   emailVerificationTokens EmailVerificationToken[]
   passwordResetTokens PasswordResetToken[]
+   listings         Listing[]         @relation("SellerListings")
+  purchaseRequests PurchaseRequest[] @relation("BuyerRequests") 
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 }
@@ -112,6 +114,7 @@ model Farm {
   plots        FarmPlot[]
   transactions FinanceTransaction[]
   livestockBatches LivestockBatch[]
+  listings Listing[]
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
@@ -298,4 +301,61 @@ model PasswordResetToken {
   createdAt DateTime @default(now())
 
   @@index([userId])
+}
+
+// ----------------------------- MARKETPLACE --------------------------
+
+enum ListingStatus {
+  ACTIVE
+  SOLD_OUT
+  CLOSED
+}
+
+enum PurchaseRequestStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  CANCELLED
+}
+
+model Listing {
+  id                String            @id @default(uuid())
+  sellerId          String
+  seller            User              @relation("SellerListings", fields: [sellerId], references: [id], onDelete: Cascade)
+  farmId            String?
+  farm              Farm?             @relation(fields: [farmId], references: [id], onDelete: SetNull)
+  cropName          String
+  description       String?
+  unit              String
+  quantity          Decimal           @db.Decimal(12, 2)
+  availableQuantity Decimal           @db.Decimal(12, 2)
+  pricePerUnit      Decimal           @db.Decimal(14, 2)
+  state             String
+  lga               String?
+  status            ListingStatus     @default(ACTIVE)
+  requests          PurchaseRequest[]
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([status, state])
+  @@index([sellerId])
+}
+
+model PurchaseRequest {
+  id          String                @id @default(uuid())
+  listingId   String
+  listing     Listing               @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  buyerId     String
+  buyer       User                  @relation("BuyerRequests", fields: [buyerId], references: [id], onDelete: Cascade)
+  quantity    Decimal               @db.Decimal(12, 2)
+  unitPrice   Decimal               @db.Decimal(14, 2)
+  totalAmount Decimal               @db.Decimal(16, 2)
+  message     String?
+  status      PurchaseRequestStatus @default(PENDING)
+  respondedAt DateTime?
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+
+  @@index([listingId])
+  @@index([buyerId])
 }
