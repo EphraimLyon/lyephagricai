@@ -28,3 +28,16 @@ export const CATEGORIES = {
   ],
   INCOME: ['CROP_SALES', 'LIVESTOCK_SALES', 'OTHER_INCOME'],
 } as const;
+
+export const LIVESTOCK_TYPES = ['POULTRY', 'CATTLE', 'GOAT', 'SHEEP', 'PIG', 'FISH', 'RABBIT', 'OTHER'] as const;
+
+export const livestockEmoji: Record<string, string> = {
+  POULTRY: '🐔',
+  CATTLE: '🐄',
+  GOAT: '🐐',
+  SHEEP: '🐑',
+  PIG: '🐖',
+  FISH: '🐟',
+  RABBIT: '🐇',
+  OTHER: '🐾',
+};

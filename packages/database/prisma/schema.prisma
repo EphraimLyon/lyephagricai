@@ -110,6 +110,7 @@ model Farm {
   longitude    Float?
   plots        FarmPlot[]
   transactions FinanceTransaction[]
+  livestockBatches LivestockBatch[]
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
@@ -217,4 +218,66 @@ model FinanceTransaction {
 
   @@index([farmId, date])
   @@index([cropCycleId])
+}
+
+// ----------------------------- LIVESTOCK ----------------------------
+
+enum LivestockType {
+  POULTRY
+  CATTLE
+  GOAT
+  SHEEP
+  PIG
+  FISH
+  RABBIT
+  OTHER
+}
+
+enum LivestockStatus {
+  ACTIVE
+  SOLD
+  CLOSED
+}
+
+enum LivestockRecordType {
+  VACCINATION
+  TREATMENT
+  FEEDING
+  WEIGHT
+  MORTALITY
+  SALE
+  OTHER
+}
+
+model LivestockBatch {
+  id           String           @id @default(uuid())
+  farmId       String
+  farm         Farm             @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  name         String
+  type         LivestockType
+  breed        String?
+  initialCount Int
+  acquiredDate DateTime
+  source       String?
+  status       LivestockStatus  @default(ACTIVE)
+  records      LivestockRecord[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([farmId])
+}
+
+model LivestockRecord {
+  id        String              @id @default(uuid())
+  batchId   String
+  batch     LivestockBatch      @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  type      LivestockRecordType
+  date      DateTime
+  count     Int?
+  quantity  Float?
+  unit      String?
+  notes     String?
+  createdAt DateTime            @default(now())
+
+  @@index([batchId, date])
 }

@@ -166,6 +166,12 @@ export default function FarmPage({ params }: { params: { id: string } }) {
               >
                 💰 Finance
               </Link>
+                            <Link
+                href={`/farms/${farm.id}/livestock`}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50"
+              >
+                🐄 Livestock
+              </Link>
               <Button variant="secondary" onClick={() => setEditing((v) => !v)}>
                 <PencilIcon /> {editing ? 'Cancel' : 'Edit'}
               </Button>
