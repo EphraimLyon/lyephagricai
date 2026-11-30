@@ -1,7 +1,8 @@
 import { LivestockRecordType as R } from '@lyeph/database';
+import { COUNT_RECORD_TYPES } from '@lyeph/shared';
 
 // Record types that remove animals from the batch.
-export const REMOVAL_TYPES: R[] = [R.MORTALITY, R.SALE];
+export const REMOVAL_TYPES: R[] = [...COUNT_RECORD_TYPES];
 
 export interface RemovalTotal {
   type: R;

@@ -9,7 +9,7 @@ import { MailModule } from './mail/mail.module';
 import { FarmsModule } from './farms/farms.module';
 import { FinanceModule } from './finance/finance.module';
 import { LivestockModule } from './livestock/livestock.module';
-
+import { DashboardModule } from './dashboard/dashboard.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -21,6 +21,7 @@ import { LivestockModule } from './livestock/livestock.module';
     CropsModule,
     FinanceModule,
     LivestockModule,
+    DashboardModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
