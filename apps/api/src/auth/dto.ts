@@ -1,4 +1,4 @@
-import { IsArray, IsEmail, IsEnum, IsOptional, IsString, MinLength } from 'class-validator';
+import { IsArray, IsEmail, IsEnum, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 import { RoleCode } from '@lyeph/database';
 
 export class RegisterDto {
@@ -21,4 +21,13 @@ export class VerifyEmailDto {
 
 export class ResendVerificationDto {
   @IsEmail() email: string;
+}
+
+export class ForgotPasswordDto {
+  @IsEmail() email: string;
+}
+
+export class ResetPasswordDto {
+  @IsString() token: string;
+  @MinLength(8) @MaxLength(72) password: string; // bcrypt ignores anything past 72 bytes
 }

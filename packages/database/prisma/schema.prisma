@@ -73,6 +73,7 @@ model User {
   roles         UserRole[]
   farms         Farm[]
   emailVerificationTokens EmailVerificationToken[]
+  passwordResetTokens PasswordResetToken[]
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 }
@@ -284,4 +285,17 @@ model LivestockRecord {
   createdAt DateTime            @default(now())
 
   @@index([batchId, date])
+}
+
+// -------------------------- PASSWORD RESET --------------------------
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
 }

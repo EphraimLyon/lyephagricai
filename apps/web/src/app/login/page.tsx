@@ -7,7 +7,9 @@ import { Alert, AuthLayout, Button, Field, inputCls } from '@/components/ui';
 
 function Login() {
   const router = useRouter();
-  const verified = useSearchParams().get('verified') === '1';
+  const params = useSearchParams();
+  const verified = params.get('verified') === '1';
+  const reset = params.get('reset') === '1';
   const [identifier, setIdentifier] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -55,6 +57,8 @@ function Login() {
     }
   }
 
+  const success = 'mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800';
+
   return (
     <AuthLayout
       title="Welcome back"
@@ -68,16 +72,9 @@ function Login() {
         </>
       }
     >
-      {verified && !error && (
-        <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          Your email is verified. You can now log in.
-        </div>
-      )}
-      {notice && (
-        <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          {notice}
-        </div>
-      )}
+      {verified && !error && <div className={success}>Your email is verified. You can now log in.</div>}
+      {reset && !error && <div className={success}>Your password was changed. Log in with the new one.</div>}
+      {notice && <div className={success}>{notice}</div>}
       {error && <Alert>{error}</Alert>}
 
       <form onSubmit={onSubmit} className="space-y-4">
@@ -102,6 +99,11 @@ function Login() {
             className={inputCls}
           />
         </Field>
+        <div className="text-right">
+          <Link href="/forgot-password" className="text-sm font-semibold text-emerald-700 hover:underline">
+            Forgot password?
+          </Link>
+        </div>
         <Button disabled={loading} className="w-full">
           {loading ? 'Logging in...' : 'Log in'}
         </Button>

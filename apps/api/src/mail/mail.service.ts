@@ -53,4 +53,32 @@ export class MailService {
         </div>`,
     });
   }
+
+    async sendPasswordResetEmail(to: string, firstName: string, link: string) {
+    if (!this.transporter) {
+      this.logger.warn(`SMTP is not configured. Password reset link for ${to}:\n${link}`);
+      return;
+    }
+
+    const name = escapeHtml(firstName);
+    await this.transporter.sendMail({
+      from: this.from,
+      to,
+      subject: 'Reset your LyephAgricAI password',
+      text: `Hi ${firstName},\n\nWe received a request to reset your password. Use this link to choose a new one:\n${link}\n\nThis link expires in 1 hour. If you did not ask for this, you can ignore this email and your password will stay the same.`,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#111827">
+          <h2 style="color:#059669;margin:0 0 16px">LyephAgricAI</h2>
+          <p>Hi ${name},</p>
+          <p>We received a request to reset your password. Click the button below to choose a new one.</p>
+          <p style="margin:28px 0">
+            <a href="${link}" style="background:#059669;color:#ffffff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:bold">
+              Reset my password
+            </a>
+          </p>
+          <p style="font-size:13px;color:#6b7280">If the button does not work, copy this link into your browser:<br>${link}</p>
+          <p style="font-size:13px;color:#6b7280">This link expires in 1 hour. If you did not ask for this, ignore this email and your password will stay the same.</p>
+        </div>`,
+    });
+  }
 }
