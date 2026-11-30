@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 body {
-  background: #f0fdf4;
-  color: #1f2937;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 45%);
+  color: #111827;
 }

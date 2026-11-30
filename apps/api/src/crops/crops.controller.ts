@@ -15,6 +15,11 @@ import { CropsService } from './crops.service';
 export class CropsController {
   constructor(private crops: CropsService) {}
 
+    @Get('farms/:farmId/crop-cycles')
+  listByFarm(@Req() req: any, @Param('farmId') farmId: string) {
+    return this.crops.listByFarm(req.user.id, farmId);
+  }
+
   @Get('plots/:plotId/crop-cycles')
   list(@Req() req: any, @Param('plotId') plotId: string) {
     return this.crops.list(req.user.id, plotId);

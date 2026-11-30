@@ -5,7 +5,9 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { CropsModule } from './crops/crops.module';
+import { MailModule } from './mail/mail.module';
 import { FarmsModule } from './farms/farms.module';
+import { FinanceModule } from './finance/finance.module';
 
 @Module({
   imports: [
@@ -13,8 +15,10 @@ import { FarmsModule } from './farms/farms.module';
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 60 }]),
     PrismaModule,
     AuthModule,
-    
+    MailModule,
     FarmsModule,
+    CropsModule,
+    FinanceModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

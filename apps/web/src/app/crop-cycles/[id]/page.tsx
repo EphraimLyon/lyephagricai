@@ -1,8 +1,24 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { api, num, str } from '@/lib/api';
+import {
+  Alert,
+  AppShell,
+  Badge,
+  Breadcrumb,
+  Button,
+  Card,
+  EmptyState,
+  Field,
+  SectionTitle,
+  Spinner,
+  Stat,
+  TrashIcon,
+  fmtDate,
+  inputCls,
+  titleCase,
+} from '@/components/ui';
 
 type CropRecord = {
   id: string;
@@ -27,8 +43,13 @@ type Cycle = {
   records: CropRecord[];
 };
 
-const input = 'w-full border rounded px-3 py-2';
-const d = (v?: string | null) => (v ? new Date(v).toLocaleDateString() : '—');
+const recordStyle: Record<string, { emoji: string; bg: string }> = {
+  FERTILISER: { emoji: '🧪', bg: 'bg-violet-50' },
+  IRRIGATION: { emoji: '💧', bg: 'bg-sky-50' },
+  PEST_DISEASE: { emoji: '🐛', bg: 'bg-red-50' },
+  HARVEST: { emoji: '🌾', bg: 'bg-amber-50' },
+  OTHER: { emoji: '📝', bg: 'bg-gray-100' },
+};
 
 export default function CropCyclePage({ params }: { params: { id: string } }) {
   const router = useRouter();
@@ -110,100 +131,154 @@ export default function CropCyclePage({ params }: { params: { id: string } }) {
   }
 
   if (!cycle) {
-    return (
-      <main className="max-w-2xl mx-auto p-4">
-        {error ? <p className="text-red-600">{error}</p> : <p>Loading...</p>}
-      </main>
-    );
+    return <AppShell>{error ? <Alert>{error}</Alert> : <Spinner />}</AppShell>;
   }
 
+  const farm = cycle.plot.farm;
+
   return (
-    <main className="max-w-2xl mx-auto p-4">
-      <Link href={`/farms/${cycle.plot.farm.id}/plots/${cycle.plotId}`} className="text-sm underline">
-        ← Back to {cycle.plot.name}
-      </Link>
+    <AppShell>
+      <Breadcrumb
+        items={[
+          { label: 'My farms', href: '/dashboard' },
+          { label: farm.name, href: `/farms/${farm.id}` },
+          { label: cycle.plot.name, href: `/farms/${farm.id}/plots/${cycle.plotId}` },
+          { label: cycle.cropName },
+        ]}
+      />
+      {error && <Alert>{error}</Alert>}
 
-      {error && <p className="text-red-600 text-sm my-3">{error}</p>}
+      <Card>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-3">
+              <h1 className="text-2xl font-bold text-gray-900">{cycle.cropName}</h1>
+              <Badge tone={cycle.status}>{titleCase(cycle.status)}</Badge>
+            </div>
+            <p className="mt-1 text-sm text-gray-500">
+              {cycle.variety ? `${cycle.variety} · ` : ''}
+              {farm.name} · {cycle.plot.name}
+            </p>
+          </div>
+          <Button variant="danger" onClick={deleteCycle}>
+            <TrashIcon /> Delete
+          </Button>
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Stat label="Planted" value={<span className="text-base">{fmtDate(cycle.plantingDate)}</span>} />
+          <Stat label="Expected harvest" value={<span className="text-base">{fmtDate(cycle.expectedHarvestDate)}</span>} />
+          <Stat label="Harvested" value={<span className="text-base">{fmtDate(cycle.actualHarvestDate)}</span>} />
+          <Stat
+            label="Yield"
+            value={
+              <span className="text-base">
+                {cycle.yieldQuantity != null ? `${cycle.yieldQuantity} ${cycle.yieldUnit ?? ''}` : '—'}
+              </span>
+            }
+          />
+        </div>
+      </Card>
 
-      <div className="bg-white border rounded p-4 my-4">
-        <h1 className="text-2xl font-bold">
-          {cycle.cropName}{cycle.variety ? ` (${cycle.variety})` : ''}
-        </h1>
-        <p className="text-sm mt-1">
-          {cycle.plot.farm.name} · {cycle.plot.name} · {cycle.status}
-        </p>
-        <p className="text-sm">
-          Planted {d(cycle.plantingDate)} · Expected harvest {d(cycle.expectedHarvestDate)}
-        </p>
-        {cycle.status === 'HARVESTED' && (
-          <p className="text-sm">
-            Harvested {d(cycle.actualHarvestDate)}
-            {cycle.yieldQuantity != null ? ` · Yield ${cycle.yieldQuantity} ${cycle.yieldUnit ?? ''}` : ''}
-          </p>
-        )}
-        <button onClick={deleteCycle} className="text-sm underline text-red-600 mt-2">
-          Delete cycle
-        </button>
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <Card>
+          <h2 className="mb-4 text-lg font-bold text-gray-900">Update status / harvest</h2>
+          <form key={cycle.id + cycle.status} onSubmit={updateStatus} className="space-y-4">
+            <Field label="Status">
+              <select name="status" defaultValue={cycle.status} className={inputCls}>
+                <option value="PLANNED">Planned</option>
+                <option value="GROWING">Growing</option>
+                <option value="HARVESTED">Harvested</option>
+                <option value="FAILED">Failed</option>
+              </select>
+            </Field>
+            <Field label="Harvest date (if harvested)">
+              <input name="actualHarvestDate" type="date" className={inputCls} />
+            </Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Yield amount">
+                <input name="yieldQuantity" type="number" step="0.01" min="0" className={inputCls} />
+              </Field>
+              <Field label="Unit">
+                <input name="yieldUnit" placeholder="kg, bags, tonnes" className={inputCls} />
+              </Field>
+            </div>
+            <Button>Update</Button>
+          </form>
+        </Card>
+
+        <Card>
+          <h2 className="mb-4 text-lg font-bold text-gray-900">Add a record</h2>
+          <form onSubmit={addRecord} className="space-y-4">
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Type">
+                <select name="type" defaultValue="FERTILISER" className={inputCls}>
+                  <option value="FERTILISER">Fertiliser</option>
+                  <option value="IRRIGATION">Irrigation</option>
+                  <option value="PEST_DISEASE">Pest / disease</option>
+                  <option value="HARVEST">Harvest</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </Field>
+              <Field label="Date">
+                <input name="date" type="date" required className={inputCls} />
+              </Field>
+            </div>
+            <Field label="Notes">
+              <input name="notes" placeholder="e.g. NPK 15-15-15" className={inputCls} />
+            </Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Quantity">
+                <input name="quantity" type="number" step="0.01" min="0" className={inputCls} />
+              </Field>
+              <Field label="Unit">
+                <input name="unit" placeholder="kg, litres" className={inputCls} />
+              </Field>
+            </div>
+            <Button>Save record</Button>
+          </form>
+        </Card>
       </div>
 
-      <h2 className="text-xl font-semibold mb-2">Update status / harvest</h2>
-      <form
-        key={cycle.id + cycle.status}
-        onSubmit={updateStatus}
-        className="space-y-2 bg-white border rounded p-3 mb-6"
-      >
-        <select name="status" defaultValue={cycle.status} className={input}>
-          <option value="PLANNED">Planned</option>
-          <option value="GROWING">Growing</option>
-          <option value="HARVESTED">Harvested</option>
-          <option value="FAILED">Failed</option>
-        </select>
-        <label className="block text-sm">
-          Harvest date (if harvested)
-          <input name="actualHarvestDate" type="date" className={input} />
-        </label>
-        <div className="flex gap-2">
-          <input name="yieldQuantity" type="number" step="0.01" placeholder="Yield amount" className={input} />
-          <input name="yieldUnit" placeholder="Unit (kg, bags, tonnes)" className={input} />
+      <SectionTitle title="Activity timeline" />
+      {cycle.records.length === 0 ? (
+        <EmptyState
+          emoji="📋"
+          title="No records yet"
+          text="Log fertiliser, irrigation, pests and harvests to build a history for this crop."
+        />
+      ) : (
+        <div className="space-y-3">
+          {cycle.records.map((r) => {
+            const style = recordStyle[r.type] ?? recordStyle.OTHER;
+            return (
+              <div key={r.id} className="flex items-start gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl ${style.bg}`}>
+                  {style.emoji}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-semibold text-gray-900">{titleCase(r.type).replace(' disease', ' / disease')}</p>
+                    <span className="text-xs text-gray-500">{fmtDate(r.date)}</span>
+                  </div>
+                  {r.quantity != null && (
+                    <p className="text-sm text-gray-600">
+                      {r.quantity} {r.unit ?? ''}
+                    </p>
+                  )}
+                  {r.notes && <p className="mt-1 text-sm text-gray-500">{r.notes}</p>}
+                </div>
+                <button
+                  onClick={() => deleteRecord(r.id)}
+                  aria-label="Delete record"
+                  className="rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+                >
+                  <TrashIcon />
+                </button>
+              </div>
+            );
+          })}
         </div>
-        <button className="bg-green-700 text-white px-4 py-2 rounded">Update</button>
-      </form>
-
-      <h2 className="text-xl font-semibold mb-2">Add a record</h2>
-      <form onSubmit={addRecord} className="space-y-2 bg-white border rounded p-3 mb-6">
-        <select name="type" className={input} defaultValue="FERTILISER">
-          <option value="FERTILISER">Fertiliser application</option>
-          <option value="IRRIGATION">Irrigation</option>
-          <option value="PEST_DISEASE">Pest / disease</option>
-          <option value="HARVEST">Harvest</option>
-          <option value="OTHER">Other</option>
-        </select>
-        <input name="date" type="date" required className={input} />
-        <input name="notes" placeholder="Notes (e.g. NPK 15-15-15)" className={input} />
-        <div className="flex gap-2">
-          <input name="quantity" type="number" step="0.01" placeholder="Quantity" className={input} />
-          <input name="unit" placeholder="Unit" className={input} />
-        </div>
-        <button className="bg-green-700 text-white px-4 py-2 rounded">Save record</button>
-      </form>
-
-      <h2 className="text-xl font-semibold mb-2">Records</h2>
-      {cycle.records.length === 0 && <p>No records yet.</p>}
-      {cycle.records.map((r) => (
-        <div key={r.id} className="bg-white border rounded p-3 mb-2 flex justify-between">
-          <div>
-            <p className="font-semibold">{r.type.replace('_', ' / ')}</p>
-            <p className="text-sm">
-              {d(r.date)}
-              {r.quantity != null ? ` · ${r.quantity} ${r.unit ?? ''}` : ''}
-            </p>
-            {r.notes && <p className="text-sm">{r.notes}</p>}
-          </div>
-          <button onClick={() => deleteRecord(r.id)} className="text-sm underline text-red-600">
-            Delete
-          </button>
-        </div>
-      ))}
-    </main>
+      )}
+    </AppShell>
   );
 }

@@ -1,42 +1,129 @@
 'use client';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { api } from '@/lib/api';
+import { Alert, AuthLayout, Button, Field, inputCls } from '@/components/ui';
 
-const input = 'w-full border rounded px-3 py-2';
-
-export default function LoginPage() {
+function Login() {
   const router = useRouter();
+  const verified = useSearchParams().get('verified') === '1';
+  const [identifier, setIdentifier] = useState('');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [needsVerify, setNeedsVerify] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    setLoading(true);
+    setError('');
+    setNotice('');
+    setNeedsVerify(false);
     try {
-      const res = await api<{ accessToken: string }>('/auth/login', {
+      const res = await api<{ accessToken: string; user: unknown }>('/auth/login', {
         method: 'POST',
         body: JSON.stringify({ identifier: f.get('identifier'), password: f.get('password') }),
       });
       localStorage.setItem('token', res.accessToken);
+      localStorage.setItem('user', JSON.stringify(res.user));
       router.push('/dashboard');
+    } catch (err) {
+      const msg = (err as Error).message;
+      setError(msg);
+      setNeedsVerify(msg.toLowerCase().includes('verify your email'));
+      setLoading(false);
+    }
+  }
+
+  async function resend() {
+    setNotice('');
+    if (!identifier.includes('@')) {
+      setError('Enter your email address in the first field, then try again.');
+      return;
+    }
+    try {
+      const res = await api<{ message: string }>('/auth/resend-verification', {
+        method: 'POST',
+        body: JSON.stringify({ email: identifier.trim() }),
+      });
+      setError('');
+      setNotice(res.message);
     } catch (err) {
       setError((err as Error).message);
     }
   }
 
   return (
-    <main className="max-w-md mx-auto p-4">
-      <h1 className="text-2xl font-bold mb-4">Login</h1>
-      <form onSubmit={onSubmit} className="space-y-3">
-        <input name="identifier" placeholder="Email or phone" required className={input} />
-        <input name="password" type="password" placeholder="Password" required className={input} />
-        {error && <p className="text-red-600 text-sm">{error}</p>}
-        <button className="w-full bg-green-700 text-white py-2 rounded">Login</button>
+    <AuthLayout
+      title="Welcome back"
+      subtitle="Log in to manage your farms."
+      footer={
+        <>
+          New to LyephAgricAI?{' '}
+          <Link href="/register" className="font-semibold text-emerald-700 hover:underline">
+            Create an account
+          </Link>
+        </>
+      }
+    >
+      {verified && !error && (
+        <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          Your email is verified. You can now log in.
+        </div>
+      )}
+      {notice && (
+        <div className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          {notice}
+        </div>
+      )}
+      {error && <Alert>{error}</Alert>}
+
+      <form onSubmit={onSubmit} className="space-y-4">
+        <Field label="Email or phone number">
+          <input
+            name="identifier"
+            required
+            autoComplete="username"
+            placeholder="you@example.com"
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            className={inputCls}
+          />
+        </Field>
+        <Field label="Password">
+          <input
+            name="password"
+            type="password"
+            required
+            autoComplete="current-password"
+            placeholder="••••••••"
+            className={inputCls}
+          />
+        </Field>
+        <Button disabled={loading} className="w-full">
+          {loading ? 'Logging in...' : 'Log in'}
+        </Button>
       </form>
-      <p className="mt-3 text-sm">
-        New here? <Link href="/register" className="underline">Create an account</Link>
-      </p>
-    </main>
+
+      {needsVerify && (
+        <button
+          type="button"
+          onClick={resend}
+          className="mt-4 w-full text-center text-sm font-semibold text-emerald-700 hover:underline"
+        >
+          Resend verification email
+        </button>
+      )}
+    </AuthLayout>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <Login />
+    </Suspense>
   );
 }

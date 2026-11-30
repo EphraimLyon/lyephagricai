@@ -30,6 +30,19 @@ export class CropsService {
     });
   }
 
+    async listByFarm(ownerId: string, farmId: string) {
+    return this.prisma.cropCycle.findMany({
+      where: { plot: { farmId, farm: { ownerId } } },
+      orderBy: { plantingDate: 'desc' },
+      select: {
+        id: true,
+        cropName: true,
+        status: true,
+        plot: { select: { name: true } },
+      },
+    });
+  }
+
   async create(ownerId: string, plotId: string, dto: CreateCropCycleDto) {
     await this.assertPlot(ownerId, plotId);
     return this.prisma.cropCycle.create({

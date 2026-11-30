@@ -8,6 +8,8 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+// ------------------------------ ENUMS ------------------------------
+
 enum RoleCode {
   FARMER
   BUYER
@@ -41,6 +43,23 @@ enum Ownership {
   COMMUNAL
 }
 
+enum CropCycleStatus {
+  PLANNED
+  GROWING
+  HARVESTED
+  FAILED
+}
+
+enum CropRecordType {
+  FERTILISER
+  IRRIGATION
+  PEST_DISEASE
+  HARVEST
+  OTHER
+}
+
+// --------------------------- USERS & ROLES --------------------------
+
 model User {
   id            String     @id @default(uuid())
   email         String?    @unique
@@ -53,6 +72,7 @@ model User {
   status        UserStatus @default(ACTIVE)
   roles         UserRole[]
   farms         Farm[]
+  emailVerificationTokens EmailVerificationToken[]
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 }
@@ -73,6 +93,8 @@ model UserRole {
   @@id([userId, roleId])
 }
 
+// ---------------------------- FARMS & PLOTS -------------------------
+
 model Farm {
   id           String     @id @default(uuid())
   ownerId      String
@@ -87,6 +109,7 @@ model Farm {
   latitude     Float?
   longitude    Float?
   plots        FarmPlot[]
+  transactions FinanceTransaction[]
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
@@ -95,16 +118,103 @@ model Farm {
 }
 
 model FarmPlot {
-  id           String  @id @default(uuid())
+  id           String      @id @default(uuid())
   farmId       String
-  farm         Farm    @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  farm         Farm        @relation(fields: [farmId], references: [id], onDelete: Cascade)
   name         String
   sizeHectares Float
   soilType     String?
   irrigation   String?
+  cropCycles   CropCycle[]
 
   @@index([farmId])
+}
 
+// ------------------------ CROP CYCLES & RECORDS ---------------------
 
+model CropCycle {
+  id                  String          @id @default(uuid())
+  plotId              String
+  plot                FarmPlot        @relation(fields: [plotId], references: [id], onDelete: Cascade)
+  cropName            String
+  variety             String?
+  plantingDate        DateTime
+  expectedHarvestDate DateTime?
+  actualHarvestDate   DateTime?
+  status              CropCycleStatus @default(GROWING)
+  yieldQuantity       Float?
+  yieldUnit           String?
+  records             CropRecord[]
+  transactions FinanceTransaction[]
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
 
+  @@index([plotId])
+}
+
+model CropRecord {
+  id        String         @id @default(uuid())
+  cycleId   String
+  cycle     CropCycle      @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  type      CropRecordType
+  date      DateTime
+  notes     String?
+  quantity  Float?
+  unit      String?
+  createdAt DateTime       @default(now())
+
+  @@index([cycleId])
+}
+  // ------------------------ EMAIL VERIFICATION ------------------------
+
+model EmailVerificationToken {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// ------------------------------ FINANCE -----------------------------
+
+enum TransactionType {
+  EXPENSE
+  INCOME
+}
+
+enum TransactionCategory {
+  SEEDS
+  FERTILISER
+  PESTICIDE
+  LABOUR
+  EQUIPMENT
+  FUEL
+  IRRIGATION
+  TRANSPORT
+  FEED
+  VETERINARY
+  OTHER_EXPENSE
+  CROP_SALES
+  LIVESTOCK_SALES
+  OTHER_INCOME
+}
+
+model FinanceTransaction {
+  id          String              @id @default(uuid())
+  farmId      String
+  farm        Farm                @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  cropCycleId String?
+  cropCycle   CropCycle?          @relation(fields: [cropCycleId], references: [id], onDelete: SetNull)
+  type        TransactionType
+  category    TransactionCategory
+  amount      Decimal             @db.Decimal(14, 2)
+  date        DateTime
+  description String?
+  createdAt   DateTime            @default(now())
+
+  @@index([farmId, date])
+  @@index([cropCycleId])
 }
