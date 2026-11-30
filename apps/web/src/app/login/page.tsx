@@ -30,7 +30,8 @@ function Login() {
       });
       localStorage.setItem('token', res.accessToken);
       localStorage.setItem('user', JSON.stringify(res.user));
-      router.push('/dashboard');
+            const roles = (res.user as { roles?: string[] }).roles ?? [];
+      router.push(roles.includes('FARMER') ? '/dashboard' : '/marketplace');
     } catch (err) {
       const msg = (err as Error).message;
       setError(msg);

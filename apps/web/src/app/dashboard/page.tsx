@@ -66,12 +66,15 @@ export default function Dashboard() {
       router.push('/login');
       return;
     }
-    try {
+        try {
       const user = JSON.parse(localStorage.getItem('user') ?? 'null');
+      if (user && Array.isArray(user.roles) && !user.roles.includes('FARMER')) {
+        router.push('/marketplace');
+        return;
+      }
       if (user?.firstName) setName(user.firstName);
     } catch {}
     load();
-  }, [load, router]);
 
   async function addFarm(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
