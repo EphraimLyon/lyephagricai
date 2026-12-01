@@ -81,4 +81,42 @@ export class MailService {
         </div>`,
     });
   }
+
+    async sendNotification(
+    to: string,
+    firstName: string,
+    content: { subject: string; heading: string; lines: string[]; ctaLabel: string },
+    link: string,
+  ) {
+    if (!this.transporter) {
+      this.logger.warn(
+        `SMTP is not configured. "${content.subject}" for ${to}: ${content.lines.join(' ')} (${link})`,
+      );
+      return;
+    }
+
+    const name = escapeHtml(firstName);
+    const body = content.lines
+      .map((l) => `<p style="margin:0 0 12px">${escapeHtml(l)}</p>`)
+      .join('');
+
+    await this.transporter.sendMail({
+      from: this.from,
+      to,
+      subject: content.subject,
+      text: `Hi ${firstName},\n\n${content.lines.join('\n\n')}\n\n${content.ctaLabel}: ${link}`,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#111827">
+          <h2 style="color:#059669;margin:0 0 16px">LyephAgricAI</h2>
+          <p style="margin:0 0 12px">Hi ${name},</p>
+          <h3 style="margin:16px 0 12px">${escapeHtml(content.heading)}</h3>
+          ${body}
+          <p style="margin:24px 0">
+            <a href="${link}" style="background:#059669;color:#ffffff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:bold">
+              ${escapeHtml(content.ctaLabel)}
+            </a>
+          </p>
+        </div>`,
+    });
+  }
 }

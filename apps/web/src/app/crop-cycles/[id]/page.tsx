@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api, num, str } from '@/lib/api';
+import Link from 'next/link';
 import {
   Alert,
   AppShell,
@@ -178,7 +179,30 @@ export default function CropCyclePage({ params }: { params: { id: string } }) {
           />
         </div>
       </Card>
-
+      {cycle.status === 'HARVESTED' && (cycle.yieldQuantity ?? 0) > 0 && (
+        <Card className="mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold text-gray-900">Sell this harvest</h2>
+              <p className="text-sm text-gray-500">
+                List your {cycle.yieldQuantity} {cycle.yieldUnit ?? ''} of {cycle.cropName} on the marketplace.
+              </p>
+            </div>
+            <Link
+              href={`/marketplace/my-listings?${new URLSearchParams({
+                new: '1',
+                crop: cycle.cropName,
+                qty: String(cycle.yieldQuantity ?? ''),
+                unit: cycle.yieldUnit ?? '',
+                farm: farm.id,
+              })}`}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+            >
+              🧺 List on marketplace
+            </Link>
+          </div>
+        </Card>
+      )}
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Card>
           <h2 className="mb-4 text-lg font-bold text-gray-900">Update status / harvest</h2>

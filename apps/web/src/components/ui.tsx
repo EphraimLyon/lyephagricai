@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ReactNode, useEffect, useState } from 'react';
+import { api } from '@/lib/api';
 
 /* ---------- helpers ---------- */
 export const inputCls =
@@ -83,9 +84,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     { href: '/marketplace', label: 'Marketplace' },
     ...(isFarmer ? [{ href: '/marketplace/my-listings', label: 'My listings' }] : []),
     { href: '/marketplace/requests', label: 'Orders' },
+    { href: '/account', label: 'Account' },
   ];
 
-  function logout() {
+  async function logout() {
+    try {
+      await api('/auth/logout', { method: 'POST' }); // ends this session on the server too
+    } catch {}
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     router.push('/login');

@@ -1,5 +1,6 @@
 import { Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsIn,
   IsInt,
   IsNumber,
@@ -40,4 +41,8 @@ export class ListListingsQuery {
   @IsOptional() @IsString() @MaxLength(60) state?: string;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) page: number = 1;
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(50) limit: number = 12;
+}
+
+export class AcceptRequestDto {
+  @IsOptional() @IsBoolean() recordIncome?: boolean;
 }

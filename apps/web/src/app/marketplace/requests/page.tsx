@@ -27,7 +27,7 @@ type Base = {
   createdAt: string;
 };
 type Incoming = Base & {
-  listing: { id: string; cropName: string; unit: string; availableQuantity: string };
+  listing: { id: string; cropName: string; unit: string; availableQuantity: string; farmId?: string | null };
   buyer: Person;
 };
 type Mine = Base & {
@@ -56,6 +56,8 @@ export default function RequestsPage() {
   const [roles, setRoles] = useState<string[] | null>(null);
   const [incoming, setIncoming] = useState<Incoming[]>([]);
   const [mine, setMine] = useState<Mine[]>([]);
+  const [recordIncome, setRecordIncome] = useState<Record<string, boolean>>({});
+  const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
 
   const load = useCallback(async (r: string[]) => {
@@ -88,13 +90,24 @@ export default function RequestsPage() {
     load(r);
   }, [load, router]);
 
-  async function act(path: string) {
+  async function act(path: string, body?: object) {
+    setNotice('');
     try {
-      await api(`/marketplace/requests/${path}`, { method: 'PATCH' });
+      const res = await api<{ incomeRecorded?: boolean }>(`/marketplace/requests/${path}`, {
+        method: 'PATCH',
+        ...(body ? { body: JSON.stringify(body) } : {}),
+      });
+      if (res?.incomeRecorded) setNotice('Request accepted. The sale was recorded as income in Finance.');
       load(roles ?? []);
     } catch (err) {
       setError((err as Error).message);
     }
+  }
+
+  function accept(r: Incoming) {
+    // The box is ticked unless the farmer unticked it
+    const record = !!r.listing.farmId && recordIncome[r.id] !== false;
+    act(`${r.id}/accept`, { recordIncome: record });
   }
 
   if (!roles) {
@@ -116,6 +129,11 @@ export default function RequestsPage() {
       {error && (
         <div className="mt-6">
           <Alert>{error}</Alert>
+        </div>
+      )}
+      {notice && (
+        <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          {notice}
         </div>
       )}
 
@@ -153,13 +171,26 @@ export default function RequestsPage() {
                     </div>
                     {r.status === 'PENDING' && (
                       <div className="flex gap-2">
-                        <Button onClick={() => act(`${r.id}/accept`)}>Accept</Button>
+                        <Button onClick={() => accept(r)}>Accept</Button>
                         <Button variant="danger" onClick={() => act(`${r.id}/decline`)}>
                           Decline
                         </Button>
                       </div>
                     )}
                   </div>
+
+                  {r.status === 'PENDING' && r.listing.farmId && (
+                    <label className="mt-3 flex items-center gap-2 text-sm text-gray-600">
+                      <input
+                        type="checkbox"
+                        checked={recordIncome[r.id] !== false}
+                        onChange={(e) => setRecordIncome((s) => ({ ...s, [r.id]: e.target.checked }))}
+                        className="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                      />
+                      Record this sale as income in Finance when I accept
+                    </label>
+                  )}
+
                   <Contact p={r.buyer} />
                 </div>
               ))}
@@ -176,7 +207,7 @@ export default function RequestsPage() {
               emoji="🛒"
               title="No requests yet"
               text="Browse the marketplace and send a request to a farmer."
-              />
+            />
           ) : (
             <div className="space-y-3">
               {mine.map((r) => (

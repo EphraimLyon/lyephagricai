@@ -13,7 +13,7 @@ import { JwtStrategy } from './jwt.strategy';
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         secret: config.getOrThrow<string>('JWT_SECRET'),
-        signOptions: { expiresIn: 60 * 60 * 24 * 7 }, // 7 days
+                signOptions: { expiresIn: 15 * 60 }, // access tokens last 15 minutes
       }),
     }),
   ],

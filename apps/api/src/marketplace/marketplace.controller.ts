@@ -4,8 +4,8 @@ import { RoleCode } from '@lyeph/database';
 import { JwtAuthGuard } from '../common/jwt-auth.guard';
 import { RolesGuard } from '../common/roles.guard';
 import { Roles } from '../common/roles.decorator';
-import { CreateListingDto, CreateRequestDto, ListListingsQuery, UpdateListingDto } from './dto';
 import { MarketplaceService } from './marketplace.service';
+import { AcceptRequestDto, CreateListingDto, CreateRequestDto, ListListingsQuery, UpdateListingDto } from './dto';
 
 @ApiTags('marketplace')
 @ApiBearerAuth()
@@ -54,8 +54,8 @@ export class MarketplaceController {
 
   @Roles(RoleCode.FARMER)
   @Patch('requests/:id/accept')
-  accept(@Req() req: any, @Param('id', ParseUUIDPipe) id: string) {
-    return this.market.accept(req.user.id, id);
+  accept(@Req() req: any, @Param('id', ParseUUIDPipe) id: string, @Body() dto: AcceptRequestDto) {
+    return this.market.accept(req.user.id, id, dto);
   }
 
   @Roles(RoleCode.FARMER)

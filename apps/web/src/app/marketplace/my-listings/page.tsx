@@ -1,9 +1,9 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { api, num, str } from '@/lib/api';
-import { LISTING_UNITS, money } from '@/lib/format';
+import { LISTING_UNITS, money, normalizeUnit } from '@/lib/format';
 import {
   Alert,
   AppShell,
@@ -36,20 +36,29 @@ type Farm = { id: string; name: string; state: string };
 
 const statusTone: Record<string, string | undefined> = { ACTIVE: 'GROWING', SOLD_OUT: 'HARVESTED' };
 
-export default function MyListingsPage() {
+function MyListings() {
   const router = useRouter();
+  const params = useSearchParams();
+
+  // Values passed from the "Sell this harvest" button on a crop page
+  const prefill = {
+    open: params.get('new') === '1',
+    crop: params.get('crop') ?? '',
+    qty: params.get('qty') ?? '',
+    unit: normalizeUnit(params.get('unit')),
+    farm: params.get('farm') ?? '',
+  };
+
   const [listings, setListings] = useState<Listing[] | null>(null);
   const [farms, setFarms] = useState<Farm[]>([]);
-  const [showForm, setShowForm] = useState(false);
+  const [showForm, setShowForm] = useState(prefill.open);
+  const [farmId, setFarmId] = useState(prefill.farm);
   const [stateValue, setStateValue] = useState('');
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
     try {
-      const [l, f] = await Promise.all([
-        api<Listing[]>('/marketplace/my-listings'),
-        api<Farm[]>('/farms'),
-      ]);
+      const [l, f] = await Promise.all([api<Listing[]>('/marketplace/my-listings'), api<Farm[]>('/farms')]);
       setListings(l);
       setFarms(f);
       setError('');
@@ -63,6 +72,12 @@ export default function MyListingsPage() {
     if (!localStorage.getItem('token')) router.push('/login');
     else load();
   }, [load, router]);
+
+  // Fill in the state from the chosen farm (without overwriting something already typed)
+  useEffect(() => {
+    const farm = farms.find((f) => f.id === farmId);
+    if (farm) setStateValue((prev) => prev || farm.state);
+  }, [farms, farmId]);
 
   async function addListing(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -79,12 +94,14 @@ export default function MyListingsPage() {
           pricePerUnit: num(f.get('pricePerUnit')),
           state: stateValue.trim(),
           lga: str(f.get('lga')),
-          farmId: str(f.get('farmId')),
+          farmId: farmId || undefined,
         }),
       });
       form.reset();
       setStateValue('');
+      setFarmId('');
       setShowForm(false);
+      router.replace('/marketplace/my-listings'); // clear the prefill values from the address
       load();
     } catch (err) {
       setError((err as Error).message);
@@ -131,15 +148,20 @@ export default function MyListingsPage() {
 
       {showForm && (
         <Card className="mt-6">
+          {prefill.open && prefill.crop && (
+            <div className="mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+              We filled this in from your harvest. Check the details and set your price.
+            </div>
+          )}
           <form onSubmit={addListing} className="grid gap-4 sm:grid-cols-2">
             <Field label="Produce">
-              <input name="cropName" required maxLength={100} placeholder="e.g. Maize" className={inputCls} />
+              <input name="cropName" required maxLength={100} defaultValue={prefill.crop} placeholder="e.g. Maize" className={inputCls} />
             </Field>
             <Field label="From farm (optional)">
               <select
-                name="farmId"
-                defaultValue=""
+                value={farmId}
                 onChange={(e) => {
+                  setFarmId(e.target.value);
                   const farm = farms.find((x) => x.id === e.target.value);
                   if (farm) setStateValue(farm.state);
                 }}
@@ -154,11 +176,11 @@ export default function MyListingsPage() {
               </select>
             </Field>
             <Field label="Quantity">
-              <input name="quantity" type="number" min="0.01" step="0.01" required className={inputCls} />
+              <input name="quantity" type="number" min="0.01" step="0.01" required defaultValue={prefill.qty} className={inputCls} />
             </Field>
             <Field label="Unit">
-              <select name="unit" defaultValue="kg" className={inputCls}>
-                {LISTING_UNITS.map((u) => (
+              <select name="unit" defaultValue={prefill.unit} className={inputCls}>
+                {LISTING_UNITS.map((u: string) => (
                   <option key={u} value={u}>
                     {u}
                   </option>
@@ -203,7 +225,7 @@ export default function MyListingsPage() {
             <div key={l.id} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Link href={`/marketplace/${l.id}`} className="text-lg font-bold text-gray-900 hover:text-emerald-700">
                       {l.cropName}
                     </Link>
@@ -236,5 +258,13 @@ export default function MyListingsPage() {
         </div>
       )}
     </AppShell>
+  );
+}
+
+export default function MyListingsPage() {
+  return (
+    <Suspense>
+      <MyListings />
+    </Suspense>
   );
 }

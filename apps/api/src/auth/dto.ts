@@ -31,3 +31,8 @@ export class ResetPasswordDto {
   @IsString() token: string;
   @MinLength(8) @MaxLength(72) password: string; // bcrypt ignores anything past 72 bytes
 }
+
+export class ChangePasswordDto {
+  @IsString() currentPassword: string;
+  @MinLength(8) @MaxLength(72) newPassword: string;
+}

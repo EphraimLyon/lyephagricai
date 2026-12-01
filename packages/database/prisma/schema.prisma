@@ -74,7 +74,9 @@ model User {
   farms         Farm[]
   emailVerificationTokens EmailVerificationToken[]
   passwordResetTokens PasswordResetToken[]
-   listings         Listing[]         @relation("SellerListings")
+  tokenVersion  Int            @default(0)
+  refreshTokens RefreshToken[]
+  listings         Listing[]         @relation("SellerListings")
   purchaseRequests PurchaseRequest[] @relation("BuyerRequests") 
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
@@ -358,4 +360,20 @@ model PurchaseRequest {
 
   @@index([listingId])
   @@index([buyerId])
+}
+
+// ------------------------------ SESSIONS ----------------------------
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  familyId  String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([familyId])
 }
