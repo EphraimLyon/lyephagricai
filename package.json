@@ -10,6 +10,8 @@
     "db:build": "pnpm --filter @lyeph/database build",
     "db:generate": "pnpm --filter @lyeph/database generate",
     "db:seed": "pnpm --filter @lyeph/database seed",
-    "db:studio": "pnpm --filter @lyeph/database studio"
+    "db:studio": "pnpm --filter @lyeph/database studio",
+    "db:test:setup": "pnpm --filter @lyeph/database migrate:test",
+    "test:int": "pnpm db:test:setup && pnpm --filter api test:int"
   }
 }
