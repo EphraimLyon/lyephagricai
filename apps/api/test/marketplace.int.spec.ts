@@ -350,3 +350,25 @@ describe('email notifications', () => {
     quiet.mockRestore();
   });
 });
+
+describe('livestock listings', () => {
+  it('records an accepted livestock sale as livestock sales income', async () => {
+    const { seller, buyerA, farm } = await setup();
+    const eggs = await svc.market.createListing(seller.id, {
+      cropName: 'Eggs',
+      kind: 'LIVESTOCK',
+      unit: 'crate',
+      quantity: 40,
+      pricePerUnit: 3500,
+      state: 'Osun',
+      farmId: farm.id,
+    });
+    const request = await svc.market.createRequest(buyerA.id, eggs.id, { quantity: 10 });
+
+    await svc.market.accept(seller.id, request.id, { recordIncome: true });
+
+    const row = await prisma.financeTransaction.findFirstOrThrow();
+    expect(row.category).toBe(TransactionCategory.LIVESTOCK_SALES);
+    expect(row.amount.toFixed(2)).toBe('35000.00');
+  });
+});

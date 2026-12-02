@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
+  ListingKind,
   ListingStatus as LS,
   Prisma,
   PurchaseRequestStatus as S,
@@ -112,6 +113,7 @@ export class MarketplaceService {
         sellerId,
         farmId: dto.farmId,
         cropName: dto.cropName,
+        kind: dto.kind,
         description: dto.description,
         unit: dto.unit,
         quantity: dto.quantity,
@@ -119,6 +121,7 @@ export class MarketplaceService {
         pricePerUnit: dto.pricePerUnit,
         state: dto.state,
         lga: dto.lga,
+        
       },
     });
   }
@@ -269,7 +272,10 @@ export class MarketplaceService {
           data: {
             farmId: listing.farmId!,
             type: TransactionType.INCOME,
-            category: TransactionCategory.CROP_SALES,
+            category:
+              listing.kind === ListingKind.LIVESTOCK
+                ? TransactionCategory.LIVESTOCK_SALES
+                : TransactionCategory.CROP_SALES,
             amount: request.totalAmount,
             date: new Date(),
             description: `Marketplace sale: ${Number(request.quantity)} ${listing.unit} of ${listing.cropName}`.slice(0, 255),

@@ -1,8 +1,10 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { Prisma } from '@lyeph/database';
+import { LivestockRecordType, Prisma } from '@lyeph/database';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateBatchDto, CreateLivestockRecordDto, UpdateBatchDto } from './dto';
-import { REMOVAL_TYPES, buildStats, validateRecord } from './livestock.rules';
+import { REMOVAL_TYPES, buildEggStats, buildStats, usesCount, validateRecord } from './livestock.rules';
+
+const EGG_WINDOW_DAYS = 7;
 
 @Injectable()
 export class LivestockService {
@@ -84,7 +86,16 @@ export class LivestockService {
     if (!batch) throw new NotFoundException('Livestock batch not found');
 
     const stats = await this.statsFor(this.prisma, batch.id, batch.initialCount);
-    return { ...batch, stats };
+
+    // Egg figures come from their own query, so they stay correct even when the
+    // timeline above only shows the latest 200 records.
+    const since = new Date(Date.now() - EGG_WINDOW_DAYS * 86_400_000);
+    const eggRows = await this.prisma.livestockRecord.findMany({
+      where: { batchId: batch.id, type: LivestockRecordType.EGG_COLLECTION, date: { gte: since } },
+      select: { date: true, count: true },
+    });
+
+    return { ...batch, stats, eggs: buildEggStats(eggRows, stats.current, new Date(), EGG_WINDOW_DAYS) };
   }
 
   async update(ownerId: string, id: string, dto: UpdateBatchDto) {
@@ -120,7 +131,7 @@ export class LivestockService {
           batchId,
           type: dto.type,
           date: new Date(dto.date),
-          count: removes ? dto.count : undefined,
+          count: usesCount(dto.type) ? dto.count : undefined,
           quantity: dto.quantity,
           unit: dto.unit,
           notes: dto.notes,

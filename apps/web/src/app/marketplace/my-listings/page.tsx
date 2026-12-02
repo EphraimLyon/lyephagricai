@@ -47,6 +47,8 @@ function MyListings() {
     qty: params.get('qty') ?? '',
     unit: normalizeUnit(params.get('unit')),
     farm: params.get('farm') ?? '',
+    desc: params.get('desc') ?? '',
+    kind: params.get('kind') === 'LIVESTOCK' ? 'LIVESTOCK' : 'CROP',
   };
 
   const [listings, setListings] = useState<Listing[] | null>(null);
@@ -95,6 +97,7 @@ function MyListings() {
           state: stateValue.trim(),
           lga: str(f.get('lga')),
           farmId: farmId || undefined,
+          kind: str(f.get('kind')),
         }),
       });
       form.reset();
@@ -157,6 +160,12 @@ function MyListings() {
             <Field label="Produce">
               <input name="cropName" required maxLength={100} defaultValue={prefill.crop} placeholder="e.g. Maize" className={inputCls} />
             </Field>
+            <Field label="Type">
+              <select name="kind" defaultValue={prefill.kind} className={inputCls}>
+                <option value="CROP">Crop</option>
+                <option value="LIVESTOCK">Livestock, eggs or meat</option>
+              </select>
+            </Field>
             <Field label="From farm (optional)">
               <select
                 value={farmId}
@@ -204,7 +213,7 @@ function MyListings() {
             </Field>
             <div className="sm:col-span-2">
               <Field label="Description (optional)">
-                <input name="description" maxLength={1000} placeholder="Quality, harvest date, packaging..." className={inputCls} />
+                <input name="description" maxLength={1000} defaultValue={prefill.desc} placeholder="Quality, harvest date, packaging..." className={inputCls} />
               </Field>
             </div>
             <div className="sm:col-span-2">

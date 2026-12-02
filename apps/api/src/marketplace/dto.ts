@@ -16,6 +16,7 @@ import { LISTING_UNITS } from '@lyeph/shared';
 
 export class CreateListingDto {
   @IsString() @MaxLength(100) cropName: string;
+  @IsOptional() @IsIn(['CROP', 'LIVESTOCK']) kind?: 'CROP' | 'LIVESTOCK';
   @IsOptional() @IsString() @MaxLength(1000) description?: string;
   @IsIn(LISTING_UNITS) unit: string;
   @IsNumber({ maxDecimalPlaces: 2 }) @IsPositive() @Max(1000000000) quantity: number;

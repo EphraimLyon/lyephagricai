@@ -251,6 +251,11 @@ enum LivestockStatus {
   CLOSED
 }
 
+enum ListingKind {
+  CROP
+  LIVESTOCK
+}
+
 enum LivestockRecordType {
   VACCINATION
   TREATMENT
@@ -258,6 +263,7 @@ enum LivestockRecordType {
   WEIGHT
   MORTALITY
   SALE
+  EGG_COLLECTION
   OTHER
 }
 
@@ -338,6 +344,7 @@ model Listing {
   state             String
   lga               String?
   status            ListingStatus     @default(ACTIVE)
+  kind              ListingKind       @default(CROP)
   requests          PurchaseRequest[]
   createdAt         DateTime          @default(now())
   updatedAt         DateTime          @updatedAt
