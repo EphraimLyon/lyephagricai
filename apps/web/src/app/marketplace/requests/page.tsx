@@ -24,6 +24,8 @@ type Base = {
   totalAmount: string;
   message?: string | null;
   status: string;
+  paidAt?: string | null;
+  deliveredAt?: string | null;
   createdAt: string;
 };
 type Incoming = Base & {
@@ -57,6 +59,8 @@ export default function RequestsPage() {
   const [incoming, setIncoming] = useState<Incoming[]>([]);
   const [mine, setMine] = useState<Mine[]>([]);
   const [recordIncome, setRecordIncome] = useState<Record<string, boolean>>({});
+  const [payingId, setPayingId] = useState<string | null>(null);
+  const [confirmingId, setConfirmingId] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
 
@@ -110,6 +114,33 @@ export default function RequestsPage() {
     act(`${r.id}/accept`, { recordIncome: record });
   }
 
+  async function pay(id: string) {
+    setError('');
+    setPayingId(id);
+    try {
+      const res = await api<{ authorizationUrl: string }>(`/payments/requests/${id}/start`, { method: 'POST' });
+      window.location.href = res.authorizationUrl; // Paystack's secure checkout page
+    } catch (err) {
+      setError((err as Error).message);
+      setPayingId(null);
+    }
+  }
+
+  async function confirmDelivery(id: string) {
+    if (!confirm('Only confirm if you have received your order. The money will then be released to the farmer.')) return;
+    setError('');
+    setNotice('');
+    setConfirmingId(id);
+    try {
+      await api(`/payouts/confirm-delivery/${id}`, { method: 'POST' });
+      setNotice('Thank you. The farmer has been paid, or will be shortly.');
+      await load(roles ?? []);
+    } catch (err) {
+      setError((err as Error).message);
+    }
+    setConfirmingId(null);
+  }
+
   if (!roles) {
     return (
       <AppShell>
@@ -158,9 +189,12 @@ export default function RequestsPage() {
                 <div key={r.id} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <p className="text-lg font-bold text-gray-900">{r.listing.cropName}</p>
                         <Badge tone={tone[r.status]}>{titleCase(r.status)}</Badge>
+                        {r.status === 'ACCEPTED' &&
+                          (r.paidAt ? <Badge tone="GROWING">Paid</Badge> : <Badge tone="PLANNED">Awaiting payment</Badge>)}
+                        {r.deliveredAt && <Badge tone="HARVESTED">Delivered</Badge>}
                       </div>
                       <p className="mt-1 text-sm text-gray-500">
                         {r.buyer.firstName} {r.buyer.lastName} wants {Number(r.quantity)} {r.listing.unit} at{' '}
@@ -168,6 +202,18 @@ export default function RequestsPage() {
                       </p>
                       <p className="text-xs text-gray-400">{fmtDate(r.createdAt)}</p>
                       {r.message && <p className="mt-2 text-sm text-gray-600">“{r.message}”</p>}
+                      {r.paidAt && !r.deliveredAt && (
+                        <p className="mt-2 text-sm text-gray-600">
+                          Paid. Deliver the order, and your payout is released when the buyer confirms they received it.
+                        </p>
+                      )}
+                      {r.deliveredAt && (
+                        <p className="mt-2 text-sm">
+                          <Link href="/payouts" className="font-semibold text-emerald-700 hover:underline">
+                            See your payout →
+                          </Link>
+                        </p>
+                      )}
                     </div>
                     {r.status === 'PENDING' && (
                       <div className="flex gap-2">
@@ -214,11 +260,13 @@ export default function RequestsPage() {
                 <div key={r.id} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <Link href={`/marketplace/${r.listing.id}`} className="text-lg font-bold text-gray-900 hover:text-emerald-700">
                           {r.listing.cropName}
                         </Link>
                         <Badge tone={tone[r.status]}>{titleCase(r.status)}</Badge>
+                        {r.paidAt && <Badge tone="GROWING">Paid</Badge>}
+                        {r.deliveredAt && <Badge tone="HARVESTED">Delivered</Badge>}
                       </div>
                       <p className="mt-1 text-sm text-gray-500">
                         {Number(r.quantity)} {r.listing.unit} at {money(r.unitPrice)} ={' '}
@@ -226,12 +274,30 @@ export default function RequestsPage() {
                         {r.listing.seller.firstName} in {r.listing.state}
                       </p>
                       <p className="text-xs text-gray-400">{fmtDate(r.createdAt)}</p>
+                      {r.paidAt && !r.deliveredAt && (
+                        <p className="mt-2 text-sm text-gray-600">
+                          When your order arrives, confirm it so the farmer can be paid.
+                        </p>
+                      )}
                     </div>
-                    {r.status === 'PENDING' && (
-                      <Button variant="secondary" onClick={() => act(`${r.id}/cancel`)}>
-                        Cancel request
-                      </Button>
-                    )}
+
+                    <div className="flex gap-2">
+                      {r.status === 'PENDING' && (
+                        <Button variant="secondary" onClick={() => act(`${r.id}/cancel`)}>
+                          Cancel request
+                        </Button>
+                      )}
+                      {r.status === 'ACCEPTED' && !r.paidAt && (
+                        <Button disabled={payingId === r.id} onClick={() => pay(r.id)}>
+                          {payingId === r.id ? 'Opening checkout...' : `Pay ${money(r.totalAmount)}`}
+                        </Button>
+                      )}
+                      {r.paidAt && !r.deliveredAt && (
+                        <Button disabled={confirmingId === r.id} onClick={() => confirmDelivery(r.id)}>
+                          {confirmingId === r.id ? 'Confirming...' : 'I received my order'}
+                        </Button>
+                      )}
+                    </div>
                   </div>
                   <Contact p={r.listing.seller} />
                 </div>

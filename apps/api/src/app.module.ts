@@ -11,6 +11,7 @@ import { FinanceModule } from './finance/finance.module';
 import { LivestockModule } from './livestock/livestock.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { PaymentsModule } from './payments/payments.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -23,7 +24,8 @@ import { DashboardModule } from './dashboard/dashboard.module';
     FinanceModule,
     LivestockModule,
     DashboardModule,
-    MarketplaceModule
+    MarketplaceModule,
+    PaymentsModule
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
