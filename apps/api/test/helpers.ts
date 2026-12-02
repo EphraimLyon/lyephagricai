@@ -10,7 +10,7 @@ import { PaymentsService } from '../src/payments/payments.service';
 import { PayoutsService } from '../src/payments/payouts.service';
 import { InitializeInput, PaystackClient, PaystackError, TransferInput } from '../src/payments/paystack.client';
 import { PrismaService } from '../src/prisma/prisma.service';
-
+import { DisputesService } from '../src/disputes/disputes.service';
 
 export const TEST_PASSWORD = 'Passw0rd!';
 export const JWT_SECRET = 'test-secret-not-for-production';
@@ -202,14 +202,28 @@ function fakeConfig(overrides: Record<string, string>): ConfigService {
   } as unknown as ConfigService;
 }
 
-export function makeServices(prisma: PrismaService, configOverrides: Record<string, string> = {}) {
+
+export function makeServices(
+  prisma: PrismaService,
+  configOverrides: Record<string, string> = {},
+) {
   const mail = new FakeMail();
   const paystack = new FakePaystack();
   const config = fakeConfig(configOverrides);
   const jwt = new JwtService({ secret: JWT_SECRET });
+  
+
   const mailService = mail as unknown as MailService;
   const paystackClient = paystack as unknown as PaystackClient;
-  const payouts = new PayoutsService(prisma, paystackClient, mailService, config);
+
+  const payouts = new PayoutsService(
+    prisma,
+    paystackClient,
+    mailService,
+    config,
+  );
+
+  const disputes = new DisputesService(prisma);
 
   return {
     mail,
@@ -217,11 +231,19 @@ export function makeServices(prisma: PrismaService, configOverrides: Record<stri
     jwt,
     auth: new AuthService(prisma, jwt, mailService, config),
     market: new MarketplaceService(prisma, mailService, config),
-    payments: new PaymentsService(prisma, paystackClient, mailService, config, payouts),
+    payments: new PaymentsService(
+      prisma,
+      paystackClient,
+      mailService,
+      config,
+      payouts,
+    ),
     payouts,
+    disputes,
     strategy: new JwtStrategy(config, prisma),
   };
 }
+
 
 // --------------------------------------------------------------- test data
 

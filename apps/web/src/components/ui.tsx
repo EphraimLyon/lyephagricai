@@ -83,8 +83,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     ...(isFarmer ? [{ href: '/dashboard', label: 'My farms' }] : []),
     { href: '/marketplace', label: 'Marketplace' },
     ...(isFarmer ? [{ href: '/marketplace/my-listings', label: 'My listings' }] : []),
-        ...(isFarmer ? [{ href: '/payouts', label: 'Payouts' }] : []),
+    ...(isFarmer ? [{ href: '/payouts', label: 'Payouts' }] : []),
     { href: '/marketplace/requests', label: 'Orders' },
+    { href: '/disputes', label: 'Disputes' },
     { href: '/account', label: 'Account' },
   ];
 

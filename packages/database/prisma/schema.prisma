@@ -80,6 +80,9 @@ model User {
   payments Payment[]
   payoutAccount PayoutAccount?
   payouts       Payout[]
+  buyerDisputes    Dispute[] @relation("BuyerDisputes")
+  sellerDisputes   Dispute[] @relation("SellerDisputes")
+  resolvedDisputes Dispute[] @relation("ResolvedDisputes")
   purchaseRequests PurchaseRequest[] @relation("BuyerRequests") 
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
@@ -371,6 +374,7 @@ model PurchaseRequest {
   payments Payment[]
     deliveredAt DateTime?
   payout      Payout?
+    dispute Dispute?
 
   @@index([listingId])
   @@index([buyerId])
@@ -430,6 +434,31 @@ enum PayoutStatus {
   FAILED
 }
 
+enum DisputeStatus {
+  OPEN
+  UNDER_REVIEW
+  AWAITING_SELLER
+  RESOLVED
+  CLOSED
+}
+
+enum DisputeReason {
+  ITEM_NOT_RECEIVED
+  WRONG_ITEM
+  DAMAGED_ITEM
+  QUANTITY_MISMATCH
+  QUALITY_ISSUE
+  SELLER_MISREPRESENTATION
+  OTHER
+}
+
+enum DisputeResolution {
+  REFUND_BUYER
+  RELEASE_SELLER_PAYOUT
+  PARTIAL_REFUND
+  NO_REFUND
+}
+
 model PayoutAccount {
   id            String   @id @default(uuid())
   userId        String   @unique
@@ -456,10 +485,52 @@ model Payout {
   reference     String          @unique
   transferCode  String?
   status        PayoutStatus    @default(PENDING)
+  releaseAt DateTime?
   failureReason String?
   paidAt        DateTime?
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
 
   @@index([sellerId, status])
+}
+
+model Dispute {
+  id                String            @id @default(uuid())
+
+  requestId         String            @unique
+  request           PurchaseRequest   @relation(fields: [requestId], references: [id], onDelete: Restrict)
+
+  buyerId           String
+  buyer             User              @relation("BuyerDisputes", fields: [buyerId], references: [id], onDelete: Restrict)
+
+  sellerId          String
+  seller            User              @relation("SellerDisputes", fields: [sellerId], references: [id], onDelete: Restrict)
+
+  reason            DisputeReason
+  description       String            @db.Text
+  evidenceUrls      String[]          @default([])
+
+  status            DisputeStatus     @default(OPEN)
+
+  sellerResponse    String?           @db.Text
+  sellerRespondedAt DateTime?
+
+  resolution        DisputeResolution?
+  resolutionNote    String?           @db.Text
+  resolutionAmount  Decimal?          @db.Decimal(16, 2)
+  payoutHold        Boolean           @default(true)
+
+  resolvedById      String?
+  resolvedBy        User?             @relation("ResolvedDisputes", fields: [resolvedById], references: [id], onDelete: SetNull)
+
+  resolvedAt        DateTime?
+  closedAt          DateTime?
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([buyerId, status])
+  @@index([sellerId, status])
+  @@index([status, createdAt])
+  @@index([resolvedById])
 }

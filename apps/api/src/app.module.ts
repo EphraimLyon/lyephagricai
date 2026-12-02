@@ -10,7 +10,9 @@ import { FarmsModule } from './farms/farms.module';
 import { FinanceModule } from './finance/finance.module';
 import { LivestockModule } from './livestock/livestock.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
+import { ScheduleModule } from '@nestjs/schedule';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { DisputesModule } from './disputes/disputes.module';
 import { PaymentsModule } from './payments/payments.module';
 @Module({
   imports: [
@@ -25,7 +27,10 @@ import { PaymentsModule } from './payments/payments.module';
     LivestockModule,
     DashboardModule,
     MarketplaceModule,
-    PaymentsModule
+    PaymentsModule,
+    DisputesModule,
+    ConfigModule.forRoot({ isGlobal: true }),
+    ScheduleModule.forRoot()
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
