@@ -1,0 +1,12 @@
+metric,value
+number_of_records,5000.0
+number_of_columns,24.0
+number_of_crops,10.0
+number_of_states,18.0
+number_of_agroecological_zones,8.0
+missing_values,0.0
+duplicate_records,0.0
+average_yield_kg_per_hectare,4875.641018
+median_yield_kg_per_hectare,1845.33
+minimum_yield_kg_per_hectare,353.16
+maximum_yield_kg_per_hectare,37563.08

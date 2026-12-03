@@ -1,0 +1,37 @@
+LYEPHAGRIC AI DATASET VALIDATION SUMMARY
+============================================================
+Total records: 5000
+Total columns: 24
+Missing values: 0
+Duplicate rows: 0
+Duplicate record IDs: 0
+Missing expected columns: []
+Unexpected columns: []
+
+DOMAIN VALIDATION:
+farm_size_ha: 0 invalid values
+soil_ph: 0 invalid values
+organic_matter_pct: 0 invalid values
+annual_rainfall_mm: 0 invalid values
+mean_temperature_c: 0 invalid values
+fertilizer_n_kg_ha: 0 invalid values
+fertilizer_p_kg_ha: 0 invalid values
+fertilizer_k_kg_ha: 0 invalid values
+planting_material_rate: 0 invalid values
+pest_pressure_score: 0 invalid values
+disease_pressure_score: 0 invalid values
+planting_month: 0 invalid values
+yield_kg_per_hectare: 0 invalid values
+total_yield_kg: 0 invalid values
+planting_material_mapping: 0 invalid values
+unknown_crop: 0 invalid values
+planting_material_rate_positive: 0 invalid values
+
+NOTE:
+This is synthetic data generated using simulated assumptions.
+Statistical relationships are not proof of real-world causation.
+Planting material rates use crop-specific units.
+The rates require validation against reliable agronomic data.
+total_yield_kg is derived from yield and farm size.
+Do not use total_yield_kg as a model feature when predicting
+yield_kg_per_hectare because it would cause target leakage.

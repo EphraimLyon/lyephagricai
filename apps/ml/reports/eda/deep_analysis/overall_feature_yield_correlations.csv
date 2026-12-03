@@ -1,0 +1,10 @@
+feature,overall_pearson_correlation
+annual_rainfall_mm,0.3245984449777031
+mean_temperature_c,-0.20884204610999915
+soil_ph,-0.04635671609063645
+organic_matter_pct,-0.003075519677368635
+fertilizer_n_kg_ha,0.43591682249691194
+fertilizer_p_kg_ha,0.13633544860558375
+fertilizer_k_kg_ha,0.786684124313154
+pest_pressure_score,-0.07985752755938999
+disease_pressure_score,-0.07624151037463038

@@ -1,0 +1,109 @@
+LYEPHAGRIC AI - EXPLORATORY DATA ANALYSIS
+============================================================
+
+1. DATASET OVERVIEW
+------------------------------------------------------------
+number_of_records: 5000
+number_of_columns: 24
+number_of_crops: 10
+number_of_states: 18
+number_of_agroecological_zones: 8
+missing_values: 0
+duplicate_records: 0
+average_yield_kg_per_hectare: 4,875.64
+median_yield_kg_per_hectare: 1,845.33
+minimum_yield_kg_per_hectare: 353.16
+maximum_yield_kg_per_hectare: 37,563.08
+
+2. AVERAGE YIELD BY CROP
+------------------------------------------------------------
+Cassava: 14,012.08 kg/ha (median: 13,689.03 kg/ha)
+Tomato: 13,971.56 kg/ha (median: 13,753.92 kg/ha)
+Yam: 9,229.88 kg/ha (median: 8,940.56 kg/ha)
+Rice: 3,174.30 kg/ha (median: 3,053.82 kg/ha)
+Maize: 2,333.57 kg/ha (median: 2,284.31 kg/ha)
+Soybean: 1,411.16 kg/ha (median: 1,379.70 kg/ha)
+Sorghum: 1,394.71 kg/ha (median: 1,378.07 kg/ha)
+Groundnut: 1,248.58 kg/ha (median: 1,208.76 kg/ha)
+Cowpea: 949.91 kg/ha (median: 925.85 kg/ha)
+Millet: 949.33 kg/ha (median: 926.73 kg/ha)
+
+3. CROP-SPECIFIC OUTLIERS
+------------------------------------------------------------
+Total detected outlier records: 81
+
+4. AVERAGE YIELD BY STATE
+------------------------------------------------------------
+Katsina: 5,657.14 kg/ha (280 records)
+Anambra: 5,372.87 kg/ha (290 records)
+Osun: 5,328.34 kg/ha (273 records)
+Ogun: 5,131.63 kg/ha (268 records)
+Benue: 5,042.82 kg/ha (278 records)
+Niger: 4,979.32 kg/ha (276 records)
+Enugu: 4,901.46 kg/ha (263 records)
+Delta: 4,887.07 kg/ha (260 records)
+Borno: 4,818.15 kg/ha (255 records)
+Oyo: 4,804.75 kg/ha (261 records)
+Kano: 4,770.31 kg/ha (272 records)
+Cross River: 4,753.42 kg/ha (305 records)
+Rivers: 4,706.40 kg/ha (270 records)
+Ekiti: 4,649.08 kg/ha (279 records)
+Kaduna: 4,611.78 kg/ha (280 records)
+Ondo: 4,594.48 kg/ha (288 records)
+Imo: 4,570.10 kg/ha (297 records)
+Plateau: 4,264.28 kg/ha (305 records)
+
+5. AVERAGE YIELD BY AGROECOLOGICAL ZONE
+------------------------------------------------------------
+Sudan Savanna: 5,220.15 kg/ha (552 records)
+Southern Guinea Savanna: 5,011.19 kg/ha (554 records)
+Forest Zone: 4,935.50 kg/ha (1695 records)
+Derived Savanna: 4,853.29 kg/ha (524 records)
+Sahel Savanna: 4,818.15 kg/ha (255 records)
+Humid Forest: 4,779.83 kg/ha (835 records)
+Northern Guinea Savanna: 4,611.78 kg/ha (280 records)
+Jos Plateau: 4,264.28 kg/ha (305 records)
+
+6. AVERAGE YIELD BY SOIL TYPE
+------------------------------------------------------------
+Loamy: 5,322.41 kg/ha
+Clay Loam: 5,192.80 kg/ha
+Clay: 4,827.18 kg/ha
+Sandy Loam: 4,773.60 kg/ha
+Sandy: 4,283.14 kg/ha
+
+7. AVERAGE YIELD BY IRRIGATION
+------------------------------------------------------------
+Sprinkler: 5,107.01 kg/ha
+Drip: 5,069.52 kg/ha
+Flood: 4,783.58 kg/ha
+Rain-fed: 4,576.51 kg/ha
+
+8. AVERAGE YIELD BY WEED CONTROL
+------------------------------------------------------------
+Chemical: 5,119.83 kg/ha
+Mechanical: 5,077.27 kg/ha
+Manual: 4,973.62 kg/ha
+No weed control: 4,326.06 kg/ha
+
+9. OVERALL FEATURE-YIELD CORRELATIONS
+------------------------------------------------------------
+annual_rainfall_mm: 0.3246
+mean_temperature_c: -0.2088
+soil_ph: -0.0464
+organic_matter_pct: -0.0031
+fertilizer_n_kg_ha: 0.4359
+fertilizer_p_kg_ha: 0.1363
+fertilizer_k_kg_ha: 0.7867
+pest_pressure_score: -0.0799
+disease_pressure_score: -0.0762
+
+10. IMPORTANT INTERPRETATION NOTES
+------------------------------------------------------------
+This dataset is synthetic. Its patterns are not evidence of real-world Nigerian agricultural relationships.
+Correlation does not establish causation.
+Yield comparisons across different crops must account for the different yield scales of those crops.
+Outliers are flagged for investigation, not automatically removed. A high or low yield may be valid.
+total_yield_kg must not be used as an input feature when predicting yield_kg_per_hectare.
+planting_material_rate has mixed units and must not be treated as one directly comparable numerical feature.
+Real agricultural data and agronomic validation are required before production recommendations are made.
