@@ -67,6 +67,7 @@ export function Logo({ light = false }: { light?: boolean }) {
 }
 
 /* ---------- layout ---------- */
+
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [roles, setRoles] = useState<string[]>([]);
@@ -74,11 +75,18 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const user = JSON.parse(localStorage.getItem('user') ?? 'null');
-      if (Array.isArray(user?.roles)) setRoles(user.roles);
-    } catch {}
+
+      if (Array.isArray(user?.roles)) {
+        setRoles(user.roles);
+      }
+    } catch {
+      setRoles([]);
+    }
   }, []);
 
   const isFarmer = roles.includes('FARMER');
+  const isAdmin = roles.includes('ADMIN');
+
   const links = [
     ...(isFarmer ? [{ href: '/dashboard', label: 'My farms' }] : []),
     { href: '/marketplace', label: 'Marketplace' },
@@ -86,13 +94,20 @@ export function AppShell({ children }: { children: ReactNode }) {
     ...(isFarmer ? [{ href: '/payouts', label: 'Payouts' }] : []),
     { href: '/marketplace/requests', label: 'Orders' },
     { href: '/disputes', label: 'Disputes' },
+
+    // Only administrators can see this navigation link.
+    ...(isAdmin
+      ? [{ href: '/admin/disputes', label: 'Admin Disputes' }]
+      : []),
+
     { href: '/account', label: 'Account' },
   ];
 
   async function logout() {
     try {
-      await api('/auth/logout', { method: 'POST' }); // ends this session on the server too
+      await api('/auth/logout', { method: 'POST' });
     } catch {}
+
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     router.push('/login');
@@ -105,29 +120,33 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href={isFarmer ? '/dashboard' : '/marketplace'} className="shrink-0">
             <Logo />
           </Link>
-          <nav className="flex items-center gap-1 overflow-x-auto">
+
+          <nav className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
             {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-emerald-50 hover:text-emerald-800"
-              >
+                    className="whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium text-gray-600 transition hover:bg-emerald-50 hover:text-emerald-800"              >
                 {l.label}
               </Link>
             ))}
+
             <button
               onClick={logout}
-              className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-red-50 hover:text-red-700"
-            >
+                className="whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium text-gray-600 transition hover:bg-red-50 hover:text-red-700"            >
               Log out
             </button>
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+
+      <main className="mx-auto max-w-5xl px-4 py-8">
+        {children}
+      </main>
     </div>
   );
 }
+
 
 export function AuthLayout({
   title,

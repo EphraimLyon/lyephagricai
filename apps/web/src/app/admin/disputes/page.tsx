@@ -1,7 +1,13 @@
 
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 import { AppShell } from '@/components/ui';
@@ -72,20 +78,10 @@ type Dispute = {
   };
 };
 
-type DisputeListResponse = {
-  items?: Dispute[];
-  data?: Dispute[];
-  disputes?: Dispute[];
-  total?: number;
-  page?: number;
-  limit?: number;
-  totalPages?: number;
-  meta?: {
-    total?: number;
-    page?: number;
-    limit?: number;
-    totalPages?: number;
-  };
+type NormalizedDisputes = {
+  items: Dispute[];
+  total: number;
+  totalPages: number;
 };
 
 const STATUSES: Array<'ALL' | DisputeStatus> = [
@@ -97,7 +93,10 @@ const STATUSES: Array<'ALL' | DisputeStatus> = [
   'CLOSED',
 ];
 
-const RESOLUTIONS: { value: DisputeResolution; label: string }[] = [
+const RESOLUTIONS: {
+  value: DisputeResolution;
+  label: string;
+}[] = [
   { value: 'REFUND_BUYER', label: 'Refund buyer' },
   { value: 'PARTIAL_REFUND', label: 'Partial refund' },
   { value: 'RELEASE_SELLER_PAYOUT', label: 'Release seller payout' },
@@ -172,33 +171,79 @@ function statusStyle(status: string) {
   }
 }
 
-function normalizeList(response: DisputeListResponse | Dispute[]) {
+/**
+ * Safely handles common API response formats:
+ *
+ * 1. [disputes]
+ * 2. { items: [disputes], total, totalPages }
+ * 3. { data: [disputes], total, meta }
+ * 4. { data: { items: [disputes], meta } }
+ * 5. { disputes: [disputes] }
+ */
+function normalizeList(response: unknown): NormalizedDisputes {
   if (Array.isArray(response)) {
     return {
-      items: response,
+      items: response as Dispute[],
       total: response.length,
       totalPages: 1,
     };
   }
 
-  const items =
-    response.items ??
-    response.data ??
-    response.disputes ??
-    [];
+  if (!response || typeof response !== 'object') {
+    return {
+      items: [],
+      total: 0,
+      totalPages: 1,
+    };
+  }
+
+  let payload = response as Record<string, unknown>;
+
+  // Support an API response wrapped in a data object.
+  if (
+    payload.data &&
+    typeof payload.data === 'object' &&
+    !Array.isArray(payload.data)
+  ) {
+    payload = payload.data as Record<string, unknown>;
+  }
+
+  const possibleItems =
+    payload.items ??
+    payload.disputes ??
+    payload.data;
+
+  const items = Array.isArray(possibleItems)
+    ? (possibleItems as Dispute[])
+    : [];
+
+  const meta =
+    payload.meta && typeof payload.meta === 'object'
+      ? (payload.meta as Record<string, unknown>)
+      : {};
+
+  const total = Number(
+    payload.total ?? meta.total ?? items.length,
+  );
+
+  const totalPages = Number(
+    payload.totalPages ?? meta.totalPages ?? 1,
+  );
 
   return {
     items,
-    total: response.total ?? response.meta?.total ?? items.length,
+    total: Number.isFinite(total) ? total : items.length,
     totalPages:
-      response.totalPages ??
-      response.meta?.totalPages ??
-      1,
+      Number.isFinite(totalPages) && totalPages > 0
+        ? totalPages
+        : 1,
   };
 }
 
 export default function AdminDisputesPage() {
   const router = useRouter();
+
+  const requestId = useRef(0);
 
   const [authorized, setAuthorized] = useState(false);
   const [checkingAccess, setCheckingAccess] = useState(true);
@@ -206,12 +251,15 @@ export default function AdminDisputesPage() {
   const [disputes, setDisputes] = useState<Dispute[]>([]);
   const [selected, setSelected] = useState<Dispute | null>(null);
 
-  const [statusFilter, setStatusFilter] = useState<'ALL' | DisputeStatus>('ALL');
+  const [statusFilter, setStatusFilter] =
+    useState<'ALL' | DisputeStatus>('ALL');
+
   const [search, setSearch] = useState('');
 
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
+
   const limit = 15;
 
   const [loading, setLoading] = useState(true);
@@ -227,53 +275,27 @@ export default function AdminDisputesPage() {
   const [resolutionNote, setResolutionNote] = useState('');
   const [resolutionAmount, setResolutionAmount] = useState('');
 
-  // Confirm that the signed-in user has an administrator role.
+  // Check whether a user has a login session.
+  // The backend remains responsible for enforcing ADMIN permissions.
   useEffect(() => {
-    if (!localStorage.getItem('token')) {
+    const token =
+      localStorage.getItem('token') ||
+      localStorage.getItem('accessToken');
+
+    if (!token) {
       router.replace('/login');
+      setCheckingAccess(false);
       return;
     }
 
-    try {
-      const user = JSON.parse(
-        localStorage.getItem('user') ?? 'null',
-      );
-
-      const roles: string[] = Array.isArray(user?.roles)
-        ? user.roles.map((role: unknown) => {
-            if (typeof role === 'string') return role;
-
-            if (
-              role &&
-              typeof role === 'object' &&
-              'code' in role
-            ) {
-              return String((role as { code: unknown }).code);
-            }
-
-            return '';
-          })
-        : [];
-
-      const isAdmin = roles.some((role) =>
-        ['ADMIN', 'SUPER_ADMIN'].includes(role.toUpperCase()),
-      );
-
-      if (!isAdmin) {
-        router.replace('/dashboard');
-        return;
-      }
-
-      setAuthorized(true);
-    } catch {
-      router.replace('/login');
-    } finally {
-      setCheckingAccess(false);
-    }
+    setAuthorized(true);
+    setCheckingAccess(false);
   }, [router]);
 
   // Fetch the administrator's dispute queue.
   const loadDisputes = useCallback(async () => {
+    const currentRequestId = ++requestId.current;
+
     setLoading(true);
     setError('');
 
@@ -287,42 +309,56 @@ export default function AdminDisputesPage() {
         params.set('status', statusFilter);
       }
 
-      const response = await api<DisputeListResponse | Dispute[]>(
+      const response = await api<unknown>(
         `/disputes/admin?${params.toString()}`,
       );
 
       const result = normalizeList(response);
 
+      // Ignore an older response if another request has started.
+      if (currentRequestId !== requestId.current) {
+        return;
+      }
+
       setDisputes(result.items);
       setTotal(result.total);
-      setTotalPages(Math.max(1, result.totalPages));
-
-      // Preserve the selected dispute when it remains on the page.
-      if (selected) {
-        const updated = result.items.find(
-          (item) => item.id === selected.id,
-        );
-
-        if (updated) setSelected(updated);
-      }
+      setTotalPages(result.totalPages);
     } catch (err) {
+      if (currentRequestId !== requestId.current) {
+        return;
+      }
+
+      console.error('Admin disputes loading error:', err);
+
       setError(
         err instanceof Error
           ? err.message
           : 'Unable to load disputes.',
       );
-    } finally {
-      setLoading(false);
-    }
-  }, [page, statusFilter, selected?.id]);
 
-  useEffect(() => {
-    if (authorized) {
-      loadDisputes();
+      setDisputes([]);
+      setTotal(0);
+      setTotalPages(1);
+    } finally {
+      if (currentRequestId === requestId.current) {
+        setLoading(false);
+      }
     }
+  }, [page, statusFilter]);
+
+  // Fetch the queue when authorization or filters change.
+  useEffect(() => {
+    if (!authorized) return;
+
+    void loadDisputes();
+
+    return () => {
+      // Prevent an outdated request from updating this page.
+      requestId.current += 1;
+    };
   }, [authorized, loadDisputes]);
 
-  // Load the complete dispute record when an admin selects one.
+  // Load complete information for one selected dispute.
   async function openDispute(dispute: Dispute) {
     setSelected(dispute);
     setDetailLoading(true);
@@ -336,6 +372,8 @@ export default function AdminDisputesPage() {
 
       setSelected(detail);
     } catch (err) {
+      console.error('Dispute detail loading error:', err);
+
       setError(
         err instanceof Error
           ? err.message
@@ -430,6 +468,8 @@ export default function AdminDisputesPage() {
 
       setSelected(refreshed);
     } catch (err) {
+      console.error('Dispute resolution error:', err);
+
       setError(
         err instanceof Error
           ? err.message
@@ -440,6 +480,7 @@ export default function AdminDisputesPage() {
     }
   }
 
+  // Search within the currently loaded disputes.
   const filteredDisputes = useMemo(() => {
     const term = search.trim().toLowerCase();
 
@@ -463,25 +504,30 @@ export default function AdminDisputesPage() {
     });
   }, [disputes, search]);
 
-  const isRefundDecision =
-    resolution === 'REFUND_BUYER' ||
-    resolution === 'PARTIAL_REFUND';
-
-  if (checkingAccess || !authorized) {
+  if (checkingAccess) {
     return (
       <AppShell>
         <div className="flex min-h-[50vh] items-center justify-center">
           <p className="text-sm text-gray-500">
-            Checking administrator access...
+            Checking login...
           </p>
         </div>
       </AppShell>
     );
   }
 
+  if (!authorized) {
+    return null;
+  }
+
+  const isRefundDecision =
+    resolution === 'REFUND_BUYER' ||
+    resolution === 'PARTIAL_REFUND';
+
   return (
     <AppShell>
       <div className="space-y-6">
+
         {/* Page heading */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -501,7 +547,7 @@ export default function AdminDisputesPage() {
 
           <button
             type="button"
-            onClick={() => loadDisputes()}
+            onClick={() => void loadDisputes()}
             disabled={loading}
             className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50 disabled:opacity-50"
           >
@@ -509,7 +555,7 @@ export default function AdminDisputesPage() {
           </button>
         </div>
 
-        {/* Summary */}
+        {/* Summary cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
             <p className="text-sm text-gray-500">
@@ -548,7 +594,7 @@ export default function AdminDisputesPage() {
           </div>
         </div>
 
-        {/* Global messages */}
+        {/* Error and success messages */}
         {error && (
           <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
             {error}
@@ -563,8 +609,10 @@ export default function AdminDisputesPage() {
 
         {/* Main workspace */}
         <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.35fr)]">
+
           {/* Dispute queue */}
           <section className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+
             <div className="border-b border-gray-100 p-5">
               <h2 className="text-lg font-bold text-gray-900">
                 Dispute queue
@@ -591,20 +639,25 @@ export default function AdminDisputesPage() {
                   value={statusFilter}
                   onChange={(event) => {
                     setPage(1);
-                    setStatusFilter(event.target.value as 'ALL' | DisputeStatus);
+                    setStatusFilter(
+                      event.target.value as 'ALL' | DisputeStatus,
+                    );
                     setSelected(null);
                   }}
                   className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
                 >
                   {STATUSES.map((status) => (
                     <option key={status} value={status}>
-                      {status === 'ALL' ? 'All statuses' : titleCase(status)}
+                      {status === 'ALL'
+                        ? 'All statuses'
+                        : titleCase(status)}
                     </option>
                   ))}
                 </select>
               </div>
             </div>
 
+            {/* Queue results */}
             <div className="max-h-[760px] overflow-y-auto">
               {loading ? (
                 <div className="p-8 text-center text-sm text-gray-500">
@@ -628,7 +681,7 @@ export default function AdminDisputesPage() {
                       <button
                         key={dispute.id}
                         type="button"
-                        onClick={() => openDispute(dispute)}
+                        onClick={() => void openDispute(dispute)}
                         className={`block w-full p-5 text-left transition hover:bg-gray-50 ${
                           active
                             ? 'border-l-4 border-emerald-600 bg-emerald-50/50'
@@ -679,7 +732,9 @@ export default function AdminDisputesPage() {
               <button
                 type="button"
                 disabled={page <= 1 || loading}
-                onClick={() => setPage((current) => Math.max(1, current - 1))}
+                onClick={() =>
+                  setPage((current) => Math.max(1, current - 1))
+                }
                 className="rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Previous
@@ -702,12 +757,15 @@ export default function AdminDisputesPage() {
 
           {/* Dispute details */}
           <section className="min-w-0 rounded-2xl border border-gray-100 bg-white shadow-sm">
+
             {!selected ? (
               <div className="flex min-h-[420px] flex-col items-center justify-center p-8 text-center">
                 <div className="text-4xl">⚖️</div>
+
                 <h2 className="mt-4 text-lg font-bold text-gray-900">
                   Select a dispute
                 </h2>
+
                 <p className="mt-2 max-w-sm text-sm text-gray-500">
                   Choose a dispute from the queue to view its evidence,
                   purchase information, payout status and resolution options.
@@ -719,15 +777,18 @@ export default function AdminDisputesPage() {
               </div>
             ) : (
               <div className="space-y-6 p-5 sm:p-6">
+
                 {/* Detail heading */}
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                       Dispute reference
                     </p>
+
                     <h2 className="mt-1 break-all text-lg font-bold text-gray-900">
                       {selected.id}
                     </h2>
+
                     <p className="mt-1 text-xs text-gray-500">
                       Opened {formatDate(selected.createdAt)}
                     </p>
@@ -748,6 +809,7 @@ export default function AdminDisputesPage() {
                     <p className="font-bold text-red-800">
                       Payout recovery warning
                     </p>
+
                     <p className="mt-1 text-sm text-red-700">
                       The payout may already have been transferred or may
                       be processing. Recording a complaint does not
@@ -756,23 +818,39 @@ export default function AdminDisputesPage() {
                   </div>
                 )}
 
-                {/* Dispute information */}
+                {/* Complaint details */}
                 <div>
                   <h3 className="font-bold text-gray-900">
                     Complaint details
                   </h3>
 
                   <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <Info label="Reason" value={titleCase(selected.reason)} />
-                    <Info label="Purchase reference" value={selected.requestId} />
-                    <Info label="Buyer" value={personName(selected.buyer)} />
-                    <Info label="Seller" value={personName(selected.seller)} />
+                    <Info
+                      label="Reason"
+                      value={titleCase(selected.reason)}
+                    />
+
+                    <Info
+                      label="Purchase reference"
+                      value={selected.requestId}
+                    />
+
+                    <Info
+                      label="Buyer"
+                      value={personName(selected.buyer)}
+                    />
+
+                    <Info
+                      label="Seller"
+                      value={personName(selected.seller)}
+                    />
                   </div>
 
                   <div className="mt-3 rounded-xl bg-gray-50 p-4">
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                       Buyer's description
                     </p>
+
                     <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-700">
                       {selected.description}
                     </p>
@@ -798,6 +876,7 @@ export default function AdminDisputesPage() {
                           <span className="break-all">
                             Evidence {index + 1}
                           </span>
+
                           <span className="shrink-0 font-semibold">
                             Open ↗
                           </span>
@@ -820,8 +899,12 @@ export default function AdminDisputesPage() {
                   <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <Info
                       label="Produce"
-                      value={selected.request?.listing?.cropName ?? 'Not available'}
+                      value={
+                        selected.request?.listing?.cropName ??
+                        'Not available'
+                      }
                     />
+
                     <Info
                       label="Quantity"
                       value={
@@ -830,26 +913,34 @@ export default function AdminDisputesPage() {
                           : 'Not available'
                       }
                     />
+
                     <Info
                       label="Purchase amount"
                       value={formatMoney(selected.request?.totalAmount)}
                     />
+
                     <Info
                       label="Payment date"
                       value={formatDate(selected.request?.paidAt)}
                     />
+
                     <Info
                       label="Delivery date"
                       value={formatDate(selected.request?.deliveredAt)}
                     />
+
                     <Info
                       label="Payout status"
-                      value={titleCase(selected.request?.payout?.status ?? 'NOT CREATED')}
+                      value={titleCase(
+                        selected.request?.payout?.status ?? 'NOT CREATED',
+                      )}
                     />
+
                     <Info
                       label="Payout amount"
                       value={formatMoney(selected.request?.payout?.amount)}
                     />
+
                     <Info
                       label="Payout release date"
                       value={formatDate(selected.request?.payout?.releaseAt)}
@@ -874,6 +965,7 @@ export default function AdminDisputesPage() {
                       <p className="whitespace-pre-wrap text-sm leading-6 text-blue-900">
                         {selected.sellerResponse}
                       </p>
+
                       <p className="mt-2 text-xs text-blue-700">
                         Submitted {formatDate(selected.sellerRespondedAt)}
                       </p>
@@ -891,27 +983,31 @@ export default function AdminDisputesPage() {
                     <h3 className="font-bold text-emerald-900">
                       Recorded resolution
                     </h3>
+
                     <p className="mt-2 text-sm text-emerald-800">
                       {titleCase(selected.resolution)}
                     </p>
+
                     {selected.resolutionNote && (
                       <p className="mt-2 whitespace-pre-wrap text-sm text-emerald-800">
                         {selected.resolutionNote}
                       </p>
                     )}
+
                     {selected.resolutionAmount !== null &&
                       selected.resolutionAmount !== undefined && (
                         <p className="mt-2 text-sm font-semibold text-emerald-900">
                           Amount: {formatMoney(selected.resolutionAmount)}
                         </p>
                       )}
+
                     <p className="mt-2 text-xs text-emerald-700">
                       Resolved {formatDate(selected.resolvedAt)}
                     </p>
                   </div>
                 )}
 
-                {/* Resolution form */}
+                {/* Admin resolution form */}
                 {!selected.resolution &&
                   selected.status !== 'CLOSED' && (
                     <div className="border-t border-gray-100 pt-6">
@@ -932,7 +1028,9 @@ export default function AdminDisputesPage() {
                         <select
                           value={resolution}
                           onChange={(event) =>
-                            setResolution(event.target.value as DisputeResolution)
+                            setResolution(
+                              event.target.value as DisputeResolution,
+                            )
                           }
                           className="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm outline-none focus:border-emerald-500"
                         >
@@ -966,7 +1064,8 @@ export default function AdminDisputesPage() {
                           />
 
                           <p className="mt-1 text-xs text-gray-500">
-                            Purchase amount: {formatMoney(selected.request?.totalAmount)}
+                            Purchase amount:{' '}
+                            {formatMoney(selected.request?.totalAmount)}
                           </p>
                         </div>
                       )}
@@ -992,6 +1091,7 @@ export default function AdminDisputesPage() {
                           <p className="text-sm font-bold text-amber-900">
                             Important: refund execution
                           </p>
+
                           <p className="mt-1 text-sm leading-6 text-amber-800">
                             This action records the admin's refund decision.
                             It does not automatically send money back to the
@@ -1004,11 +1104,13 @@ export default function AdminDisputesPage() {
 
                       <button
                         type="button"
-                        onClick={submitResolution}
+                        onClick={() => void submitResolution()}
                         disabled={saving}
                         className="mt-5 w-full rounded-xl bg-emerald-700 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        {saving ? 'Saving decision...' : 'Submit admin decision'}
+                        {saving
+                          ? 'Saving decision...'
+                          : 'Submit admin decision'}
                       </button>
                     </div>
                   )}
@@ -1030,7 +1132,10 @@ function Info({
 }) {
   return (
     <div className="min-w-0 rounded-xl border border-gray-100 bg-gray-50 p-3">
-      <p className="text-xs font-medium text-gray-500">{label}</p>
+      <p className="text-xs font-medium text-gray-500">
+        {label}
+      </p>
+
       <p className="mt-1 break-words text-sm font-semibold text-gray-900">
         {value}
       </p>

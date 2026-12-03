@@ -11,10 +11,12 @@ import {
   DisputeResolution,
   DisputeStatus,
   PayoutStatus,
+  RefundStatus,
   Prisma,
 } from '@lyeph/database';
 
 import { PrismaService } from '../prisma/prisma.service';
+import { PaymentsService } from '../payments/payments.service';
 
 import {
   CreateDisputeDto,
@@ -80,7 +82,10 @@ type AdminListQuery = {
 
 @Injectable()
 export class DisputesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly payments: PaymentsService,
+  ) {}
 
   // ---------------------------------------------------------
   // SHARED: PAGINATED DISPUTE LIST
@@ -138,10 +143,8 @@ export class DisputesService {
     dto: CreateDisputeDto,
   ) {
     return this.prisma.$transaction(async (db) => {
-      /*
-       * Lock the purchase request to coordinate dispute creation
-       * with payout processing.
-       */
+      // Lock the purchase request to coordinate dispute creation
+      // with payout processing.
       const locked = await db.$queryRaw<
         Array<{ id: string }>
       >`
@@ -254,7 +257,6 @@ export class DisputesService {
     });
   }
 
-  // Backward-compatible method
   async mine(buyerId: string) {
     return this.buyerDisputes(buyerId);
   }
@@ -314,8 +316,7 @@ export class DisputesService {
       ...dispute,
       recoveryLimited:
         dispute.request.payout?.status === PayoutStatus.PAID ||
-        dispute.request.payout?.status ===
-          PayoutStatus.PROCESSING,
+        dispute.request.payout?.status === PayoutStatus.PROCESSING,
     };
   }
 
@@ -385,7 +386,6 @@ export class DisputesService {
     });
   }
 
-  // Backward-compatible method
   async sellerResponse(
     disputeId: string,
     sellerId: string,
@@ -408,7 +408,6 @@ export class DisputesService {
     return this.listDisputes(where, query);
   }
 
-  // Backward-compatible method
   async adminList(query: AdminListQuery = {}) {
     const where: Prisma.DisputeWhereInput = {
       ...(query.status ? { status: query.status } : {}),
@@ -426,86 +425,140 @@ export class DisputesService {
     adminId: string,
     dto: ResolveDisputeDto,
   ) {
-    return this.prisma.$transaction(async (db) => {
-      const dispute = await db.dispute.findUnique({
-        where: {
-          id: disputeId,
-        },
-        include: {
-          request: {
-            include: {
-              payout: true,
-            },
+    const dispute = await this.prisma.dispute.findUnique({
+      where: {
+        id: disputeId,
+      },
+      include: {
+        request: {
+          include: {
+            payout: true,
           },
         },
-      });
+      },
+    });
 
-      if (!dispute) {
-        throw new NotFoundException('Dispute not found.');
-      }
+    if (!dispute) {
+      throw new NotFoundException('Dispute not found.');
+    }
 
+    if (
+      dispute.status === DisputeStatus.RESOLVED ||
+      dispute.status === DisputeStatus.CLOSED
+    ) {
+      throw new BadRequestException(
+        'This dispute has already been resolved or closed.',
+      );
+    }
+
+    const totalAmount = new Prisma.Decimal(
+      dispute.request.totalAmount,
+    );
+
+    let resolutionAmount: Prisma.Decimal | null = null;
+
+    const refundDecision =
+      dto.resolution === DisputeResolution.REFUND_BUYER ||
+      dto.resolution === DisputeResolution.PARTIAL_REFUND;
+
+    // Determine the refund amount.
+    if (
+      dto.resolution === DisputeResolution.REFUND_BUYER
+    ) {
+      resolutionAmount = totalAmount;
+    }
+
+    if (
+      dto.resolution === DisputeResolution.PARTIAL_REFUND
+    ) {
       if (
-        dispute.status === DisputeStatus.RESOLVED ||
-        dispute.status === DisputeStatus.CLOSED
+        dto.resolutionAmount === undefined ||
+        dto.resolutionAmount === null
       ) {
         throw new BadRequestException(
-          'This dispute has already been resolved or closed.',
+          'Enter the amount to be refunded for a partial refund.',
         );
       }
 
-      const totalAmount = new Prisma.Decimal(
-        dispute.request.totalAmount,
+      resolutionAmount = new Prisma.Decimal(
+        dto.resolutionAmount,
       );
 
-      let resolutionAmount: Prisma.Decimal | null = null;
-
       if (
-        dto.resolution === DisputeResolution.REFUND_BUYER
+        !resolutionAmount.isFinite() ||
+        resolutionAmount.lte(0) ||
+        resolutionAmount.gte(totalAmount) ||
+        resolutionAmount.decimalPlaces() > 2
       ) {
-        resolutionAmount = totalAmount;
-      }
-
-      if (
-        dto.resolution === DisputeResolution.PARTIAL_REFUND
-      ) {
-        if (
-          dto.resolutionAmount === undefined ||
-          dto.resolutionAmount === null
-        ) {
-          throw new BadRequestException(
-            'Enter the amount to be refunded for a partial refund.',
-          );
-        }
-
-        resolutionAmount = new Prisma.Decimal(
-          dto.resolutionAmount,
+        throw new BadRequestException(
+          'A partial refund must be greater than zero, less than the full purchase amount, and have no more than two decimal places.',
         );
+      }
+    }
 
-        if (
-          resolutionAmount.lte(0) ||
-          resolutionAmount.gte(totalAmount)
-        ) {
-          throw new BadRequestException(
-            'A partial refund must be greater than zero and less than the full purchase amount.',
-          );
-        }
+    const payoutStatus = dispute.request.payout?.status;
+
+    const payoutCanStillBeHeld =
+      !payoutStatus ||
+      payoutStatus === PayoutStatus.PENDING ||
+      payoutStatus === PayoutStatus.FAILED;
+
+    const keepPayoutOnHold =
+      refundDecision && payoutCanStillBeHeld;
+
+    // -----------------------------------------------------
+    // REFUND DECISIONS: EXECUTE THROUGH PAYSTACK
+    // -----------------------------------------------------
+
+    if (refundDecision) {
+      const refund = await this.payments.initiateDisputeRefund({
+        disputeId,
+        adminId,
+        amount: resolutionAmount!.toString(),
+        customerNote: dto.resolutionNote,
+        merchantNote: `LyephAgric AI dispute ${disputeId}`,
+      });
+
+      let nextStatus: DisputeStatus;
+      let refundExecution: string;
+      let message: string;
+      let resolvedAt: Date | null = null;
+
+      switch (refund.status) {
+        case RefundStatus.PROCESSED:
+          nextStatus = DisputeStatus.RESOLVED;
+          refundExecution = 'PROCESSED';
+          resolvedAt = new Date();
+          message =
+            'The refund has been processed by Paystack. This does not independently confirm that the buyer’s bank account has been credited.';
+          break;
+
+        case RefundStatus.FAILED:
+          nextStatus = DisputeStatus.REFUND_FAILED;
+          refundExecution = 'FAILED';
+          message =
+            'Paystack reported that the refund failed. The dispute remains available for administrator review.';
+          break;
+
+        case RefundStatus.NEEDS_ATTENTION:
+        case RefundStatus.REQUIRES_REVIEW:
+          nextStatus = DisputeStatus.UNDER_REVIEW;
+          refundExecution = 'REQUIRES_REVIEW';
+          message =
+            'The refund requires manual administrator review. Do not initiate another refund until the existing transaction has been reconciled with Paystack.';
+          break;
+
+        case RefundStatus.PENDING:
+        case RefundStatus.PROCESSING:
+        default:
+          nextStatus = DisputeStatus.REFUND_PENDING;
+          refundExecution = 'PENDING';
+          message =
+            'The refund request has been submitted to Paystack and is awaiting completion. The dispute remains pending.';
+          break;
       }
 
-      const refundDecision =
-        dto.resolution === DisputeResolution.REFUND_BUYER ||
-        dto.resolution === DisputeResolution.PARTIAL_REFUND;
-
-      const payoutStatus = dispute.request.payout?.status;
-
-      const payoutCanStillBeHeld =
-        !payoutStatus ||
-        payoutStatus === PayoutStatus.PENDING ||
-        payoutStatus === PayoutStatus.FAILED;
-
-      const keepPayoutOnHold =
-        refundDecision && payoutCanStillBeHeld;
-
-      const updated = await db.dispute.updateMany({
+      const updated = await this.prisma.dispute.updateMany({
         where: {
           id: disputeId,
           status: {
@@ -519,44 +572,89 @@ export class DisputesService {
           resolution: dto.resolution,
           resolutionNote: dto.resolutionNote,
           resolutionAmount,
-          status: DisputeStatus.RESOLVED,
+          status: nextStatus,
           resolvedById: adminId,
-          resolvedAt: new Date(),
+          resolvedAt,
           payoutHold: keepPayoutOnHold,
         },
       });
 
       if (updated.count === 0) {
-        throw new BadRequestException(
-          'This dispute was just updated. Refresh and try again.',
+        throw new ConflictException(
+          'This dispute was updated by another administrator. Refresh and inspect the refund record.',
         );
       }
 
-      const resolved = await db.dispute.findUnique({
-        where: {
-          id: disputeId,
-        },
-        include: disputeInclude,
-      });
+      const updatedDispute =
+        await this.prisma.dispute.findUnique({
+          where: {
+            id: disputeId,
+          },
+          include: disputeInclude,
+        });
 
       return {
-        dispute: resolved,
+        dispute: updatedDispute,
+        refund,
         payoutHold: keepPayoutOnHold,
         recoveryLimited:
           payoutStatus === PayoutStatus.PAID ||
           payoutStatus === PayoutStatus.PROCESSING,
-        refundExecution: refundDecision
-          ? 'NOT_PROCESSED'
-          : 'NOT_REQUIRED',
-        message: refundDecision
-          ? keepPayoutOnHold
-            ? 'The refund decision has been recorded and the seller payout remains on hold. The actual refund must still be processed and verified through the payment provider.'
-            : 'The refund decision has been recorded, but the seller payout has already entered processing or has been paid. Recovery may be limited. No automatic Paystack refund has been executed.'
-          : dto.resolution ===
-              DisputeResolution.RELEASE_SELLER_PAYOUT
-            ? 'The seller payout hold has been released. The payout will be eligible for processing when its release time has passed.'
-            : 'The dispute decision has been recorded. No refund is required.',
+        refundExecution,
+        message,
       };
+    }
+
+    // -----------------------------------------------------
+    // NON-REFUND DECISIONS
+    // -----------------------------------------------------
+
+    const updated = await this.prisma.dispute.updateMany({
+      where: {
+        id: disputeId,
+        status: {
+          notIn: [
+            DisputeStatus.RESOLVED,
+            DisputeStatus.CLOSED,
+          ],
+        },
+      },
+      data: {
+        resolution: dto.resolution,
+        resolutionNote: dto.resolutionNote,
+        resolutionAmount: null,
+        status: DisputeStatus.RESOLVED,
+        resolvedById: adminId,
+        resolvedAt: new Date(),
+        payoutHold: false,
+      },
     });
+
+    if (updated.count === 0) {
+      throw new ConflictException(
+        'This dispute was just updated. Refresh and try again.',
+      );
+    }
+
+    const resolved = await this.prisma.dispute.findUnique({
+      where: {
+        id: disputeId,
+      },
+      include: disputeInclude,
+    });
+
+    return {
+      dispute: resolved,
+      payoutHold: false,
+      recoveryLimited:
+        payoutStatus === PayoutStatus.PAID ||
+        payoutStatus === PayoutStatus.PROCESSING,
+      refundExecution: 'NOT_REQUIRED',
+      message:
+        dto.resolution ===
+        DisputeResolution.RELEASE_SELLER_PAYOUT
+          ? 'The seller payout hold has been released. The payout will be eligible for processing when its release time has passed.'
+          : 'The dispute has been resolved. No refund is required.',
+    };
   }
 }

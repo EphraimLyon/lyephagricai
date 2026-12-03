@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -70,22 +71,28 @@ model User {
   emailVerified Boolean    @default(false)
   phoneVerified Boolean    @default(false)
   status        UserStatus @default(ACTIVE)
-  roles         UserRole[]
-  farms         Farm[]
+
+  roles                    UserRole[]
+  farms                    Farm[]
   emailVerificationTokens EmailVerificationToken[]
-  passwordResetTokens PasswordResetToken[]
-  tokenVersion  Int            @default(0)
-  refreshTokens RefreshToken[]
-  listings         Listing[]         @relation("SellerListings")
-  payments Payment[]
-  payoutAccount PayoutAccount?
-  payouts       Payout[]
+  passwordResetTokens     PasswordResetToken[]
+  tokenVersion             Int             @default(0)
+  refreshTokens            RefreshToken[]
+  listings                 Listing[]       @relation("SellerListings")
+  payments                 Payment[]
+  payoutAccount            PayoutAccount?
+  payouts                  Payout[]
+
   buyerDisputes    Dispute[] @relation("BuyerDisputes")
   sellerDisputes   Dispute[] @relation("SellerDisputes")
   resolvedDisputes Dispute[] @relation("ResolvedDisputes")
-  purchaseRequests PurchaseRequest[] @relation("BuyerRequests") 
-  createdAt     DateTime   @default(now())
-  updatedAt     DateTime   @updatedAt
+
+  initiatedRefunds Refund[] @relation("RefundInitiator")
+
+  purchaseRequests PurchaseRequest[] @relation("BuyerRequests")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Role {
@@ -98,8 +105,9 @@ model Role {
 model UserRole {
   userId String
   roleId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
 
   @@id([userId, roleId])
 }
@@ -119,21 +127,23 @@ model Farm {
   ownership    Ownership
   latitude     Float?
   longitude    Float?
-  plots        FarmPlot[]
-  transactions FinanceTransaction[]
+
+  plots            FarmPlot[]
+  transactions     FinanceTransaction[]
   livestockBatches LivestockBatch[]
-  listings Listing[]
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  listings         Listing[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([ownerId])
   @@index([state])
 }
 
 model FarmPlot {
-  id           String      @id @default(uuid())
+  id           String   @id @default(uuid())
   farmId       String
-  farm         Farm        @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  farm         Farm     @relation(fields: [farmId], references: [id], onDelete: Cascade)
   name         String
   sizeHectares Float
   soilType     String?
@@ -157,10 +167,12 @@ model CropCycle {
   status              CropCycleStatus @default(GROWING)
   yieldQuantity       Float?
   yieldUnit           String?
-  records             CropRecord[]
+
+  records      CropRecord[]
   transactions FinanceTransaction[]
-  createdAt           DateTime        @default(now())
-  updatedAt           DateTime        @updatedAt
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([plotId])
 }
@@ -178,7 +190,8 @@ model CropRecord {
 
   @@index([cycleId])
 }
-  // ------------------------ EMAIL VERIFICATION ------------------------
+
+// ------------------------ EMAIL VERIFICATION ------------------------
 
 model EmailVerificationToken {
   id        String   @id @default(uuid())
@@ -227,7 +240,8 @@ model FinanceTransaction {
   date        DateTime
   description String?
   createdAt   DateTime            @default(now())
-    livestockBatchId String?
+
+  livestockBatchId String?
   livestockBatch   LivestockBatch? @relation(fields: [livestockBatchId], references: [id], onDelete: SetNull)
 
   @@index([farmId, date])
@@ -271,20 +285,21 @@ enum LivestockRecordType {
 }
 
 model LivestockBatch {
-  id           String           @id @default(uuid())
-  farmId       String
-  farm         Farm             @relation(fields: [farmId], references: [id], onDelete: Cascade)
-  name         String
-  type         LivestockType
-  breed        String?
-  initialCount Int
-  acquiredDate DateTime
-  source       String?
-  status       LivestockStatus  @default(ACTIVE)
-  records      LivestockRecord[]
-  transactions FinanceTransaction[]
-  createdAt    DateTime         @default(now())
-  updatedAt    DateTime         @updatedAt
+  id            String          @id @default(uuid())
+  farmId        String
+  farm          Farm            @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  name          String
+  type          LivestockType
+  breed         String?
+  initialCount  Int
+  acquiredDate  DateTime
+  source        String?
+  status        LivestockStatus @default(ACTIVE)
+  records       LivestockRecord[]
+  transactions  FinanceTransaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([farmId])
 }
@@ -348,9 +363,11 @@ model Listing {
   lga               String?
   status            ListingStatus     @default(ACTIVE)
   kind              ListingKind       @default(CROP)
-  requests          PurchaseRequest[]
-  createdAt         DateTime          @default(now())
-  updatedAt         DateTime          @updatedAt
+
+  requests PurchaseRequest[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([status, state])
   @@index([sellerId])
@@ -368,13 +385,16 @@ model PurchaseRequest {
   message     String?
   status      PurchaseRequestStatus @default(PENDING)
   respondedAt DateTime?
-  createdAt   DateTime              @default(now())
-  updatedAt   DateTime              @updatedAt
-    paidAt   DateTime?
+
+  paidAt      DateTime?
+  deliveredAt DateTime?
+
   payments Payment[]
-    deliveredAt DateTime?
-  payout      Payout?
-    dispute Dispute?
+  payout   Payout?
+  dispute  Dispute?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([listingId])
   @@index([buyerId])
@@ -404,7 +424,6 @@ enum PaymentStatus {
   FAILED
 }
 
-// Payment records are kept for accounting, so deleting a user or request that has payments is blocked.
 model Payment {
   id               String          @id @default(uuid())
   requestId        String
@@ -418,8 +437,11 @@ model Payment {
   authorizationUrl String?
   gatewayResponse  String?
   paidAt           DateTime?
-  createdAt        DateTime        @default(now())
-  updatedAt        DateTime        @updatedAt
+
+  refunds Refund[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([requestId])
   @@index([buyerId])
@@ -434,10 +456,14 @@ enum PayoutStatus {
   FAILED
 }
 
+// ------------------------------ DISPUTES ----------------------------
+
 enum DisputeStatus {
   OPEN
   UNDER_REVIEW
   AWAITING_SELLER
+  REFUND_PENDING
+  REFUND_FAILED
   RESOLVED
   CLOSED
 }
@@ -468,11 +494,11 @@ model PayoutAccount {
   accountNumber String
   accountName   String
   recipientCode String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
-// One payout per order. Records are kept for accounting, so deleting a user or request that has a payout is blocked.
 model Payout {
   id            String          @id @default(uuid())
   requestId     String          @unique
@@ -485,52 +511,119 @@ model Payout {
   reference     String          @unique
   transferCode  String?
   status        PayoutStatus    @default(PENDING)
-  releaseAt DateTime?
+  releaseAt     DateTime?
   failureReason String?
   paidAt        DateTime?
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([sellerId, status])
 }
 
 model Dispute {
-  id                String            @id @default(uuid())
+  id String @id @default(uuid())
 
-  requestId         String            @unique
-  request           PurchaseRequest   @relation(fields: [requestId], references: [id], onDelete: Restrict)
+  requestId String          @unique
+  request   PurchaseRequest @relation(fields: [requestId], references: [id], onDelete: Restrict)
 
-  buyerId           String
-  buyer             User              @relation("BuyerDisputes", fields: [buyerId], references: [id], onDelete: Restrict)
+  buyerId String
+  buyer   User   @relation("BuyerDisputes", fields: [buyerId], references: [id], onDelete: Restrict)
 
-  sellerId          String
-  seller            User              @relation("SellerDisputes", fields: [sellerId], references: [id], onDelete: Restrict)
+  sellerId String
+  seller   User   @relation("SellerDisputes", fields: [sellerId], references: [id], onDelete: Restrict)
 
-  reason            DisputeReason
-  description       String            @db.Text
-  evidenceUrls      String[]          @default([])
+  reason       DisputeReason
+  description  String         @db.Text
+  evidenceUrls String[]       @default([])
 
-  status            DisputeStatus     @default(OPEN)
+  status DisputeStatus @default(OPEN)
 
-  sellerResponse    String?           @db.Text
+  sellerResponse    String?   @db.Text
   sellerRespondedAt DateTime?
 
-  resolution        DisputeResolution?
-  resolutionNote    String?           @db.Text
-  resolutionAmount  Decimal?          @db.Decimal(16, 2)
-  payoutHold        Boolean           @default(true)
+  resolution       DisputeResolution?
+  resolutionNote   String?            @db.Text
+  resolutionAmount Decimal?           @db.Decimal(16, 2)
+  payoutHold       Boolean            @default(true)
 
-  resolvedById      String?
-  resolvedBy        User?             @relation("ResolvedDisputes", fields: [resolvedById], references: [id], onDelete: SetNull)
+  resolvedById String?
+  resolvedBy   User?   @relation("ResolvedDisputes", fields: [resolvedById], references: [id], onDelete: SetNull)
 
-  resolvedAt        DateTime?
-  closedAt          DateTime?
+  refunds Refund[]
 
-  createdAt         DateTime          @default(now())
-  updatedAt         DateTime          @updatedAt
+  resolvedAt DateTime?
+  closedAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([buyerId, status])
   @@index([sellerId, status])
   @@index([status, createdAt])
   @@index([resolvedById])
+}
+
+// ------------------------------ REFUNDS -----------------------------
+
+enum RefundStatus {
+  PENDING
+  PROCESSING
+  NEEDS_ATTENTION
+  PROCESSED
+  FAILED
+  REQUIRES_REVIEW
+}
+
+model Refund {
+  id String @id @default(uuid())
+
+  // The dispute this refund is intended to resolve.
+  disputeId String
+  dispute   Dispute @relation(fields: [disputeId], references: [id], onDelete: Restrict)
+
+  // The original successful payment being refunded.
+  paymentId String
+  payment   Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+ initiatedById String
+initiatedBy   User   @relation("RefundInitiator", fields: [initiatedById], references: [id], onDelete: Restrict)
+
+  // Internal identifiers and idempotency protection.
+  reference      String @unique
+  idempotencyKey String @unique
+
+  // Refund amount and currency.
+  amount   Decimal @db.Decimal(16, 2)
+  currency String  @default("NGN")
+
+  // Local refund processing state.
+  status RefundStatus @default(PENDING)
+
+  // Paystack identifiers and provider state.
+  paystackRefundId   String? @unique
+  providerStatus     String?
+  transactionReference String
+
+  // Refund notes.
+  customerNote String? @db.Text
+  merchantNote String? @db.Text
+
+  // Provider response and failure information.
+  providerResponse Json?
+  failureReason    String? @db.Text
+
+  // Retry and processing tracking.
+  attemptCount  Int       @default(0)
+  lastAttemptAt DateTime?
+  processedAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([disputeId, status])
+  @@index([paymentId])
+  @@index([initiatedById])
+  @@index([status, createdAt])
+  @@index([transactionReference])
 }

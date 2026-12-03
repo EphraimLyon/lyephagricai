@@ -54,7 +54,7 @@ export class DisputesController {
   }
 
   // -------------------------------------------------------
-  // BUYER: VIEW OWN DISPUTES
+  // BUYER: OWN DISPUTES
   // -------------------------------------------------------
 
   @Roles(RoleCode.BUYER, RoleCode.PROCESSOR)
@@ -70,7 +70,7 @@ export class DisputesController {
   }
 
   // -------------------------------------------------------
-  // SELLER: VIEW DISPUTES AGAINST THEIR SALES
+  // SELLER: DISPUTES AGAINST THEIR SALES
   // -------------------------------------------------------
 
   @Roles(RoleCode.FARMER)
@@ -86,7 +86,7 @@ export class DisputesController {
   }
 
   // -------------------------------------------------------
-  // ADMIN: VIEW ALL DISPUTES
+  // ADMIN: ALL DISPUTES
   // -------------------------------------------------------
 
   @Roles(RoleCode.ADMIN)
@@ -98,7 +98,7 @@ export class DisputesController {
   }
 
   // -------------------------------------------------------
-  // SELLER: RESPOND TO A DISPUTE
+  // SELLER: RESPOND
   // -------------------------------------------------------
 
   @Roles(RoleCode.FARMER)
@@ -108,15 +108,15 @@ export class DisputesController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: SellerDisputeResponseDto,
   ) {
-    return this.disputes.sellerRespond(
-      id,
-      req.user.id,
-      dto,
-    );
+   return this.disputes.sellerRespond(
+  id,
+  req.user.id,
+  dto,
+);
   }
 
   // -------------------------------------------------------
-  // ADMIN: RESOLVE A DISPUTE
+  // ADMIN: RESOLVE
   // -------------------------------------------------------
 
   @Roles(RoleCode.ADMIN)
@@ -126,11 +126,11 @@ export class DisputesController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: ResolveDisputeDto,
   ) {
-    return this.disputes.resolve(
-      id,
-      req.user.id,
-      dto,
-    );
+ return this.disputes.resolve(
+  id,
+  req.user.id,
+  dto,
+);
   }
 
   // -------------------------------------------------------
@@ -148,21 +148,10 @@ export class DisputesController {
     @Req() req: any,
     @Param('id', ParseUUIDPipe) id: string,
   ) {
-    // The service expects: dispute ID, user ID, then user roles.
-    // Normalize roles because authentication strategies may expose
-    // either a string or an array.
-    const roles: string[] = Array.isArray(req.user.roles)
-      ? req.user.roles
-      : typeof req.user.roles === 'string'
-        ? [req.user.roles]
-        : req.user.role
-          ? [req.user.role]
-          : [];
-
-    return this.disputes.getOne(
-      id,
-      req.user.id,
-      roles,
-    );
+return this.disputes.getOne(
+  id,
+  req.user.id,
+  req.user.roles,
+);
   }
 }

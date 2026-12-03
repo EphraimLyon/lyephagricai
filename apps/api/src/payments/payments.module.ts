@@ -14,10 +14,15 @@ import { PaystackClient } from './paystack.client';
     PayoutsController,
   ],
   providers: [
-    PaymentsService,
-    PayoutsService,
-    PayoutsScheduler,
-    PaystackClient,
-  ],
+  PaymentsService,
+  PayoutsService,
+  PayoutsScheduler,
+  PaystackClient,
+],
+exports: [
+  PaymentsService,
+  PayoutsService,
+  PaystackClient,
+],
 })
 export class PaymentsModule {}

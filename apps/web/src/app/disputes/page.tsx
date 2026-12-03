@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
@@ -78,6 +78,12 @@ type Dispute = {
   recoveryLimited?: boolean;
 };
 
+type StoredUser = {
+  id?: string;
+  roles?: string[];
+  role?: string;
+};
+
 const reasons: { value: DisputeReason; label: string }[] = [
   { value: 'ITEM_NOT_RECEIVED', label: 'I did not receive my order' },
   { value: 'WRONG_ITEM', label: 'Wrong item delivered' },
@@ -107,12 +113,40 @@ function PersonName({ person }: { person?: Person }) {
   return <>{person.firstName} {person.lastName}</>;
 }
 
+function getStoredRoles(): string[] {
+  const storedUser = localStorage.getItem('user');
+
+  if (!storedUser) return [];
+
+  try {
+    const user = JSON.parse(storedUser) as StoredUser;
+
+    if (Array.isArray(user.roles)) {
+      return user.roles
+        .map((role) =>
+          typeof role === 'string'
+            ? role
+            : String(role),
+        );
+    }
+
+    if (user.role) {
+      return [user.role];
+    }
+
+    return [];
+  } catch {
+    return [];
+  }
+}
+
 export default function DisputesPage() {
   const router = useRouter();
 
   const [roles, setRoles] = useState<string[] | null>(null);
   const [items, setItems] = useState<Dispute[]>([]);
   const [loading, setLoading] = useState(true);
+  const [checkingAccess, setCheckingAccess] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
@@ -125,9 +159,6 @@ export default function DisputesPage() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [sellerResponses, setSellerResponses] = useState<Record<string, string>>({});
   const [respondingId, setRespondingId] = useState<string | null>(null);
-
-  const [authorized, setAuthorized] = useState(false);
-const [checkingAccess, setCheckingAccess] = useState(true);
 
   const [resolutionValues, setResolutionValues] = useState<
     Record<string, { resolution: DisputeResolution; note: string; amount: string }>
@@ -156,30 +187,82 @@ const [checkingAccess, setCheckingAccess] = useState(true);
         result = await api<Dispute[]>('/disputes/mine');
       }
 
-      setItems(result);
+      setItems(Array.isArray(result) ? result : []);
     } catch (err) {
-      setError((err as Error).message);
+      setError((err as Error).message || 'Unable to load disputes.');
+      setItems([]);
     } finally {
       setLoading(false);
     }
   }, []);
 
-// Check that the user is logged in.
-// The backend remains responsible for enforcing administrator permissions.
-useEffect(() => {
-  const token =
-    localStorage.getItem('accessToken') ||
-    localStorage.getItem('token');
+  // Authenticate the user and retrieve their roles.
+  useEffect(() => {
+    let active = true;
 
-  if (!token) {
-    router.replace('/login');
-    setCheckingAccess(false);
-    return;
-  }
+    async function initialize() {
+      const token =
+        localStorage.getItem('token') ||
+        localStorage.getItem('accessToken');
 
-  setAuthorized(true);
-  setCheckingAccess(false);
-}, [router]);
+      if (!token) {
+        router.replace('/login');
+        return;
+      }
+
+      try {
+        // Read roles from the stored user object first.
+        let currentRoles = getStoredRoles();
+
+        // If roles are unavailable, ask the backend for the authenticated
+        // user's profile. The backend remains the source of truth.
+        if (currentRoles.length === 0) {
+          const profile = await api<{
+            roles?: string[];
+            role?: string;
+          }>('/auth/me');
+
+          if (Array.isArray(profile.roles)) {
+            currentRoles = profile.roles;
+          } else if (profile.role) {
+            currentRoles = [profile.role];
+          }
+        }
+
+        if (!active) return;
+
+        if (currentRoles.length === 0) {
+          setError(
+            'Your account roles could not be identified. Please log out and log in again.',
+          );
+          setRoles([]);
+          setLoading(false);
+          return;
+        }
+
+        setRoles(currentRoles);
+        await load(currentRoles);
+      } catch (err) {
+        if (!active) return;
+
+        setError(
+          (err as Error).message ||
+            'Unable to verify your account. Please log in again.',
+        );
+        setLoading(false);
+      } finally {
+        if (active) {
+          setCheckingAccess(false);
+        }
+      }
+    }
+
+    initialize();
+
+    return () => {
+      active = false;
+    };
+  }, [router, load]);
 
   async function openDispute(e: React.FormEvent) {
     e.preventDefault();
@@ -191,28 +274,52 @@ useEffect(() => {
       return;
     }
 
+    if (description.trim().length < 20) {
+      setError('Your description must contain at least 20 characters.');
+      return;
+    }
+
     const evidenceUrls = evidence
       .split('\n')
       .map((url) => url.trim())
       .filter(Boolean);
 
+    if (evidenceUrls.length > 10) {
+      setError('You can submit a maximum of 10 evidence links.');
+      return;
+    }
+
+    if (evidenceUrls.some((url) => {
+      try {
+        return new URL(url).protocol !== 'https:';
+      } catch {
+        return true;
+      }
+    })) {
+      setError('Every evidence link must be a valid HTTPS URL.');
+      return;
+    }
+
     setCreating(true);
 
     try {
-      await api(`/disputes/requests/${encodeURIComponent(requestId.trim())}`, {
-        method: 'POST',
-        body: JSON.stringify({
-          reason,
-          description,
-          evidenceUrls,
-        }),
-      });
+      await api(
+        `/disputes/requests/${encodeURIComponent(requestId.trim())}`,
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            reason,
+            description: description.trim(),
+            evidenceUrls,
+          }),
+        },
+      );
 
       setNotice('Your dispute has been submitted successfully.');
       setRequestId('');
       setDescription('');
       setEvidence('');
-      router.replace('/disputes');
+
       await load(roles ?? []);
     } catch (err) {
       setError((err as Error).message);
@@ -282,7 +389,10 @@ useEffect(() => {
       return;
     }
 
-    if (value.resolution === 'PARTIAL_REFUND' && Number(value.amount) <= 0) {
+    if (
+      value.resolution === 'PARTIAL_REFUND' &&
+      (!Number.isFinite(Number(value.amount)) || Number(value.amount) <= 0)
+    ) {
       setError('Enter a valid partial refund amount.');
       return;
     }
@@ -296,14 +406,17 @@ useEffect(() => {
         method: 'PATCH',
         body: JSON.stringify({
           resolution: value.resolution,
-          resolutionNote: value.note,
+          resolutionNote: value.note.trim(),
           ...(value.resolution === 'PARTIAL_REFUND'
             ? { resolutionAmount: Number(value.amount) }
             : {}),
         }),
       });
 
-      setNotice('The dispute decision has been recorded.');
+      setNotice(
+        'The dispute decision has been recorded. Any refund must still be processed and verified separately.',
+      );
+
       await load(roles ?? []);
     } catch (err) {
       setError((err as Error).message);
@@ -312,8 +425,12 @@ useEffect(() => {
     }
   }
 
-  if (!roles) {
-    return <AppShell><Spinner /></AppShell>;
+  if (checkingAccess || roles === null) {
+    return (
+      <AppShell>
+        <Spinner />
+      </AppShell>
+    );
   }
 
   return (
@@ -446,10 +563,12 @@ useEffect(() => {
           {items.map((dispute) => {
             const expanded = expandedId === dispute.id;
             const resolution = resolutionState(dispute.id);
+
             const canRespond =
               isSeller &&
               (dispute.status === 'OPEN' ||
                 dispute.status === 'AWAITING_SELLER');
+
             const canResolve =
               isAdmin &&
               dispute.status !== 'RESOLVED' &&
@@ -687,7 +806,7 @@ useEffect(() => {
                         <p className="text-xs leading-5 text-gray-500">
                           Recording a refund decision does not execute a Paystack
                           refund. The actual refund must be processed and verified
-                          separately before the payout hold is removed.
+                          separately.
                         </p>
 
                         <Button

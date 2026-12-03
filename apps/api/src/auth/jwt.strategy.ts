@@ -1,3 +1,4 @@
+
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
@@ -6,24 +7,58 @@ import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(config: ConfigService, private prisma: PrismaService) {
+  constructor(
+    config: ConfigService,
+    private readonly prisma: PrismaService,
+  ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       secretOrKey: config.getOrThrow<string>('JWT_SECRET'),
     });
   }
 
-  // Runs on every protected request, so a suspended account or a changed
-  // password takes effect immediately, not when the token expires.
-  async validate(payload: { sub: string; roles: string[]; tv?: number }) {
+  async validate(payload: {
+    sub: string;
+    tv?: number;
+  }) {
     const user = await this.prisma.user.findUnique({
-      where: { id: payload.sub },
-      select: { status: true, tokenVersion: true },
+      where: {
+        id: payload.sub,
+      },
+      select: {
+        id: true,
+        status: true,
+        tokenVersion: true,
+        roles: {
+          select: {
+            role: {
+              select: {
+                code: true,
+              },
+            },
+          },
+        },
+      },
     });
 
-    if (!user || user.status !== 'ACTIVE' || user.tokenVersion !== (payload.tv ?? 0)) {
-      throw new UnauthorizedException();
+    if (
+      !user ||
+      user.status !== 'ACTIVE' ||
+      user.tokenVersion !== (payload.tv ?? 0)
+    ) {
+      throw new UnauthorizedException(
+        'Your session is invalid or your account is inactive.',
+      );
     }
-    return { id: payload.sub, roles: payload.roles };
+
+    // Always retrieve current roles from PostgreSQL.
+    const roles = user.roles.map(
+      (userRole) => userRole.role.code,
+    );
+
+    return {
+      id: user.id,
+      roles,
+    };
   }
 }
