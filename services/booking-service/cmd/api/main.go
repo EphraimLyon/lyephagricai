@@ -1,4 +1,3 @@
-
 package main
 
 import (
@@ -7,6 +6,8 @@ import (
 	"os"
 
 	"github.com/gin-gonic/gin"
+	"github.com/lyeph/vehicle-sharing-platform/booking-service/internal/database"
+	"github.com/lyeph/vehicle-sharing-platform/booking-service/internal/handlers"
 )
 
 func main() {
@@ -20,12 +21,17 @@ func main() {
 		port = "8080"
 	}
 
+	db, err := database.Connect(os.Getenv("DATABASE_URL"))
+	if err != nil {
+		log.Fatalf("Database connection failed: %v", err)
+	}
+	defer db.Close()
+
 	gin.SetMode(gin.ReleaseMode)
 
 	router := gin.New()
 	router.Use(gin.Logger(), gin.Recovery())
 
-	// Health check endpoint
 	router.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
 			"status":  "healthy",
@@ -33,7 +39,20 @@ func main() {
 		})
 	})
 
-	// Load-balancing test endpoint
+	router.GET("/ready", func(c *gin.Context) {
+		if err := db.Ping(c.Request.Context()); err != nil {
+			c.JSON(http.StatusServiceUnavailable, gin.H{
+				"status": "not ready",
+			})
+			return
+		}
+
+		c.JSON(http.StatusOK, gin.H{
+			"status":   "ready",
+			"database": "connected",
+		})
+	})
+
 	router.GET("/api/v1/booking/instance", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
 			"service":     "booking-service",
@@ -41,6 +60,18 @@ func main() {
 			"message":     "Request successfully handled by Booking Service",
 		})
 	})
+
+	bookingHandler := &handlers.BookingHandler{
+		DB: db,
+	}
+
+	router.POST("/api/v1/booking", bookingHandler.CreateBooking)
+
+	router.GET("/api/v1/booking/vehicle/:vehicleID/availability",
+		bookingHandler.CheckAvailability)
+
+	router.GET("/api/v1/booking/:id",
+		bookingHandler.GetBooking)
 
 	log.Printf(
 		"Booking Service instance %s listening on port %s",
