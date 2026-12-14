@@ -1,0 +1,43 @@
+
+_format_version: "3.0"
+_transform: true
+
+upstreams:
+  - name: booking-upstream
+    algorithm: round-robin
+
+    healthchecks:
+      active:
+        type: http
+        http_path: /health
+        timeout: 5
+        concurrency: 5
+
+        healthy:
+          interval: 10
+          successes: 2
+
+        unhealthy:
+          interval: 5
+          http_failures: 3
+          tcp_failures: 3
+          timeouts: 3
+
+    targets:
+      - target: booking-1:8080
+        weight: 100
+
+      - target: booking-2:8080
+        weight: 100
+
+services:
+  - name: booking-api
+    protocol: http
+    host: booking-upstream
+    port: 8080
+
+    routes:
+      - name: booking-route
+        paths:
+          - /api/v1/booking
+        strip_path: false
