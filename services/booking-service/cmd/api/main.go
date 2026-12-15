@@ -73,6 +73,9 @@ func main() {
 	router.GET("/api/v1/booking/:id",
 		bookingHandler.GetBooking)
 
+	router.PATCH("/api/v1/booking/:id/status",
+		bookingHandler.UpdateBookingStatus)
+
 	log.Printf(
 		"Booking Service instance %s listening on port %s",
 		instanceID,

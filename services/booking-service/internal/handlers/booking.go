@@ -264,3 +264,109 @@ func (h *BookingHandler) CheckAvailability(c *gin.Context) {
 		Available: available,
 	})
 }
+
+type UpdateBookingStatusRequest struct {
+	Status string `json:"status" binding:"required"`
+}
+
+func (h *BookingHandler) UpdateBookingStatus(c *gin.Context) {
+	bookingID, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid booking ID"})
+		return
+	}
+
+	// TEMPORARY: replace this header with authenticated identity
+	// from JWT middleware before production.
+	actorID, err := uuid.Parse(c.GetHeader("X-Actor-ID"))
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "Valid X-Actor-ID header required",
+		})
+		return
+	}
+
+	var req UpdateBookingStatusRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid status update request",
+		})
+		return
+	}
+
+	req.Status = strings.ToUpper(strings.TrimSpace(req.Status))
+
+	if req.Status != "CONFIRMED" &&
+		req.Status != "REJECTED" &&
+		req.Status != "CANCELLED" {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Unsupported status transition",
+		})
+		return
+	}
+
+	query := `
+		UPDATE bookings
+		SET status = $1, updated_at = NOW()
+		WHERE id = $2
+		  AND (
+		    (
+		      owner_id = $3
+		      AND status = 'PENDING'
+		      AND $1 IN ('CONFIRMED', 'REJECTED')
+		    )
+		    OR
+		    (
+		      renter_id = $3
+		      AND status IN ('PENDING', 'CONFIRMED')
+		      AND $1 = 'CANCELLED'
+		    )
+		  )
+		RETURNING ` + bookingColumns
+
+	booking, err := scanBooking(h.DB.QueryRow(
+		c.Request.Context(),
+		query,
+		req.Status,
+		bookingID,
+		actorID,
+	))
+
+	if errors.Is(err, pgx.ErrNoRows) {
+		var exists bool
+
+		err = h.DB.QueryRow(
+			c.Request.Context(),
+			`SELECT EXISTS(SELECT 1 FROM bookings WHERE id = $1)`,
+			bookingID,
+		).Scan(&exists)
+
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{
+				"error": "Could not verify booking",
+			})
+			return
+		}
+
+		if !exists {
+			c.JSON(http.StatusNotFound, gin.H{
+				"error": "Booking not found",
+			})
+			return
+		}
+
+		c.JSON(http.StatusConflict, gin.H{
+			"error": "You are not permitted to perform this status transition",
+		})
+		return
+	}
+
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Could not update booking status",
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, booking)
+}
