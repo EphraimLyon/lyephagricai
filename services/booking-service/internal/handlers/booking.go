@@ -13,6 +13,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/lyeph/vehicle-sharing-platform/booking-service/internal/middleware"
 	"github.com/lyeph/vehicle-sharing-platform/booking-service/internal/models"
 )
 
@@ -65,9 +66,21 @@ func (h *BookingHandler) CreateBooking(c *gin.Context) {
 		return
 	}
 
-	renterID, err := uuid.Parse(req.RenterID)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid renter_id"})
+	// renterID, err := uuid.Parse(req.RenterID)
+	// if err != nil {
+	// 	c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid renter_id"})
+	// 	return
+	// }
+
+	renterIDValue, exists := c.Get(middleware.UserIDContextKey)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Authentication required"})
+		return
+	}
+
+	renterID, ok := renterIDValue.(uuid.UUID)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid authenticated user"})
 		return
 	}
 

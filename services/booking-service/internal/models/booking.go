@@ -23,7 +23,6 @@ type Booking struct {
 
 type CreateBookingRequest struct {
 	VehicleID   string    `json:"vehicle_id" binding:"required"`
-	RenterID    string    `json:"renter_id" binding:"required"`
 	OwnerID     string    `json:"owner_id" binding:"required"`
 	StartAt     time.Time `json:"start_at" binding:"required"`
 	EndAt       time.Time `json:"end_at" binding:"required"`
