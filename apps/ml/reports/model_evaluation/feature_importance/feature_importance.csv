@@ -1,0 +1,22 @@
+feature,importance_mean,importance_std,importance_rank,interpretation
+fertilizer_k_kg_ha,1748.963185519867,80.66725318652396,1,Performance worsened when shuffled
+crop,1549.8610841887019,41.25065793759047,2,Performance worsened when shuffled
+planting_material_type,1518.4412592394333,47.89934672324238,3,Performance worsened when shuffled
+fertilizer_n_kg_ha,207.25220477655404,21.62793997850585,4,Performance worsened when shuffled
+disease_pressure_score,112.8506386195053,14.805973987753498,5,Performance worsened when shuffled
+pest_pressure_score,100.85564635501281,16.38197063365288,6,Performance worsened when shuffled
+soil_ph,81.31381398564206,8.476112212485171,7,Performance worsened when shuffled
+weed_control,30.10483678838285,5.912246586036871,8,Performance worsened when shuffled
+soil_type,18.872976739814657,3.7726399569887805,9,Performance worsened when shuffled
+fertilizer_p_kg_ha,16.26881265355191,3.6585131531259667,10,Performance worsened when shuffled
+annual_rainfall_mm,15.996679048191107,5.308665077344379,11,Performance worsened when shuffled
+irrigation,13.622245177300465,3.7327484237045465,12,Performance worsened when shuffled
+mean_temperature_c,9.10722525691541,3.221095770077461,13,Performance worsened when shuffled
+organic_matter_pct,3.5514863506685743,1.3616602327787746,14,Performance worsened when shuffled
+planting_month_sin,3.1958639873484342,1.3877602024995495,15,Performance worsened when shuffled
+state,0.8301118556152914,1.6529058506793157,16,Performance worsened when shuffled
+agroecological_zone,-0.08749229012327078,0.683612211943709,17,No measurable benefit or possible noise
+variety,-0.13706675950779754,1.1959641648436912,18,No measurable benefit or possible noise
+farm_size_ha,-0.41801222629986795,1.4866891096451198,19,No measurable benefit or possible noise
+planting_month_cos,-0.8632372847139891,1.5237736921698501,20,No measurable benefit or possible noise
+planting_material_unit,-2.285191534022624,3.3559419982248464,21,No measurable benefit or possible noise

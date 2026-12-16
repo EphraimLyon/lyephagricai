@@ -1,0 +1,17 @@
+{
+    "project": "LyephAgric AI",
+    "dataset": "Synthetic crop-yield dataset",
+    "target": "yield_kg_per_hectare",
+    "best_baseline_model_by_test_mae": "Random Forest",
+    "selection_status": "Provisional baseline selection",
+    "models": [
+        "Dummy Regressor",
+        "Random Forest"
+    ],
+    "evaluation_metrics": [
+        "MAE",
+        "RMSE",
+        "R2"
+    ],
+    "random_state": 42
+}
