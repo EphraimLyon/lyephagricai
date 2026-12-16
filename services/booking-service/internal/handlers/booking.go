@@ -205,10 +205,31 @@ func (h *BookingHandler) GetBooking(c *gin.Context) {
 		return
 	}
 
+	// booking, err := scanBooking(h.DB.QueryRow(
+	// 	c.Request.Context(),
+	// 	`SELECT `+bookingColumns+` FROM bookings WHERE id = $1`,
+	// 	id,
+	// ))
+	
+	userIDValue, exists := c.Get(middleware.UserIDContextKey)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Authentication required"})
+		return
+	}
+
+	userID, ok := userIDValue.(uuid.UUID)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid authenticated user"})
+		return
+	}
+
 	booking, err := scanBooking(h.DB.QueryRow(
 		c.Request.Context(),
-		`SELECT `+bookingColumns+` FROM bookings WHERE id = $1`,
+		`SELECT `+bookingColumns+`
+		FROM bookings
+		WHERE id=$1 AND (renter_id=$2 OR owner_id=$2)`,
 		id,
+		userID,
 	))
 
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -291,11 +312,22 @@ func (h *BookingHandler) UpdateBookingStatus(c *gin.Context) {
 
 	// TEMPORARY: replace this header with authenticated identity
 	// from JWT middleware before production.
-	actorID, err := uuid.Parse(c.GetHeader("X-Actor-ID"))
-	if err != nil {
-		c.JSON(http.StatusUnauthorized, gin.H{
-			"error": "Valid X-Actor-ID header required",
-		})
+	// actorID, err := uuid.Parse(c.GetHeader("X-Actor-ID"))
+	// if err != nil {
+	// 	c.JSON(http.StatusUnauthorized, gin.H{
+	// 		"error": "Valid X-Actor-ID header required",
+	// 	})
+	// 	return
+	// }
+		actorIDValue, exists := c.Get(middleware.UserIDContextKey)
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Authentication required"})
+		return
+	}
+
+	actorID, ok := actorIDValue.(uuid.UUID)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid authenticated user"})
 		return
 	}
 
