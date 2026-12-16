@@ -28,6 +28,9 @@ services:
       INSTANCE_ID: booking-1
       PORT: 8080
       DATABASE_URL: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable"
+      KEYCLOAK_ISSUER: "http://127.0.0.1:8080/realms/lyephvehicle"
+      KEYCLOAK_JWKS_URL: "http://keycloak:8080/realms/lyephvehicle/protocol/openid-connect/certs"
+      JWT_AUDIENCE: "vehicle-booking-api"
     depends_on:
       postgres:
         condition: service_healthy
@@ -47,6 +50,9 @@ services:
       INSTANCE_ID: booking-2
       PORT: 8080
       DATABASE_URL: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable"
+      KEYCLOAK_ISSUER: "http://127.0.0.1:8080/realms/lyephvehicle"
+      KEYCLOAK_JWKS_URL: "http://keycloak:8080/realms/lyephvehicle/protocol/openid-connect/certs"
+      JWT_AUDIENCE: "vehicle-booking-api"
     depends_on:
       postgres:
         condition: service_healthy
@@ -122,6 +128,24 @@ services:
       interval: 15s
       timeout: 10s
       retries: 5
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    container_name: vehicle-keycloak
+    restart: unless-stopped
+    command: start-dev
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: ${POSTGRES_USER}
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres_data:
