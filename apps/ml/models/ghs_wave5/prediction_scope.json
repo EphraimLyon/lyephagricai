@@ -1,0 +1,52 @@
+{
+  "project": "LyephAgricAI",
+  "dataset": "Nigeria GHS Wave 5",
+  "target": "yield_kg_ha",
+  "status": "experimental_not_approved_for_general_production",
+  "eligible_observations": 68,
+  "households": 53,
+  "represented_crop_groups": 9,
+  "singleton_crop_groups": 4,
+  "candidate_model": {
+    "type": "RandomForestRegressor",
+    "leaf_size": 2,
+    "validation": "Leave-One-Household-Out",
+    "mae_kg_ha": 1347.345887,
+    "rmse_kg_ha": 2463.236621,
+    "r2": 0.542514
+  },
+  "unseen_crop_validation": {
+    "method": "Leave-One-Crop-Out",
+    "observations": 68,
+    "crop_groups": 9,
+    "random_forest_with_cropcode": {
+      "mae_kg_ha": 1666.149676,
+      "rmse_kg_ha": 3001.933404,
+      "r2": 0.320535
+    },
+    "random_forest_without_cropcode": {
+      "mae_kg_ha": 1964.822068,
+      "rmse_kg_ha": 3092.919348,
+      "r2": 0.278723
+    }
+  },
+  "supported_claims": [
+    "Experimental estimates for conditions represented in the limited training data",
+    "Research comparisons using the documented validation results"
+  ],
+  "unsupported_claims": [
+    "Reliable predictions for all Nigerian crops",
+    "Reliable predictions for crop types absent from training",
+    "Guaranteed farm-level yield outcomes",
+    "Statistically calibrated prediction confidence"
+  ],
+  "deployment_allowed": false,
+  "required_safeguards": [
+    "Disclose experimental status",
+    "Check crop and feature support",
+    "Flag insufficiently represented crop groups",
+    "Do not invent missing input values",
+    "Do not claim calibrated confidence intervals",
+    "Retain model and data provenance"
+  ]
+}

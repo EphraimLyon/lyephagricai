@@ -67,3 +67,10 @@ apps/ml/data/processed/
 # Generated model artifacts
 apps/ml/models/
 apps/ml/artifacts/
+# Track GHS Wave 5 model documentation only
+!apps/ml/models/
+apps/ml/models/*
+!apps/ml/models/ghs_wave5/
+apps/ml/models/ghs_wave5/*
+!apps/ml/models/ghs_wave5/MODEL_READINESS_REPORT.md
+!apps/ml/models/ghs_wave5/prediction_scope.json
