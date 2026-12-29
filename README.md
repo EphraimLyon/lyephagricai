@@ -1,12 +1,4 @@
-# Lyeph Vehicle Sharing Platform
-
-A peer-to-peer vehicle-sharing platform connecting vehicle owners with people seeking temporary vehicle access.
-
-## Initial Market
-Abuja, Nigeria.
-
-## Architecture
-Polyglot microservices architecture.
+LYEPH AGRIC AI
 
 ## Technology Stack
 
