@@ -223,7 +223,15 @@ export function makeServices(
     config,
   );
 
-  const disputes = new DisputesService(prisma);
+  const payments = new PaymentsService(
+    prisma,
+    paystackClient,
+    mailService,
+    config,
+    payouts,
+  );
+
+  const disputes = new DisputesService(prisma, payments);
 
   return {
     mail,
@@ -231,13 +239,7 @@ export function makeServices(
     jwt,
     auth: new AuthService(prisma, jwt, mailService, config),
     market: new MarketplaceService(prisma, mailService, config),
-    payments: new PaymentsService(
-      prisma,
-      paystackClient,
-      mailService,
-      config,
-      payouts,
-    ),
+    payments,
     payouts,
     disputes,
     strategy: new JwtStrategy(config, prisma),

@@ -15,6 +15,7 @@ import {
 } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../common/jwt-auth.guard';
 import { ChatDto } from './dto/chat.dto';
+import { CropYieldDto } from './dto/crop-yield.dto';
 import { AiService } from './ai.service';
 
 @ApiTags('AI Assistant')
@@ -39,5 +40,16 @@ export class AiController {
       req.user.id,
       dto.message,
     );
+  }
+
+  @Post('crop-yield/predict')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Predict crop yield using the agricultural ML model',
+  })
+  async predictCropYield(
+    @Body() dto: CropYieldDto,
+  ) {
+    return this.aiService.predictCropYield(dto);
   }
 }

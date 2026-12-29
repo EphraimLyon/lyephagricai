@@ -46,3 +46,24 @@ Thumbs.db
 
 # Generated files
 *.tmp
+
+# ==========================================
+# LyephAgricAI - External Agricultural Data
+# ==========================================
+
+# Downloaded World Bank / Nigeria GHS datasets
+apps/ml/data/raw/external/
+
+# Python virtual environments
+apps/ml/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated ML datasets
+apps/ml/data/processed/
+
+# Generated model artifacts
+apps/ml/models/
+apps/ml/artifacts/

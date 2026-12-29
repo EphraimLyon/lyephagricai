@@ -1,0 +1,1944 @@
+            Federal Republic of Nigeria
+         National Bureau of Statistics (NBS)
+
+
+                NIGERIA
+GENERAL HOUSEHOLD SURVEY-PANEL (GHS-PANEL)
+                Wave 5 (2023/2024)
+                 Post-Harvest Visit
+
+
+             Agriculture Questionnaire
+                                                                CONFIDENTIAL
+                                                                      Federal Republic of Nigeria
+                                                              National Bureau of Statistics Abuja, Nigeria
+                                                      GENERAL HOUSEHOLD SURVEY-PANEL
+                                                            Wave 5 (2023/24) Post-Harvest Visit
+                                                                Agriculture Questionnaire
+                                THIS INFORMATION IS STRICTLY CONFIDENTIAL AND IS TO BE USED FOR STATISTICAL PURPOSES ONLY.
+
+SECTION A-1: HOUSEHOLD IDENTIFICATION
+
+                                     Name                                                                                            Code
+1. Zone
+
+2. STATE:
+
+3. LGA
+
+4. SECTOR (Urban=1, Rural=2)
+
+5. EA
+
+6. RIC
+
+7. HOUSEHOLD NO.
+
+8. NAME OF HOUSEHOLD HEAD:
+
+9. ADDRESS OF HOUSEHOLD HEAD:
+
+
+
+10. NAME OF INTERVIEWER:
+
+11. NAME OF SUPERVISOR:
+
+11a. NAME OF RESPONDENT:
+
+                                        Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                        Agriculture Questionnaire                                           2
+                                                                                          TABLE OF CONTENT
+
+
+SECTION                                                                                                                                                                                                          PAGE
+
+ 11A      PLOT ROSTER……………………………………………………………………………………………………..........……………………………………..........…………………………………………………..........……………………
+                                                                                                               4
+
+ A2a      HOUSEHOLD ON-PLOT LABOUR……………………………………………………………………………………………………..........……………………………………..........…………………………………………………...
+                                                                                                                  7
+
+ A2b      HIRED ON-PLOT LABOR………………………………………………………………………………………………......……………………………………..........…………………………………………………..........………………
+                                                                                                               8
+
+ 11C2     INPUT USE ON PLOTS………..……….…………………………...……………………….………………………………………………………………………..........……………………………………………………..........…………
+                                                                                                               10
+
+ 11C3     INPUT ACQUISITION………..……….…………………………...……………………….………………………………………………………………………………………..........……………………………………..........
+                                                                                                               13
+
+  A3i     FIELD CROPS HARVEST…………….……………………………………………………………………..……………………………………..........…………………………………………………..........………………………………
+                                                                                                                  15
+
+ A3iii    TREE AND PERMANENT CROPS HARVEST………..………………………………………………………………………………................……………………………………..........……………………………………………
+                                                                                                                         18
+
+  A3ii    CROP DISPOSITION………………………..……………………………………………………………….......……………………………………..........…………………………………………………..........…………………………
+                                                                                                                 19
+
+ PHL1     POST-HARVEST LABOUR - HOUSEHOLD…………………………………………………………………………………………..........……………………………………..........…………………………………………………..
+                                                                                                                    23
+
+ PHL2     POST-HARVEST LABOUR - HIRED AND EXCHANGE……………..…………………………………………………………….……………………………………..........………………………………………………….........
+                                                                                                                  24
+
+  A4      AGRICULTURE CAPITAL…………..……………………….....…………………………………………...................................…………………………………………………..........…………………………………….........
+                                                                                                                                      26
+
+ A5B      EXTENSION SERVICES I………………………………………………………………………………………........……………………………………..........…………………………………………………..........………………………
+                                                                                                                 27
+
+  12      DIGITAL FARMING INFORMATION…........................................................................................................................…………………………………………………..........……………………………
+                                                                                                                                                                                     28
+
+ 11M      GPS MEASUREMENT…........................................................................................................................…………………………………………………..........……………………………………..........
+                                                                                                                                                                                     40
+
+          PRODUCTION UNITS AND CROP CODES…...............................................................................................................................................................................
+                                                                                                                                                                                                                  41
+
+
+
+
+                                        Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Planting Visit
+                                                                        Agriculture Questionnaire                                                                                                                           3
+SECTION A1. PLOT ROSTER
+
+     1.                              1a.           1b.          1c.         1d.                            2.
+     ENUMERATOR: PREFILLED LIST OF   WAS [PLOT]    WAS PLOT     GPS AREA IN PLOT FLAGGED FOR               PREFILL ALL CROPS         PREFILL: ANY PREFILL: ANY PREFILL: WAS
+     PLOTS FROM                      LISTED AS     MEASURED SQUARE          REMEASUREMENT?                 FROM THE POST-            TREE CROP    FIELD CROP THIS PLOT
+     THE POST PLANTING VISIT         CULTIVATED    USING GPS IN METERS                                     PLANTING SEASON           ON PLOT?     ON PLOT?     COVERED IN
+                                     DURING THE    THE PP?      FROM PP                                                                                        THE MM
+                                     PP VISIT?                                                                                                                 STUDY
+
+                                     PREFILL       PREFILL         PREFILL         PREFILL
+
+
+
+                                                                                                                                       YES...1      YES...1      YES...1
+                                      YES...1         YES...1                            YES...1                                                                 NO....2
+                                                                                                                                       NO....2      NO....2
+                                      NO....2         NO....2                            NO....2
+
+
+
+
+       PLOT NAME AND DESCRIPTION                                                                                  ID CODE
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+
+
+
+                                        Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                        Agriculture Questionnaire                                                                             4
+SECTION A1. PLOT ROSTER
+
+                                  3.                4.                       5.                                                               6.
+     PREFILL: LAST   PLOT         INTERVIEWER:      Does your household How did your household lose/give up                 INTERVIEWER: IS   How much did your
+     INTERVIEW DATE DESCRIPTION   WHO IS            still own or have access ownership or access to [PLOT]                  THE ANSWER        household receive for
+     DEPENDING ON                 RESPONDING        to [PLOT]?                                                              REPORTED [Q5]     [PLOT]?
+     MM PLOTS OR NOT              FOR [PLOT]?                                                                               RELATED TO
+                                                                                LEASE
+                                                                                ENDED.............1                         MONEY?            INCLUDE AN ESTIMATE OF
+                                  LIST FROM                                     RETURNED                                                      TOTAL CASH AND IN-KIND
+                                                                                LOANED LAND.......2
+                    PREFILLED     HOUSEHOLD                                     GAVE TO                ► Q7                                   PAYMENTS.
+                                  ROSTER              YES...1 ► Q8              RELATIVE..........3
+                                                      NO....2                   GAVE TO OTHER                                 YES...1
+                                                                                INDIVIDUAL........4                           NO....2 ► Q7
+                                                                                TAKEN FROM YOU....5 ► NEXT PLOT
+                                                                                SOLD TO
+                                                                                RELATIVE..........6
+                                                                                SOLD TO OTHER
+                                                                                INDIVIDUAL........7
+                                                                                OTHER(SPECIFY)...96
+
+
+
+
+                                     ID CODE                                                                                                            NAIRA
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+
+
+
+                                     Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                     Agriculture Questionnaire                                                                         5
+SECTION A1. PLOT ROSTER
+
+     7.                                       9.             10.                 11.            12.                              13.              14.
+     Why did your household lose/give up      Who is the     Are there any other Who are the Was [NAME IN Q9] the                Who was the      Why is [Q13] no longer the
+     ownership or access to [PLOT]?           primary        household           other decision primary decision maker           primary decision primary decision maker?
+                                              decision       members who are makers for         of [PLOT] at the                 maker of [PLOT]
+      TO OBTAIN                               maker for this decision makers for this [PLOT]? beginning of the                   at the beginning
+      BETTER QUALITY LAND............1
+      TO OBTAIN LAND CLOSER..........2        [PLOT]?        [PLOT]?                            2023/2024 agricultural           of the
+      NOT PROFITABLE.................3                                           SELECT ALL     season?                          2023/2024
+      CANNOT FARM ANYMORE............4                                                                                                              DEATH................1
+      TO INVEST IN BUSINESS..........5                                           THAT APPLY                                      agricultural
+                                                                                                                                                    ILLNESS..............2
+      NEEDED MONEY FOR EDUCATION.....6                                                                                           season?            INJURY...............3
+      NEEDED MONEY FOR OTHER NEEDS...7                                                                                                             PREGNANCY............4
+      TO REPAY DEBT..................8                                                                                                             TEMPORARILY AWAY.....5
+      TAKEN..........................9                                                                                                             PERMANENTLY
+                                                               YES...1                                YES...1 ► NEXT
+      THE LEASE ENDED...............10                                                                                                             MOVED AWAY...........6
+                                                               NO....2 ► Q12                          PLOT
+      OTHER (SPECIFY)...............96                                                                                                             FOCUSING ON OTHER
+                                                                                                                                                   ACTIVITIES...........7
+                                                                                                                                                   OTHER (SPECIFY).....96
+
+
+
+
+                   ►NEXT PLOT                    ID CODE                               ID CODES                                         ID CODE
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+
+
+
+                                           Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                           Agriculture Questionnaire                                                                           6
+SECTION A2a. HOUSEHOLD LABOR
+
+    CAPI              FILTER1             1.                                     2.                      3.                     4.
+    CAPI: WAS THIS    IS [NAME] 5 YEARS   Since [PP/MM INTERVIEW DATE],          Since [PP/MM            During those days, how What activities has [NAME] perfomed
+    [PLOT] CULTIVATED OR OLDER?           has [NAME] worked on [PLOT] on         INTERVIEW DATE], how many hours per day did on [PLOT] since [PP/MM INTERVIEW
+  I DURING THE                            any crop-related activity?             many days per week      [NAME] work on crop- DATE] ?
+  N 2023/2024                             Please exclude post harvest            has [NAME] worked on related activities
+  D AGRICULTURAL                          activities e.g. threshing/shelling,    crop-related activities typically on [PLOT]?   SELECT ALL THAT APPLY
+P I SEASON?                               cleaning, etc.                         typically on [PLOT] ?
+L V (A1Q1a=YES)                                                                                                                 DO NOT READ OUT THE LIST OF
+O I                                                                                                                             ACTIVITIES TO THE RESPONDENT
+T D
+  U
+                                                                                                                                    LAND PREPARATION..........1
+I A
+                                                                                                                                    PLANTING..................2
+D L                                                                                                                                 WEEDING...................3
+          YES...1        YES...1            YES...1                                                                                 RIDGING, FERTILIZING,
+          NO....2 ►      NO....2 ►          NO....2 ► NEXT PERSON-PLOT                                                              OTHER NON-HARVEST
+     I    NEXT PLOT      NEXT PERSON                                                                                                ACTIVITIES................4
+     D                                                                                                                              HARVESTING................5
+                                                                                                                                    SUPERVISION...............6
+
+                                                                                        DAYS (TOTAL)              HOURS PER DAY
+
+
+
+ 1    1
+ 1    2
+ 1    3
+ 1    4
+     ….
+
+
+
+
+ 1
+ 2    1
+ 2    2
+ 2    3
+ 2    4
+….
+     ….
+
+
+
+
+                                       Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                       Agriculture Questionnaire                                                                      7
+SECTION A2b. HIRED AND EXCHANGE LABOR
+
+                                            HIRED LABOR
+                          CAPI              1.                  2.                 3.            4.                5.               6.
+                          CAPI: WAS THIS    Since [PP/MM        Since [PP/MM       Since [PP/MM Since [PP / MM Since [PP/MM         Since the [PP INTERVIEW DATE],
+                          [PLOT] CULTIVATED INTERVIEW DATE], INTERVIEW             INTERVIEW     INTERVIEW         INTERVIEW        what activities did the hired
+                          DURING THE        has your            DATE], how         DATE], how    DATE] how         DATE]normally, [PERSON TYPE] perfom on
+                          2023/2024         household hired     many [PERSON many days did a many hours per how much did            [PLOT]?
+                          AGRICULTURAL      any [PERSON TYPE] TYPE] did you or typical hired     day did a typical your household
+             P            SEASON?           to work on [PLOT]? anyone else in      [PERSON TYPE] hired [PERSON pay per day to SELECT ALL THAT APPLY
+             E            (A1Q1a=YES)       Please exclude      your household work on [PLOT]? TYPE] work on hire a [PERSON
+P            R                              post harvest        hire to work on                  [PLOT]?           TYPE] to work on
+L            S                              activities e.g.     [PLOT]? Please                                     [PLOT]?            LAND PREPARATION.......1
+O            O                              threshing /         exclude post                                                          PLANTING...............2
+                                                                                                                                      WEEDING................3
+T            N                              shelling, cleaning, harvest activities                                                    RIDGING, FERTILIZING,
+                                            etc.                e.g. threshing /                                                      OTHER NON-HARVEST
+                             YES...1                                                                                                  ACTIVITIES.............4
+I            T                                                  shelling,                                                             HARVESTING.............5
+                             NO....2 ►
+D            Y               NEXT PLOT                          cleaning, etc.                                                        SUPERVISION............6
+             P
+                                                YES...1
+             E                                  NO....2 ►
+                                                NEXT
+                                                PERSON-
+                                                TYPE-PLOT
+
+
+                                                                                                                             NAIRA PER DAY
+                                                                        NUMBER               DAYS         HOURS PER DAY
+                                                                                                                              PER PERSON
+
+  1 MEN
+  1 WOMEN
+  1 CHILDREN (UNDER 15)
+  2 MEN
+  2 WOMEN
+  2 CHILDREN (UNDER 15)
+  3 MEN
+  3 WOMEN
+  3 CHILDREN (UNDER 15)
+….
+
+
+
+
+             ….
+
+
+
+
+                                         Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                         Agriculture Questionnaire                                                                   8
+SECTION A2b. HIRED AND EXCHANGE LABOR
+
+                          EXCHANGED LABOR
+                          7.                              8.                  9.                     10.                   11.
+                          Since [PP/MM INTERVIEW          Since [PP/MM        Since [PP/MM           Since [PP/MM          Since [PP/MM INTERVIEW DATE], what
+                          DATE], has any [PERSON TYPE] INTERVIEW DATE], how INTERVIEW DATE], how INTERVIEW DATE] how activities did [PERSON TYPE] perfom on
+                          from other households worked many [PERSON TYPE] many days did a typical many hours per day       [PLOT] without pay?
+                          on [PLOT] free of charge, as    worked on [PLOT]    [PERSON TYPE] work     did a typical [PERSON
+                          exchange labourers or to assist without pay? Please without pay on [PLOT]? TYPE] work without    SELECT ALL THAT APPLY
+             P            for nothing in return? Please exclude post harvest                         pay on [PLOT]?
+             E            exclude post harvest activities activities e.g.
+P            R            e.g. threshing/ shelling,       threshing/shelling,
+L            S            cleaning, etc                   cleaning, etc.
+O            O                                                                                                                       LAND PREPARATION..........1
+T            N                                                                                                                       PLANTING..................2
+                                                                                                                                     WEEDING...................3
+                                                                                                                                     RIDGING, FERTILIZING,
+I            T                                                                                                                       OTHER NON-HARVEST
+D            Y                                                                                                                       ACTIVITIES................4
+                                                                                                                                     HARVESTING................5
+             P                                                                                                                       SUPERVISION...............6
+                              YES...1
+             E                NO....2 ► NEXT
+                              PERSON-TYPE-PLOT
+
+
+
+
+                                                                NUMBER                      DAYS                HOURS PER DAY
+
+
+  1 MEN
+  1 WOMEN
+  1 CHILDREN (UNDER 15)
+  2 MEN
+  2 WOMEN
+  2 CHILDREN (UNDER 15)
+  3 MEN
+  3 WOMEN
+  3 CHILDREN (UNDER 15)
+….
+
+
+
+
+             ….
+
+
+
+
+                                        Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                        Agriculture Questionnaire                                                                  9
+SECTION 11C2. INPUT USE ON PLOT
+
+                   HERBICIDE USE                             PESTICIDE USE                              INORGANIC FERTILIZER USE
+  CAPI             1.                2.                      3.             4.                          5.                        6.
+  CAPI: WAS THIS   Did you or any    What was the total      Did you or any What was the total          Did you or any            Which type(s) of inorganic fertilizer
+  [PLOT]           member of your quantity of herbicide used member of your quantity of other pesticide member of your            did your household use on this
+  CULTIVATED       household use     on [PLOT] during the    household use used on [PLOT] during the household use any            [PLOT] during the 2023/2024
+  DURING THE       any herbicide on 2023/2024 agricultural   any other      2023/2024 agricultural      inorganic fertilizer (e.g agricultural season?
+  2023/2024        [PLOT] during the season?                 pesticide      season?                     NPK, urea, etc) on
+  AGRICULTURAL     2023/2024                                 (excluding                                 [PLOT] during the         SELECT ALL TYPES THAT WERE USED
+P SEASON?          agricultural                              herbicide) on                              2023/2024 agricultural
+L (A1Q1a=YES)      season?                                   [PLOT] during                              season?
+O                                          UNIT CODE                              UNIT CODE
+                                                             the 2023/2024
+T                                     KILOGRAMS (kg)...01    agricultural    KILOGRAMS (kg)...01
+                                      GRAMS (g)........02                    GRAMS (g)........02
+                                      LITRE (l)........03    season?         LITRE (l)........03           YES...1
+I                                    CENTILITRE (cl)..04                            CENTILITRE (cl)..04              NO....2 ► Q10
+     YES...1         YES...1                                                                                                           NPK.............1 (ANSWER Q7)
+D                    NO....2 ►
+     NO....2 ►                                                    YES...1                                                              UREA............2 (ANSWER Q8)
+     NEXT PLOT       Q3                                           NO....2 ►                                                            OTHER(SPECIFY).96 (ANSWER Q9)
+                                                                  Q5
+
+
+
+
+                                         QTY          UNIT                              QTY            UNIT
+1
+2
+3
+4
+5
+6
+7
+8
+ 9
+10
+
+
+
+
+                                          Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                          Agriculture Questionnaire                                                                       10
+SECTION 11C2. INPUT USE ON PLOT
+
+     INORGANIC FERTILIZER USE                                                                                      ORGANIC FERTILIZER USE
+     7.                      8.                          9.                          10.                           11.                    12.
+     What was the total      What was the total          What was the total quantity What is the main reason your Did you or any          What was the quantity of
+     quantity of NPK used on quantity of UREA used on    of [OTHER INORGANIC         household did not use any     member of your         organic fertilizer that your
+     [PLOT] during the       [PLOT] during the           FERTILIZER] used on [PLOT] inorganic fertilizer on [PLOT] household use any      household used on [PLOT]
+     2023/2024 agricultural  2023/2024 agricultural      during the 2023/2024        during the 2023/2024          organic fertilizer on  during the 2023/2024
+     season?                 season?                     agricultural season?        agricultural season?          [PLOT] during the      agricultural season?
+                                                                                                                   2023/2024 agricultural
+P           UNIT CODE                UNIT CODE                    UNIT CODE
+                                                                                      NO NEED..............1       season?
+L                              KILOGRAMS (kg)..01           KILOGRAMS (kg)..01           THEY ARE NOT
+      KILOGRAMS (kg)..01                                                                                                                               UNIT CODE
+O     GRAMS (g).......02       GRAMS (g).......02           GRAMS (g).......02           EFFECTIVE............2
+                                                                                         COULD NOT AFFORD                ORGANIC FERTILIZER
+T                                                                                                                                              KILOGRAMS (kg)..01
+      SACK/BAG(10KG)..10       SACK/BAG(10KG)..10           SACK/BAG(10KG)..10           THEM / TOO                      INCLUDES ANIMAL       GRAMS (g).......02
+      SACK/BAG(25KG)..11       SACK/BAG(25KG)..11           SACK/BAG(25KG)..11           EXPENSIVE............3
+                                                                                         THEY WERE NOT                   DUNG, CROP RESIDUE,
+I     SACK/BAG(50KG)..12       SACK/BAG(50KG)..12           SACK/BAG(50KG)..12                                                                 SACK/BAG(10KG)..10
+      SACK/BAG(100KG).13       SACK/BAG(100KG).13           SACK/BAG(100KG).13           AVAILABLE IN THE                ETC.                  SACK/BAG(25KG)..11
+D                                                                                        SHOPS OR MARKETS /
+                                                                                                                                               SACK/BAG(50KG)..12
+      MUDU, SMALL.....30       MUDU, SMALL.....30           MUDU, SMALL.....30           LIMITED
+                                                                                                                                               SACK/BAG(100KG).13
+      MUDU, LARGE.....31       MUDU, LARGE.....31           MUDU, LARGE.....31           AVAILABILITY.........4
+      TIYA, SMALL.....50       TIYA, SMALL.....50           TIYA, SMALL.....50           COULD NOT GO TO                    YES...1
+      TIYA, MEDIUM....51       TIYA, MEDIUM....51           TIYA, MEDIUM....51           THE MARKET OR                      NO....2 ► Q13
+      TIYA, LARGE.....52       TIYA, LARGE.....52           TIYA, LARGE.....52           SHOPS................5
+                                                                                         OTHER (SPECIFY).....96
+
+                                                                     ►Q11                                                                               ►Q14
+         QTY      UNIT CODE       QTY       UNIT CODE         QTY         UNIT CODE                                                              QTY       UNIT CODE
+1
+2
+3
+4
+5
+6
+7
+8
+ 9
+10
+
+
+
+
+                                           Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                           Agriculture Questionnaire                                                                     11
+SECTION 11C2. INPUT USE ON PLOT
+
+  ORGANIC FERTILIZER USE ANIMAL TRACTION                                                                                      EQUIPMENT AND MACHINERY USE
+  13.                        14.                  15.             16.           17.          18.            19.               20.            21.
+  What is the main reason    Did you or any       How many        How many      How much was How much was Was there           Did you or any Was there anytime
+  your household did not use member of your       days did your days did your spent IN TOTAL spent on       anytime during    member of      during the
+  any organic fertilizer on  household use any household use household use on renting        feeding the    the 2023/2024     your           2023/2024
+  [PLOT] during the          animals for traction animals owned rented animals these animals rented animals agricultural      household use agricultural season
+  2023/2024 agricultural     on [PLOT] during     by the          for animal    for [PLOT]   used for       season that       any            that the machine/
+  season?                    the 2023/2024        household for traction on     during the   traction on    animals were not equipment/      equipment were not
+P                            agricultural season? animal traction [PLOT] during 2023/2024    [PLOT] during available for use machines on available for use
+L                                                 on [PLOT]       the 2023/2024 agricultural the 2023/2024 when you needed [PLOT] during when you needed it
+O                                                 during the      agricultural  season?      agricultural   them for traction the            for [PLOT],
+T                                                 2023/2024       season?                    season?        on [PLOT],        2023/2024      regardless of
+   NO NEED.............1
+   THEY ARE NOT                                   agricultural                  ESTIMATE THE                regardless of     agricultural   ownership?
+I EFFECTIVE...........2                           season?         IF ZERO       NAIRA                       owned or rented? season?
+D THEY WERE NOT                                                   (►Q18)        AMOUNT FOR
+   AVAILABLE /                 YES...1
+   LIMITED                     NO....2 ► Q19                                    IN-KIND
+   AVAILABILITY........3
+   OTHER
+                                                                                EXPENSES
+                                                                                                                         YES.......1   YES...1   YES.......1
+     (SPECIFY)..........96                                                                                               NO........2   NO....2   NO........2
+                                                                                                                         DID NOT                 DID NOT
+                                                                                                                         NEED TO                 NEED TO
+                                                                                                                         USE.......3             USE.......3
+                                                      DAYS              DAYS             NAIRA            NAIRA
+1
+2
+3
+4
+5
+6
+7
+8
+ 9
+10
+
+
+
+
+                                         Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                         Agriculture Questionnaire                                                             12
+SECTION 11C3. INPUT ACQUISITION
+
+                                                     PURCHASED
+  1.                                                 2.                 3.              4.                             5.                  6.
+   CAPI: WAS THIS INPUT USED BY THE HOUSEHOLD DURING Did your household Who in the What was the total quantity of What was the total Of the [QUANTITY
+          THE 2023/2024 AGRICULTURAL SEASON?         purchase any       household paid [INPUT] your household          cost of the [INPUT] IN Q4] of [INPUT]
+                                                     [INPUT] during the       for the   purchased during the 2023/2024 that your           purchased, how
+                                                     2023/2024             purchase of agricultural season?            household           much did your
+                                                     agricultural         this [INPUT]                                 purchased during household use
+                                                     season?                during the                                 the 2023/2024       during the
+I                                                                          2023/2024            UNIT CODE              agricultural        2023/2024
+N                                                    EXCLUDE ANY           agricultural                                season?             agricultural
+                                                                                           KILOGRAMS (kg)..01
+P                                                    INPUT  PURCHASED        season?       GRAMS (g).......02                              season?
+U                      YES...1                       USING                                 LITRE (l).......03          INCLUDE THE
+                       NO....2 ► NEXT                GOVERNMENT            SELECT ALL      CENTILITRE(cl)..04          AMOUNT PAID UP- REPORT QUANTITY
+T
+                       INPUT                         SUBSIDIES            THAT APPLY                                   FRONT AND ANY IN [UNIT IN Q4]
+                                                                                           10KG BAG........10          FUTURE
+I
+                                                                                           25KG BAG........11
+D                                                                                          50KG BAG........12          PAYMENTS
+                                                                                                          100KG BAG.......13
+
+                                                                                                          MUDU, SMALL.....30
+                                                                                                          MUDU, LARGE.....31
+                                                                YES...1                                   TIYA, SMALL.....50
+                                                                NO....2 ►                                 TIYA, MEDIUM....51
+                                                                NEXT INPUT                                TIYA, LARGE.....52
+
+
+                                                                                         ID CODE             QTY           UNIT CODE    NAIRA    QTY
+1 ORGANIC FERTILIZER
+2 INORGANIC FERTILIZER - NPK
+3 INORGANIC FERTILIZER - UREA
+4 INORGANIC FERTILIZER - OTHER (SPECIFY)
+5 PESTICIDE
+6 HERBICIDE
+7 TRACTOR
+8 RIDGER
+
+
+
+
+                                           Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                           Agriculture Questionnaire                                                       13
+SECTION 11C3. INPUT ACQUISITION
+
+  PURCHASED                                           ORGANIC FERTILIZER FROM OWN PRODUCTION MACHINERY
+  7.                                8.                9.                                               10.                     11.                12.
+  From whom did your household      What was the      What was the total QUANTITY of [INPUT] used that Did your household rent How much in total How much did your
+  purchase most of the [INPUT] used distance from the came from own-production or own animals during in any [INPUT] during     did your           household pay for
+  during the 2023/2024 agricultural farm to the place the 2023/2024 agricultural season?               the 2023/2024           household spend transportation to
+  season?                           where the                                                          agricultural season?    to rent in [INPUT] acquire all
+                                    [INPUT] was                                                                                during the         purchased inputs
+                                    purchased? (KM)                                                                            2023/2024          used during the
+I                                                                                                                              agricultural       2023/2024
+                                    IF LESS THAN 1                                     UNITS                                   season?            agricultural season?
+N
+P    AGRICULTURE  INPUT             KILOMETER,                                KILOGRAM (kg)....1
+     DEALER..................1      ENTER ZERO                                20 LITRE BUCKET .2                                                  INCLUDE ALL TRIPS
+U    FELLOW FARMER ..........2
+                                                                                                             YES...1
+                                                                              OX CART .........3             NO....2 ►
+T    GOVERNMENT EXTENSION                                                     WHEELBARROW .....4                                                  FROM AND BACK TO
+                                                                                                             NEXT INPUT
+     OFFICER.................3                                                                                                                    YOUR FARM.
+     FAMILY MEMBER /                                                          10KG BAG........10
+I    RELATIVES...............4                                                25KG BAG........11
+D    LOCAL / OPEN MARKET.....6                                                50KG BAG........12
+     OTHER (SPECIFY)........96                                                     100KG BAG.......13
+
+                                                                                   OTHER (SPECIFY)..96
+
+
+
+
+                                           KM                 QUANTITY                       UNIT                                       NAIRA            NAIRA
+1
+2
+3
+4
+5
+6
+7
+8
+
+
+
+
+                                           Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                           Agriculture Questionnaire                                                                 14
+SECTION A3i. FIELD CROP HARVEST
+
+        1.                          2.        FILTER                     3.                    4.                                          5.
+        PREFILL ALL PLOT-CROP       CROP CODE CAPI: IS THIS [CROP]       In the last visit you What is the reason why your household did   When did your household
+        INFORMATION FROM PP VISIT             ON [PLOT] A                indicated that you not harvest [CROP] from [PLOT] during the      start the harvest of [CROP]
+                                              [TREE/PERMANENT            had planted           2023/2024 agricultural (rainy) season?      from [PLOT]?
+                                              CROP]?                     [CROP] on [PLOT].
+                                                                         Did your              SELECT UP TO TWO
+                                                                         household harvest
+                                                                         any of that [CROP] LATE ONSET OF RAINS...............1
+                                                                                                 EARLY ONSET OF RAINS..............2
+                                                                         on [PLOT] during        ERRATIC RAINS.....................3
+                                                                         the 2023/2024           TOO HEAVY RAINS/HAILSTORMS........4
+                                                                         agricultural (rainy) FLOODING..........................5
+                                                                                                 DROUGHT...........................6
+                                                                         season?                 WATERLOGGING......................7
+P   C                                                                                          MUDSLIDES/LANDSLIDES..............8
+L   R                                                                                          EXTREMELY STRONG WINDS............9
+O   O                                                                                          CYCLONE/TORNADO..................10
+                                                                                               VERY HIGH TEMPERATURES...........11
+T   P                                                                                          INSECTS/PESTS....................12
+                                                                                               DISEASES.........................13
+                                                    YES...1 ► NEXT         YES...1 ► Q5
+I I                                                                                            ANIMALS..........................14
+                                                    CROP/SECTION           NO....2
+                                                                                               FIRE.............................15
+D D                                                                                            THEFT............................16
+                                                    NO....2
+                                                                                               EROSION..........................17
+                                                                                               CIVIL UNREST/VIOLENCE............18
+                                                                                               DISAGREEMENT ON LAND OWNERSHIP...19
+                                                                                               UNABLE TO WORK DUE TO SICKNESS...20
+                                                                                               NO AVAILABLE LABOR...............21
+                                                                                               NOT HARVEST SEASON...............22
+                                                                                               DELAYED/DEFERRED HARVEST........23
+                                                                                               OTHER (SPECIFY)..................96
+
+
+
+
+                                                                                                     FOR OPTION 22 and 23 (►Q15)
+
+                                                                                                   FOR ALL OTHER OPTIONS (►NEXT
+                  CROP NAME            CODE                                                                                                   MONTH           YEAR
+                                                                                                            PLOT/CROP)
+1
+
+
+
+
+                                     Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                     Agriculture Questionnaire                                                                           15
+SECTION A3i. FIELD CROP HARVEST
+
+        6.               7.                                            8.                                         9.
+        Was the area What is the reason why the area harvested         During the 2023/2024 agricultural          How much [CROP] in total did your household harvest from
+        harvested of     of [CROP] on [PLOT] was less than the area    season, approximately what percent         [PLOT] during the 2023/2024 agricultural (rainy) season?
+        [CROP] on        planted?                                      of [PLOT] planted with [CROP] was
+        [PLOT] less than                                               harvested?
+        the area         SELECT UP TO TWO
+        planted?
+
+                         HAVE NOT COMPLETED HARVEST.......24
+                         LATE ONSET OF RAINS...............1
+                         EARLY ONSET OF RAINS..............2
+                                                                                                                                           SEE UNIT CODES
+                         ERRATIC RAINS.....................3
+                                                                          3/4 THREE QUARTERS (75%)...1
+                         TOO HEAVY RAINS/HAILSTORMS........4
+                                                                          2/3 TWO THIRDS (66%).......2
+P   C                    FLOODING..........................5
+                                                                          1/2 HALF (50%).............3                                            CONDITION
+                         DROUGHT...........................6
+L   R                                                                     1/3 ONE THIRD (33%).......4
+                         WATERLOGGING......................7              1/4 ONE QUARTER (25%).....5
+O   O                                                                                                                              UNSHELLED
+                         MUDSLIDES/LANDSLIDES..............8
+                                                                                                                                   (on the cob,
+T   P                    EXTREMELY STRONG WINDS............9
+                                                                                                                                   inside the pod/shell)......1
+                         CYCLONE/TORNADO..................10                                                                       SHELLED
+                         VERY HIGH TEMPERATURES...........11                                                                       (removed from the
+I I                      INSECTS/PESTS....................12                                                                       cob/pod/shell).............2
+D D                      DISEASES.........................13
+         YES...1         ANIMALS..........................14
+         NO....2 ►       FIRE.............................15
+         Q9              THEFT............................16
+                         EROSION..........................17
+                         CIVIL UNREST/VIOLENCE............18
+                         DISAGREEMENT ON LAND OWNERSHIP...19
+                         UNABLE TO WORK DUE TO SICKNESS...20
+                         NO AVAILABLE LABOR...............21
+                         OTHER (SPECIFY)..................96
+
+
+                                                                                                                                                                  CONDITION
+                                                                        HARVEST AREA AS A PERCENT (%) OF                                                           (ONLY FOR
+                                                                                                                    QUANTITY               UNIT           SIZE
+                                                                              PLANTED PLOT AREA                                                                   CROPS WITH
+                                                                                                                                                                     SHELL)
+
+1
+
+
+
+
+                                              Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                              Agriculture Questionnaire                                                                        16
+SECTION A3i. FIELD CROP HARVEST
+
+      10.          11.        12.          13.                                              FILTER 2        14.           15.                                   16.
+      What is the Has your In the harvest What is the reason why some area planted          CAPI: HAS       When did your How much [CROP] does your             Who in the
+      estimated household of [CROP]         with [CROP] on [PLOT] were not harvested?       THE             household     household expect to harvest from      household
+      value of the completed done so far                                                    HOUSEHOLD       complete the [PLOT]?                                made or
+      [CROP]       harvest of on this                                                       COMPLETED       harvest of    (FILTER2=NO) How much more [CROP]     will make
+      harvested [CROP]        [PLOT], is                                                    HARVEST OF      [CROP] from does your household expect to harvest   decisions
+      from         from       there a       LATE ONSET OF RAINS...............1             [CROP] ON       [PLOT]?       from [PLOT]?                          concerning
+      [PLOT]       [PLOT]?    portion of    EARLY ONSET OF RAINS..............2             [PLOT]?                                                             the use of
+                                            ERRATIC RAINS.....................3
+      during the              area planted  TOO HEAVY RAINS/HAILSTORMS........4
+                                                                                            (Q11=YES)                                                           the total
+      2023/2024               with [CROP]   FLOODING..........................5                                                                                 harvested
+      agricultural            that was not  DROUGHT...........................6                                                        SEE UNIT CODES           [CROP]
+                                            WATERLOGGING......................7
+      (rainy)                 harvested     MUDSLIDES/LANDSLIDES..............8
+                                                                                                                                                                from
+P   C season?                 due to        EXTREMELY STRONG WINDS............9                                                                                 [PLOT]?
+L   R                         damages or    CYCLONE/TORNADO..................10                                                          CONDITION
+O   O                                       VERY HIGH TEMPERATURES...........11
+                              shocks?       INSECTS/PESTS....................12                                                UNSHELLED
+                                                                                                                                                                SELECT ALL
+T   P                                       DISEASES.........................13                                                (on the cob,                     THAT
+                                             ANIMALS..........................14                                               inside the pod/shell)......1     APPLY
+I I                                          FIRE.............................15                                               SHELLED
+                                             THEFT............................16                                               (removed from the
+D D                                          EROSION..........................17                                               cob/pod/shell).............2
+                   YES...1    YES...1        CIVIL UNREST/VIOLENCE............18              YES...1
+                   NO....2    NO....2 ►      DISAGREEMENT ON LAND OWNERSHIP...19              NO....2 ►
+                              FILTER2        UNABLE TO WORK DUE TO SICKNESS...20              Q15
+                                             NO AVAILABLE LABOR...............21
+                                             OTHER (SPECIFY)..................96
+
+
+
+
+                                                                                                                                          CONDITION
+                                                                                                               (► Q16)
+                                                                                                                                           (ONLY FOR
+                                                                                                                       QUANTITY UNIT SIZE
+                                                                                                                                          CROPS WITH
+         NAIRA                                                                                              MONTH YEAR                       SHELL)              ID CODE
+
+1
+
+
+
+
+                                          Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                          Agriculture Questionnaire                                                                     17
+SECTION A3iii. TREE AND PERMANENT CROPS HARVEST
+
+        FILTER        17.            18.            19.        20.                            21.         22.          23.                                    24.
+        CAPI: IS THIS In the last 12 When did your Were there What was the cause of           Has your    When did your How much [TREE / PERMANENT            What is the
+         [CROP] ON months, has household start any losses of losses of the [TREE /            household household       CROP] did your household harvest      estimated
+           [PLOT] A your             the harvest of [TREE /    PERMANENT CROP]?               completed complete the       during the last 12 months?         value of the
+            [TREE/    household [TREE /             PERMANENT                                 harvest of  harvest of                                          [TREE /
+        PERMANENT harvested          PERMANENT      CROP]      SELECT UP TO TWO               the [TREE / [TREE /                                             PERMANENT
+            CROP]? any [TREE / CROP] from           before the  LATE ONSET OF                 PERMANENT PERMANENT                                             CROP]
+                      PERMANENT [PLOT] in the       last        RAINS..............1          CROP] from CROP] from                                           harvested
+                                                                EARLY ONSET OF                                                SEE UNIT CODES
+                      CROP] from last 12 months? completed                                    [PLOT]?     [PLOT]?                                             from [PLOT]
+                                                                RAINS..............2
+                      [PLOT]?                       harvest?    ERRATIC RAINS......3                                                                          during the
+                                                                  TOO HEAVY                                                                                   past 12
+                                                                  RAINS/HAILSTORMS...4                                                                        months?
+                                                                  FLOODING...........5                                                    CONDITION
+P   C    YES...1     YES...1                                      DROUGHT............6
+                                                                                                                                   UNSHELLED
+L   R    NO....2 ►   NO....2 ►                                    WATERLOGGING.......7                                             (on the cob,
+         NEXT CROP   NEXT CROP                                    MUDSLIDES /                  YES...1
+O   O                                                                                                                              inside the pod/shell)..1
+         / SECTION                                                LANDSLIDES.........8         NO....2                             SHELLED
+T   P                                                             EXTREMELY STRONG             ► Q23                               (removed from the
+                                                  YES...1         WINDS..............9                                             cob/pod/shell).........2
+                                                  NO....2 ►       CYCLONE/TORNADO...10
+I   I                                             Q21
+                                                                  VERY HIGH
+D   D                                                             TEMPERATURES......11
+                                                                  INSECTS/PESTS.....12
+                                                                  DISEASES..........13
+                                                                  ANIMALS...........14
+                                                                  FIRE..............15
+                                                                  THEFT.............16
+                                                                  EROSION...........17
+                                                                  CIVIL
+                                                                  UNREST/VIOLENCE...18
+                                                                  DISAGREEMENT ON
+                                                                  LAND OWNERSHIP....19
+                                                                  UNABLE TO WORK
+                                                                  DUE TO SICKNESS...20
+                                                                  NO AVAILABLE
+                                                                  LABOR.............21
+                                                                  OTHER (SPECIFY)...96
+
+                                 MONTH YEAR                                                                  MONTH YEAR QUANTITY UNIT SIZE CONDITION             NAIRA
+
+
+
+
+                                          Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                          Agriculture Questionnaire                                                                      18
+SECTION A3ii. CROP DISPOSITION
+
+                                                                                               SALE OF UNPROCESSED CROP
+  1.                              2.        3.                                                 4.               5.                6.                7.
+  CAPI WILL MAKE A LIST OF ALL       CROP   CAPI: IF ONLY ONE [CROP] OR REPORTED               Did your         When did your     Of the [QTY]      What was the
+  HARVESTED CROPS FROM FLAP D. IT CODE      HARVEST IN SAME UNIT IN THE PLOT-CROP              household sell household sell most [UNIT] of         value of the sales
+  WILL NOT LIST CROPS MORE THAN             HARVEST, THEN COMPUTE THE TOTAL                    any unprocessed of the unprocessed [CONDITION] of    of the
+  ONCE. IF THE RESPONDENTS                  HARVEST HERE.                                      [CROP] since the [CROP]?           [CROP]            unprocessed
+C HARVESTED MAIZE FROM 2                    OTHERWISE, ENUMERATOR ASK:                         harvest?                           harvested, how    [CROP]?
+R DIFFERENT PLOTS, CAPI WILL LIST           What was the total harvest of [CROP] from all                                         much of it did
+O MAIZE ONCE.                               your household's plots in the 2023/2024                                               your household    ESTIMATE THE
+P                                           agricultural season?                                                                  sell?             VALUE OF IN-
+                                                                                                  YES...1
+                                                                                                                                                    KIND PAYMENTS
+                                                                                                  NO....2 ►
+N                                                                                                 Q12
+U                                                              SEE UNIT
+M                                                                                                                                        SEE UNIT
+B                                                                                                                                         CODES
+E
+R
+
+
+
+
+             CROP NAME              CODE     QUANTITY        UNIT       SIZE     CONDITION                         MONTH          YEAR   QUANTITY        NAIRA
+
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+9
+10
+
+
+
+
+                                     Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                     Agriculture Questionnaire                                                                      19
+SECTION A3ii. CROP DISPOSITION
+
+     SALE OF UNPROCESSED CROP
+     8.                                      9.                10.             11.                    12.
+     Where did your household sell most of   Who in your       Who in your     How promptly was       Was any of the [CROP] harvested by your household...?
+     the unprocessed [CROP] harvested        household was     household       your household paid
+     during the 2023/2024 agricultural       responsible for   decides on the for the sale of [CROP]? SELECT YES/NO FOR EACH OPTION
+     season?                                 taking the        use of the
+C                                            [CROP] to the     earnings from                           stored for future use
+                                                                                                       (sale, consumption, seed).......................1
+R       ROADSIDE..............1              market and/or     sale of [CROP]?                         used as animal feed.............................2 (►Q14)
+O       MOBILE MARKET.........2              negotiating                                                    consumed by household...........................3 (►Q15)
+        LOCAL MARKET..........3                                                    AT THE TIME              given as in-kind payment for labour.............4 (►Q16)
+P                                            sale?             SELECT ALL          OF THE SALE....1         given as in-kind payment for non-labour.........5 (►Q17)
+        PRIVATE TRADER
+        IN LOCAL MARKET.......4                                THAT APPLY          WITHIN ONE               given as reimbursement for share-cropping.......6 (►Q18)
+        LOCAL MERCHANT/                                                            WEEK...........2         given as gifts..................................7 (►Q19)
+N                                            SELECT ALL                            WITHIN ONE
+        GROCERY...............5                                                                             lost after the harvest due to rotting,
+U       MAIN MARKET...........6              THAT APPLY                            MONTH..........3         insects, rodents, theft, etc....................8 (►Q20)
+        PRIVATE TRADER                                                             ONE MONTH OR             sold after processing (milled, ground,
+M                                                                                  MORE...........4
+        IN MAIN MARKET........7                                                                             dried, cooking oil preparation, etc.)...........9 (►Q21)
+B       PRIVATE COMPANY/
+E       BUSINESS PERSON.......8
+R       FARMGATE..............9
+        OTHER (SPECIFY)......96
+
+
+
+
+                                                 ID CODES          ID CODES
+
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+9
+10
+
+
+
+
+                                             Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                             Agriculture Questionnaire                                                                 20
+SECTION A3ii. CROP DISPOSITION
+
+     OTHER CROP DISPOSITION
+     13.             14.              15.                       16.                17.              18.                   19.             20.               21.
+     Of the [QTY]    Of the [QTY]     Of the [QTY] [UNIT]       Of the [QTY]       Of the [QTY]     Of the [QTY]          Of the [QTY]    Of the [QTY]      Of the [QTY]
+     [UNIT]          [UNIT]           [CONDITION] of the        [UNIT]             [UNIT]           [UNIT]                [UNIT]          [UNIT]            [UNIT]
+     [CONDITION] of [CONDITION] of    [CROP] harvested, how     [CONDITION] of     [CONDITION] of [CONDITION] of          [CONDITION] of  [CONDITION] of [CONDITION] of
+     the [CROP]      the [CROP]       much of it was            the [CROP]         the [CROP]       the [CROP]            the [CROP]      the [CROP]        the [CROP]
+C    harvested, how harvested, how    consumed by your          harvested, how     harvested, how harvested, how          harvested, how  harvested, how harvested, how
+R    much was stored much of it was   household (in raw or      much of it was     much of it was much of it was          much of it was  much of it was much of it was
+O    FOR FUTURE USE used as animal    processed form)?          given as           given as         given as              given as gifts? lost post harvest processed and
+P    (sale,          feed?                                      payment for        payment for non- reimbursement                         due to rotting, sold (ground,
+     consumption,                                               labor (in kind     labor (in-kind   for share-                            insects,          milled, dried,
+N    seed)?                           IF THE HOUSEHOLD          payment)?          payment)?        cropping?             RECORD THE      rodent, theft,    roasted, oil
+U                                     PROCESSED ANY PART FOR                                                              QUANTITY IN RAW etc?              extraction, fruit
+M                                     CONSUMPTION, AS LONG                    RECORD THE      RECORD THE                  UNPROCESSED                       juice, etc)?
+B                                     AS IT HAS BEEN          RECORD THE      QUANTITY IN RAW QUANTITY IN RAW FORM                          RECORD THE
+                                      CONSUMED, INCLUDE IT    QUANTITY IN RAW UNPROCESSED     UNPROCESSED                                   QUANTITY IN RAW RECORD THE
+E
+                                      HERE AS PART OF THE RAW UNPROCESSED     FORM            FORM                                          UNPROCESSED
+R                                                                                                                                                           QUANTITY IN RAW
+                                      PRODUCT.
+                                                              FORM                                                                          FORM            UNPROCESSED
+                                                                                                                                                            FORM
+
+
+
+       QUANTITY        QUANTITY             QUANTITY                QUANTITY           QUANTITY           QUANTITY            QUANTITY        QUANTITY          QUANTITY
+
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+9
+10
+
+
+
+
+                                          Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                          Agriculture Questionnaire                                                                             21
+SECTION A3ii. CROP DISPOSITION
+
+     SALE OF PROCESSED CROP
+     22.                       23.                                      24.                25.               26.         27.                  28.
+     What was the main kind of What was the total quantity of the       What is the total Who in your        Who in the Does the              What is the source of
+     processing of [CROP] for main processed product of [CROP] that     value of the sales household was     household processing of          electricity used for
+     the sold processed crop? was sold?                                 of processed       responsible for   decides on [CROP] require        processing [CROP]?
+                                                                        [CROP]?            taking the        the use of  electricity?
+C                                                                                          processed [CROP] the earnings
+R                                                                                          to the market and from the
+O                                                                                          negotiating/or    sale of
+P     DRYING........1                                                                                                                         PHCN
+                                                                                           sale?             [CROP]?                          ELECTRICITY........1
+      MILLING.......2                     SEE UNIT CODES
+      GRINDING......3                                                                                                                         GENERATOR..........2
+N     ROASTING......4                                                                       SELECT ALL THAT SELECT ALL            YES...1     SOLAR PANEL........3
+      FRYING........5                                                                                                             NO....2 ►   BIOMASS / CROP
+U                                                                                           APPLY           THAT APPLY                        RESIDUE............4
+      OIL                                                                                                                         NEXT CROP
+M     EXTRACTION....6                                                                                                                         MINI-HYDRO.........5
+      JUICE                                                                                                                                   OTHER (SPECIFY)...96
+B
+      EXTRACTION....7
+E     OTHER
+R     (SPECIFY)....96
+
+
+
+
+                               QUANTITY        UNIT           SIZE            NAIRA              ID CODE           ID CODE
+
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+9
+10
+
+
+
+
+                                           Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                           Agriculture Questionnaire                                                                  22
+SECTION PHL1. POST-HARVEST LABOUR - HOUSEHOLD
+
+        CAPI           FILTER        1.                       2.                   3.                   4.                                       5.
+        WAS [CROP]     IS [NAME] 5   Since [CROP] was         Since [CROP] was     Since [CROP] was     What activities has [NAME] perfomed on   How many more days
+        HARVESTED      YEARS OR      harvested, has           harvested, on how    harvested, how       [CROP] since your household harvested    is [NAME] expected to
+        DURING THE     OLDER?        [NAME] worked on         many days has        many hours per day it?                                        work on [CROP] for
+      I
+        AGRICULTURAL                 any post-harvest         [NAME] worked on     did [NAME] typically                                          post-harvest
+      N
+        SEASON                       activities for [CROP],   any post-harvest     work on post-        SELECT ALL THAT APPLY                    activities?
+      D
+        2023/2024?                   beginning with           activities for       harvest activities
+C     I
+                                     shelling, threshing,     [CROP]?              for [CROP]?                                                   IF NONE, RECORD ‘0’
+R     V                                                                                                      SHELLING/THRESHING/PEELING...1
+                                     etc?                                                                    SORTING......................2
+O     I                YES...1                                                                               DRYING.......................3
+P     D                NO....2 ►                                                                             CLEANING.....................4
+                       NEXT          SELECT ALL THAT                                                         PROCESSING (MILLING,
+      U                CROP-PERSON
+          YES...1                    APPLY                                                                   GRINDING, GRATING, COOKING
+I     A   NO....2 ►                                                                                          OIL PRODUCTION, ETC).........5
+D     L   NEXT CROP                                                                                          SUPERVISION..................6
+
+
+      I                                 YES...1
+      D                                 NO....2 ►
+                                        NEXT
+                                        CROP-PERSON
+
+
+                                                                DAYS (TOTAL)          HOURS PER DAY                                                      DAYS
+
+  1    1
+  1    2
+  1    3
+  1    4
+      ….
+
+
+
+
+  1
+  2    1
+  2    2
+  2    3
+  2    4
+….
+
+      ….
+
+
+
+
+                                      Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                      Agriculture Questionnaire                                                                        23
+SECTION PHL2. POST-HARVEST LABOUR - HIRED AND EXCHANGE
+
+                                          HIRED LABOR
+                          CAPI            2.                   3.               4.             5.             6.                      7.
+                          WAS [CROP]      Since [CROP] was     Since [CROP]     Since [CROP]   Since [CROP]   Since [CROP]            Since [CROP] was harvested, what post-
+                          HARVESTED       harvested, has       was harvested, was harvested, was harvested, was harvested,            harvest activities did [PERSON TYPE]
+                          DURING THE      your household       how many         how many days during those    normally, how           perfom on [CROP]?
+                          AGRICULTURAL    hired any            [PERSON TYPE] did a typical     days when      much did your
+                          SEASON          [PERSON TYPE] to     did your         hired [PERSON] hired [PERSON household pay            SELECT ALL THAT APPLY
+             P            2023/2024?      work on post-        household hire work on post- TYPE] worked per day to the
+             E                            harvest activities   to work on post- harvest        on [CROP], how hired [PERSON            SHELLING / THRESHING /
+                                          (shelling,           harvest          activities on  many hours per TYPE] to work            PEELING.....................1
+C            R                                                                                                                         SORTING.....................2
+R            S                            threshing,           activities on    [CROP]?        day did a      on post-                 DRYING......................3
+O            O                            peeling, cleaning,   [CROP]?                         typical        harvest                  CLEANING....................4
+                          YES...1                                                                                                      PROCESSING (MILLING,
+P            N            NO....2 ►       milling,                                             [PERSON TYPE] activities on
+                                                                                                                                       GRINDING, GRATING,
+                          NEXT            grinding,cooking                                     work?          [CROP]?                  COOKING OIL PRODUCTION,
+                          PERSON-                                                                                                      ETC)........................5
+I            T                            oil
+                          TYPE/CROP                                                                                                    SUPERVISION.................6
+D            Y                            production, etc.)                                                          INCLUDE IN-
+             P                            for [CROP]?                                                                KIND
+             E                                                                                                       PAYMENTS
+
+                                             YES...1
+                                             NO....2 ►
+                                             NEXT
+                                             PERSON-
+                                             TYPE/CROP
+                                                                                                     HOURS PER
+                                                                   NUMBER              DAYS                          NAIRA PER DAY
+                                                                                                       DAY
+
+  1 MEN
+  1 WOMEN
+  1 CHILDREN (UNDER 15)
+  2 MEN
+  2 WOMEN
+  2 CHILDREN (UNDER 15)
+  3 MEN
+  3 WOMEN
+  3 CHILDREN (UNDER 15)
+….
+
+
+
+
+             ….
+
+
+
+
+                                         Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                         Agriculture Questionnaire                                                                             24
+SECTION PHL2. POST-HARVEST LABOUR - HIRED AND EXCHANGE
+
+                          EXCHANGE LABOR
+                          8.                               9.                  10.                  11.                   12.
+                          Since the [CROP] was             Since [CROP] was    Since [CROP] was     Since [CROP] was      Since [CROP] was harvested, what post-harvest
+                          harvested, have any [PERSON harvested, how           harvested, how       harvested, how        activities did [PERSON TYPE] perfom on [CROP]?
+                          TYPE] from other households many [PERSON             many days did a      many hours did a
+                          worked on post-harvest           TYPE] worked on     typical [PERSON      typical [PERSON       SELECT ALL THAT APPLY
+                          activities (shelling, threshing, post-harvest        TYPE] work           TYPE] work on
+             P            peeling, cleaning, milling,      activities on       without pay on       [CROP] for free?
+             E            grinding,cooking oil             [CROP] without      post-harvest
+C            R            production, etc.) free of        pay?                activities on
+R            S            charge, as exchange                                  [CROP]?
+                                                                                                                            SHELLING/THRESHING/PEELING.............1
+O            O            labourers or to assist for                                                                        SORTING................................2
+                          nothing in return?                                                                                DRYING.................................3
+P            N                                                                                                              CLEANING...............................4
+                                                                                                                            PROCESSING (MILLING, GRINDING,
+                                                                                                                            GRATING, COOKING OIL PRODUCTION, ETC)..5
+I            T                                                                                                              SUPERVISION............................6
+D            Y
+             P
+             E                 YES...1
+                               NO....2 ► NEXT
+                               PERSON-TYPE/CROP
+
+
+
+
+                                                              NUMBER                  DAYS            HOURS PER DAY
+
+
+  1 MEN
+  1 WOMEN
+  1 CHILDREN (UNDER 15)
+  2 MEN
+  2 WOMEN
+  2 CHILDREN (UNDER 15)
+  3 MEN
+  3 WOMEN
+  3 CHILDREN (UNDER 15)
+….
+
+
+
+
+             ….
+
+
+
+
+                                          Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                          Agriculture Questionnaire                                                                        25
+SECTION A4. AGRICULTURE CAPITAL
+
+1.                                       2.                  3.                                 4.                     5.                        6.
+Does your household own any... [ITEM]?   How many [ITEM]     Is [ITEM] owned by ….              Who in the             Was [ITEM] rented out for How much (NAIRA) in total
+                                         does your household                                    household own(s)       a payment at any time in did your household receive
+ASK FOR EACH ITEM BEFORE (► Q2)          own in total?                                          this [ITEM]?           the last 12 months?       from the rental of [ITEM]?
+
+IF NO TO ALL (►NEXT SECTION)             ONLY CONSIDER                                          SELECT ALL THAT        INCLUDE IN-KIND           ESTIMATE THE NAIRA
+                                                                 ENTIRE
+                                         ITEMS THAT ARE          HOUSEHOLD....1 ► Q5
+                                                                                                APPLY                  PAYMENT                   AMOUNT FOR IN-KIND
+                                         CURRENTLY               SPECIFIC                                                                        PAYMENT
+               YES..1                                            HOUSEHOLD
+                                         FUNCTIONAL
+               NO...2 (►NEXT ITEM)                               MEMBERS......2
+                                                                                                                          YES..1
+                                                                                                                          NO...2 ► NEXT ITEM
+                        ITEM
+          ITEM                                 NUMBER                                                 ID CODES                                             NAIRA
+                        CODE
+
+Tractor                  301
+Plough                   302
+Trailer/Cart             303
+Ridger                   304
+Planter                  305
+Pickup                   306
+Harvester                307
+Water pump               308
+Sprinkler                309
+Sprayer                  312
+Outboard motor           313
+Canoe                    314
+Boat                     315
+Fishing net              316
+Wheelbarrow              318
+Cutlass                  319
+Sickle                   321
+
+
+                                         Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                         Agriculture Questionnaire                                                                            26
+SECTION A5B. EXTENSION SERVICES
+
+  1.                                             2.                           3.                           4.                                  5.
+  During the agricultural season 2023/2024,      Who in your household        How many times did           Which topic(s) did your household   On average, how useful was
+  did you or anyone in your household            received advice/             someone from [SOURCE]        receive information from/through    the advice / information
+S receive any agricultural advice                information through          visit any household          [SOURCE] on?                        received from [SOURCE]?
+O from/through [SOURCE]?                         [SOURCE] during the          member's farm during
+                                                                                                               NEW SEED VARIETIES......1
+U                                                2023/2024 agricultural       the 2023/2024                    PEST CONTROL............2
+R   ASK FOR EACH TOPIC BEFORE (► Q2).            season?                      agricultural season?             FERTILIZER USE..........3
+C                                                                                                              IRRIGATION..............4
+E                                                                                                              COMPOSTING (MANURE).....5
+    IF NO TO ALL (►NEXT SECTION)                 PROBE & SELECT ALL           RECORD THE TOTAL FOR             MARKETING/CROP SALES....6
+                                                                                                               GROWING/SELLING TOBACCO.7
+C                                                THAT APPLY                   THE ENTIRE HOUSEHOLD             ACCESS TO CREDIT........8
+                                                                                                                                                 Very useful.......1
+                                                                                                                                                 Somewhat useful...2
+O                                                                                                              FORESTRY................9         Not very useful...3
+D                                                                                                              GENERAL ANIMAL CARE....10         Not useful........4
+E                                                                                                              ANIMAL DISEASES /                 Harmful...........5
+                                                                                                               VACCINATION............11
+                                                                                                               FISHERY PRODUCTION.....12
+                                                                                                               WEATHER FORECASTS/EXTREME
+                                                                                                               WEATHER EVENT RISK.....13
+                                                          ID CODES                     NUMBER
+1   Government Agricultural
+    Extension Service
+2   Private Agricultural
+    Extension Service
+3   Government Fishery
+    Extension Service
+4   NGO
+5 Agricultural Cooperative /
+  Farmers' Association
+6 Fishing Cooperative
+7 Farmer Field Days /
+   Field School
+8 Village Agricultural
+   Extension Meeting
+9 Agricultural Extension
+    Course
+10 Lead Farmer
+11 Peer Farmer
+   (Neighbor / Relative)
+12 Electronic Media
+   (TV, Radio, Etc…)
+13 Paper Media
+   (Handouts/Flyers)
+14 National weather service
+96 Other (Specify)
+
+                                              Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                              Agriculture Questionnaire                                                                     27
+SECTION 12. DIGITAL FARMING INFORMATION
+
+
+    1.                     2.                                         INTERVIEWER READ: 3.                                                      4.
+    Since the last         What type of information or advice did We want to understand         Did your household seek or receive this         Can you tell us more about the
+    interview on [PP       you receive since the last interview on farmers’ experiences of      information or advice in any of the following   agent(s) with whom you
+    INTERVIEW DATE] did [PP INTERVIEW DATE]?                       working with                 ways:                                           worked? Were they:
+    your household seek                                            organizations and
+    or receive information SELECT ALL THAT APPLY                   community groups that        THIS CAN BE USING A MOBILE PHONE OR             SELECT ALL THAT APPLY
+    or advice for your                                             provide helpful advice and AGENT TO DO ANYTHING. INFORMATION AND
+    farm?                                                          information to farmers       ADVICE CAN RANGE FROM RECEIVING SMS             O
+                                                                                                                                                n
+                             WEATHER                               using a digital device (e.g. WEATHER OR MARKET INFORMATION, USING            t A PRIVATE COMPANY.....1
+                             INFORMATION..................1                                                                                     h A FARMER PRODUCER
+    THIS INFORMATION         CROP MANAGEMENT
+                                                                   a mobile phone).             AN APP THAT PROVIDES ADVICE ON BEST             e ORGANIZATION OR
+    AND ADVICE CAN BE        PRACTICES....................2                                     HARVESTING PRACTICES, OR EVEN RECEIVING         i FARMER COOPERATIVES...2
+                             LIVESTOCK MANAGEMENT                                                                                               r A GOVERNMENT
+H   WEATHER                                                        They can be delivered        ADVICE FROM AN EXTENSION AGENT WITH A           o
+                             PRACTICES....................3
+    INFORMATION,                                                   directly  to a mobile  phone TABLET THAT PROVIDES TRAINING FOR               w PROGRAM OR
+H                            INPUTS AND EQUIPMENT                                                                                               n INSTITUTION OR
+    TRAINING ON HOW          INFORMATION..................4        or through an agent (e.g. FARMING.                                           . AGENCY................3
+I                            INFORMATION ON BUYERS........5                                                                                      A FINANCIAL
+D   TO HARVEST OR            INFORMATION ON PRICES........6 extension working or                                                                 INSTITUTION-BANK OR
+    STORE YOUR CROP,         INFORMATION ON FARM CREDIT            agrovet) that has a digital    On a mobile phone — yours                      MICRO FINANCE.........4
+                             OR BORROWING.................7                                                                                      AN NGO................5
+I   ADVICE ON HOW TO         INFORMATION ON FARM
+                                                                   tool like  a tablet, phone,    or a household member’s /
+                                                                                                  friend’s/ neighbour’s.........1 >> Q5          A VILLAGE SAVINGS
+D   FEED YOUR                INSURANCE....................8 computer, video, or                   From an agent with a phone /                   GROUP OR WOMEN'S
+    LIVESTOCK,               OTHER (SPECIFY).............96        projector.                     tablet/computer/video.........2                GROUP.................6
+                                                                                                  Both on a mobile phone                         SELF-EMPLOYED.........7
+    INFORMATION ON                                                                                                                               OTHER................96
+                                                                                                  and from an agent with a
+    MARKET PRICES, ETC.                                                                           mobile phone / tablet /                        DON'T KNOW OR
+                                                                                                    computer / video..............3              CANNOT SAY...........98
+                                                                                                    No............................4 >>
+                                                                                                    FILTER4
+     YES....1
+     NO....2 >> Q22
+
+
+
+
+                                             Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                             Agriculture Questionnaire                                                                      28
+SECTION 12. DIGITAL FARMING INFORMATION
+
+                                                                                                            USER MODULE
+    FILTER 1      5.                        6.                                               FILTER 2        INTERVIEWER READ: 7.
+       IS Q3=2?   How did you use a         Can you tell us more about who shared                 IS THE    I will now ask you     What information that you mentioned
+                  mobile phone to seek or   information on your mobile phone? Were           RESPONDENT A about your               before came from the digital information
+                  receive information or    they:                                                 USER?     experience with this provider(s)?
+                  advice? What is it                                                                        organization(s),
+                  through:                  SELECT ALL THAT APPLY                              (Q1=1) AND community group(s),
+                                                                                               (Q3=1) AND or agent(s) who
+                  SELECT ALL THAT APPLY                                                       (Q6= option 1 shared information or
+                                              A Private Company.............1
+                                                                                                   to 7)    advice using a digital
+                                              A Farmer Producer                                             device. Going           WEATHER INFORMATION............1
+                   A Phone call.....1         Organization or Farmer                                                                CROP MANAGEMENT PRACTICES......2
+                   SMS..............2                                                        OR (Q1=1) AND forward, I will refer to LIVESTOCK MANAGEMENT
+                                              Cooperatives..................2
+    YES...1 >>     WhatsApp.........3         A Government Program,                               (Q3=3)    them as a digital       PRACTICES......................3
+H   FILTER 2       Facebook.........4         Institution or Agency.........3                               information             INPUTS AND EQUIPMENT
+H                  A Mobile                   A Financial                                                                           INFORMATION....................4
+I   NO....2        Application......5         Institution-Bank or Micro                      OR (Q1=1) AND provider.                INFORMATION ON BUYERS..........5
+                   Internet search by         Finance.......................4                     (Q3=2)                            INFORMATION ON PRICES..........6
+D                  self- Google,              An NGO........................5                                                            INFORMATION ON FARM CREDIT
+                   YouTube, etc.....6         A Village Savings Group                                                                    OR BORROWING...................7
+                   Other                      or Women's Group..............6                                                            INFORMATION ON FARM
+I                  (Specify).......96                                                                                                    INSURANCE......................8
+                                              Don't know (but it is a
+D                                             company, organization,                                                                     OTHER (SPECIFY)...............96
+                                              community group)..............7                  YES....1
+                                              Someone else/Other(not a                         NO.....2 >>
+                                              company, organization,                           FILTER 3
+                                              community group etc) .........8 >>
+                                              IF THIS IS THE ONLY ANSWER >>Q18
+
+
+
+
+                                            Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                            Agriculture Questionnaire                                                                         29
+SECTION 12. DIGITAL FARMING INFORMATION
+
+     USER MODULE
+     8.                       9.                       10.                     11.                     12.                   13.                  14.
+     Since the last interview How many different       Do you feel the         Would you say that the Did you pay for the Did you think the       On a scale of 0-10, how likely
+     on [PP INTERVIEW         digital information      amount of               information or advice information             price charged by the is it that you would
+     DATE] how often did provider(s) did you           information you         from the digital        provided by the       digital information recommend the digital
+     you receive              receive information or   received from the       information provider(s) digital information provider(s) was:       information provider(s) to a
+     information or advice advice from since [PP       digital information     was:                    provider(s) since the                      friend, where 0 is not at all
+     for your farm from the INTERVIEW DATE]?           provider(s) was too                             last interview on [PP                      likely and 10 is extremely
+    A
+    P
+     digital information                               much, too little, or                            INTERVIEW DATE]?                           likely?
+                                                                                 Very
+    Hprovider(s) exactly                               just right:               trustworthy.....1
+    O                           ONE.............1                                Slightly
+    Nwhen you needed it?        TWO.. ..........2
+    E                                                                            trustworthy.....2
+                              THREE OR MORE...3                                  Neither                                          Very poor....1    0 - NOT AT ALL LIKELY
+    C
+    A
+                              DON'T KNOW.....98                                  trustworthy not                                  Poor.........2    1
+H   L
+                                                        TOO MUCH......1
+                                                                                 untrustworthy...3                                Fair.........3    2
+                                                        TOO LITTLE....2                                    YES....1
+H   L
+      All the time...1                                                           Slightly                  NO....2 >> Q14         Good.........4    3
+    .                                                   JUST RIGHT....3                                                           Very good....5    4
+I                                                                                untrustworthy...4
+    . Most of the                                                                Very                                                               5
+D   . time...........2                                                                                                                              6
+                                                                                 untrustworthy...5
+    . Some of the
+    . time...........3
+                                                                                                                                                    7
+     Nearly none of                                                                                                                                 8
+I                                                                                                                                                   9
+     the time.......4
+D                                                                                                                                                   10 - EXTREMELY LIKELY
+
+
+
+
+                                              Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                              Agriculture Questionnaire                                                                            30
+SECTION 12. DIGITAL FARMING INFORMATION
+
+    USER MODULE
+    15.                16.                            17.                     18.                           19.                         20.
+    Has interacting    How has the interaction        Think about all your    Since the last interview on   Did using the digital       Other than information and advice, did
+    with the digital   changed your comfort level     farm-related            [PP INTERVIEW DATE], has      information provider(s)     you also receive other farming-related
+    information        with using digital tools for   information and         your farming experience       make it much easier,        services from the digital information
+    provider(s)        farming? Are you now:          advisory needs. Did the been much better, slightly    slightly easier, neither    provider(s) since the last interview on [PP
+    changed your                                      digital information     better, the same, slightly    easier nor harder, slightly INTERVIEW DATE]? Did you receive:
+    comfort with                                      provider meet none, worse or much worse               harder or much harder for
+    using digital                                     some, most, or all      because of the digital        you to find information or SELECT ALL THAT APPLY
+    tools for                                         your needs?             information provider(s)?      advice since the last
+    farming?                                                                                                interview on [PP
+                                                                                                            INTERVIEW DATE]?
+                        Much more
+                        comfortable.........1                                                                                              Farm inputs and/or farm
+H                                                                                                                                          equipment....................1
+                        More comfortable....2
+H                       More                                                                                                               A service related to
+                                                                                                              MUCH EASIER......1           selling your produce.........2
+I    YES....1           uncomfortable.......3           NONE OF MY              MUCH BETTER......1            SLIGHTLY EASIER..2           Credit.......................3
+     NO....2 >>         Much more                       NEEDS.........1         SLIGHTLY BETTER..2
+D                                                                                                             NEITHER EASIER               Insurance....................4
+     Q14                uncomfortable.......4           SOME OF MY              SAME.............3            NOR HARDER.......3           A digital wallet.............5
+                                                        NEEDS.........2         SLIGHTLY WORSE...4            SLIGHTLY
+                                                                                MUCH WORSE.......5                                         Other support related to
+I                                                       MOST OF MY                                            HARDER...........4           farming.....................96
+                                                        NEEDS.........3                                       MUCH HARDER......5
+D                                                       ALL OF MY
+                                                        NEEDS.........4
+
+
+
+                                                                                                                                                   >> GO TO Q29a
+
+
+
+
+                                              Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                              Agriculture Questionnaire                                                                           31
+SECTION 12. DIGITAL FARMING INFORMATION
+
+                                                                  NON-USER MODULE
+    21.                                           FILTER 3        22.                                FILTER 4        23.                             24.
+    What was the main service you received        IS THE          Since the last interview on [PP    IS THE          Since the last interview on [PP How did you receive this
+    from the digital information provider(s)?     RESPONDENT AN INTERVIEW DATE], who did you RESPONDENT A INTERVIEW DATE], who did                   information?
+                                                  INFORMAL USER? contact for farm-related            NON-USER?       you contact for farm-related
+  BY MAIN SERVICE, WHICH SERVICE DID              Enable Q18 if   information or advice using your WEENABLE Q22 IF WEinformation or advice?          SLEECT ALL THAT APPLY
+  YOU ACCESS FIRST THAT OFFERED AN                (Q1=1) AND      mobile phone?                     AQ1=1 AND       A
+                                                                                                    T               T
+  ADDITIONAL SERVICE. FOR EXAMPLE, I              (Q3=1) AND (Q6=                                   HQ3==4          HSELECT ALL THAT APPLY             IN-PERSON .......1
+  PURCHASED INPUTS FROM A PROVIDER                option 8)       SELECT ALL THAT APPLY             E               E                                  RADIO, TV, OR
+                                                                                                          R                 R
+  THAT SHARED INFORMATION ON HOW TO                                                                       I                 I                           NEWSPAPER........2
+                                                                                                          N                 N                           PHONE CALL.......3
+  APPLY THE INPUTS. THE MAIN PROVIDER                                                                     F                 F                           TEXT MESSAGE.....4
+  IN THIS CASE IS “FARM INPUTS AND/OR                                  VILLAGE CHIEF OR                   O                 O                           EMAIL............5
+                                                                                                          R                 R   A PRIVATE               INTERNET
+                                                                       VILLAGE LEADER..........1
+H FARM EQUIPMENT”.                                  YES...1
+                                                    NO....2 >>         AN INDEPENDENT EXPERT
+                                                                                                          M                 M   COMPANY.............1   WEBSITE..........6
+                                                                                                          A YES...1         A   AN NGO..............2   OTHER...........96
+H                                                   FILTER 4           (E.G. AGRONOMIST OR                T NO....2 >>      T   A GOVERNMENT
+     Information or advice.........1                                   SCIENTIST)..............2
+I                                                                                                           Q25                 AGENCY, PROGRAM,
+     Farm inputs and/or farm                                           FAMILY MEMBER, FRIEND,
+                                                                                                                                OR INSTITUTION......3
+D    equipment.....................2                                   OR ACQUAINTANCE.........3
+                                                                                                                                A FARMER PRODUCER
+      A service related to                                             LOCAL TRADER,
+                                                                                                                                ORGANIZATION........4
+      selling your produce..........3                                  WHOLESALER, SHOPKEEPER..4
+I                                                                                                                               A SHOP OR VENDOR
+      Credit........................4                                  OTHER..................96
+                                                                                                                                IN THE MARKET.......5
+D     Insurance.....................5                                                                                           FRIENDS, FAMILY,
+      Access to a digital wallet....6                                                                                           ACQUAINTANCES.......6
+      Other support related to                                                                                                  OTHER (SPECIFY)....96
+      farming......................96
+                                                                            >> GO TO Q25
+
+
+
+
+                                                Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                                Agriculture Questionnaire                                                                       32
+SECTION 12. DIGITAL FARMING INFORMATION
+
+    NON-USER MODULE
+    25.                    26.                     27.                                 28.                                       INTERVIEWER READ:        29.
+    Do you know of any     Did you have access to Can you please tell me why you       Can you please tell me why you did        Thank you. Now I would Did your household
+    providers (e.g.        any of these providers did not have access to these         not use these providers?                  like to ask about your register for, buy, or
+    companies or           this 2023 rainy season providers?                                                                     experience of            manage insurance for
+    organisations) that    (from April until now)?                                     SELECT ALL THAT APPLY                     registering for, buying, your household's farm,
+    share farm-related                             SELECT ALL THAT APPLY                                                         or managing insurance farm assets, or livestock
+    information with       I.E. WOULD YOU HAVE                                                                                   for your farm, farm      this 2023 rainy season
+                                                                                        DID NOT NEED
+    farmers on a mobile    BEEN ABLE TO RECEIVE                                         INFORMATION.................1            assets, or livestock for (from April until now)?
+    phone or through an    FARM-RELATED                                                 HAD INFORMATION FROM                     your farm this 2023
+                                                    LIMITED CONNECTIVITY                OTHER SOURCES...............2
+    agent with a digital   INFORMATION FROM (PHONE OR INTERNET).....1                   DID NOT FIND THE                         rainy season (from April CAN BE INSURANCE
+    device?                ANY OF THESE             NOT COMFORTABLE WITH                INFORMATION HELPFUL OR                   until now).              FOR CROPS, LIVESTOCK,
+                                                    USING DIGITAL TOOLS.....2           RELEVANT....................3
+H                          PROVIDER(S) THIS         TOO EXPENSIVE...........3
+                                                                                                                                                          OR EQUIPMENT LIKE A
+                                                                                        FOUND THE DIGITAL
+H                          2023/24                  SECURITY CONCERNS.......4           PLATFORM HARD TO USE........4                                     TRACTOR, IRRIGATION
+                           AGRICULTURAL             TOO COMPLEX OR                      DID NOT HAVE FUNDS                                                PUMP, SHED, ETC.
+I                                                   DIFFICULT TO USE........5           TO PAY FOR IT...............5
+D                          SEASON                   POWER OUTAGES OR                    DOES NOT TRUST THE
+                                                   INFRSTRUCTURE                        INFORMATION.................6
+       YES..1                                      CHALLENGES..............6            NOT COMFORTABLE USING
+I      NO...2 >> Q29A                              SERVICES DID NOT                     DIGITAL TOOLS...............7
+                                                   CATER TO NEEDS..........7            OTHER (SPECIFY)............96
+D                                                  OTHER (SPECIFY)........96
+                               YES..1 >>                                                                                                                    YES....1
+                               Q28                                                                                                                          NO.....2 >> GO
+                                                             >>Q29A                                                                                         TO Q43
+                               NO...2
+
+
+
+
+                                           Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                           Agriculture Questionnaire                                                                           33
+SECTION 12. DIGITAL FARMING INFORMATION
+
+
+    30.                                      31.                                                      INTERVIEWER READ: 32.
+    What type of insurance plan was this?    How did you get this insurance?                         Thank you. We want to Did your household register for, buy, or manage
+                                                                                                     understand farmers’    insurance for your farm, farm assets, or livestock
+                                                                                                     experiences of working in any of the following ways:
+       Crop.......................1            I REGISTERED FOR OR PURCHASED                         with organizations and
+       Livestock insurance                     IT ON ITS OWN..........................1
+                                               I RECEIVED IT THROUGH A GOVERNMENT                    community groups       THIS CAN INCLUDE REGISTERING FOR INSURANCE,
+       (cattle, poultry,
+       fisheries, etc.)...........2            AGENCY.................................2              that provide insurance PAYING FOR OR TOPING UP INSURANCE,
+       Farm assets and                         I REGISTERED FOR OR PURCHASED                         services to farmers    RECEIVING A PAY-OUT FROM A PROVIDER, ETC.
+       equipment insurnace........3            IT AS PART OF BUYING INPUTS
+       OTHER(SPECIFY):...........96            (E.G., SEEDS)..........................3              using a digital device
+                                               I REGISTERED FOR OR PURCHASED                         (e.g. a mobile phone).
+                                               IT AS PART OF BUYING FARM EQUIPMENT
+                                               (E.G., SOLAR PUMP).....................4
+                                               I REGISTERED FOR OR PURCHASED                                                     On a mobile phone — yours or a
+H                                                                                                    These can be arranged       household member’s/ friend’s/
+                                               IT AS PART OF BUYING LIVESTOCK
+H                                              (E.G. CATTLE, CHICKEN).................5
+                                                                                                     directly through a          neighbour’s....................1 >> Q30
+                                               I REGISTERED FOR OR PURCHASED                         mobile phone or             From an agent with a phone/
+I                                                                                                                                tablet/computer/video..........2
+                                               IT AS PART OF BORROWING CREDIT                        through an agent (e.g.
+D                                              FOR MY FARM............................6                                          Both on a mobile phone and
+                                               OTHER (SPECIFY).......................96              extension working or        from an agent with a mobile
+                                                                                                                                 phone/ tablet/ computer/video..3
+I                                                                                                    agrovet) that has a         No.............................4 >>
+D                                                                                                    digital tool like a         FILTER8
+                                                                                                     tablet, phone,
+                                                                                                     computer, video, or
+                                                                                                     projector.
+
+
+
+
+                                            Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                            Agriculture Questionnaire                                                                            34
+SECTION 12. DIGITAL FARMING INFORMATION
+
+
+    33.                                  FILTER 5            34.                            35.                                                  FILTER 6
+    Can you tell us more about who the       IS Q32=2?       How did you use a mobile       Can you tell us more about who your household        IS THE RESPONDENT A
+    agent(s) worked with? Were they:                         phone to register for, buy, or purchased farm, farm asset, or livestock insurance   USER?
+                                                             manage insurance? Was it       from on a mobile phone? Were they:
+    SELECT ALL THAT APPLY                                    through:                                                                            (Q29=1) AND (Q32=1) AND
+                                                                                            SELECT ALL THAT APPLY                                (Q35= option 1 to 7)
+                                                             SELECT ALL THAT APPLY
+    O                                                                                                                                            OR (Q29=1) AND (Q32=2)
+    n                                       YES...1 >>
+    t                                       FILTER 6
+    h   A PRIVATE COMPANY..........2        NO....2            A Phone call.....1
+    e   A FARMER PRODUCER                                      SMS..............2             A Private Company...................1              OR (Q29=1) AND (Q32=3)
+    i                                                          WhatsApp.........3             A Farmer Producer Organization
+        ORGANIZATION OR FARMER
+    r                                                          Facebook.........4             or Farmer Cooperatives..............2
+        COOPERATIVES...............3
+H   o                                                          A Mobile                       A Government Program or
+        A GOVERNMENT PROGRAM OR
+    w
+                                                               Application......5             Institution or Agency...............3
+H   n   INSTITUTION OR AGENCY......4
+                                                               Internet search                A Financial Institution-Bank
+    .   A FINANCIAL
+I                                                              by self- Google,               or Micro Finance....................4
+        INSTITUTION-BANK OR
+                                                               YouTube, etc.....6             An NGO..............................5
+D       MICRO FINANCE..............5
+                                                                                              A Village Savings Group or
+        AN NGO.....................6                           Other                                                                              YES....1
+                                                               (SPECIFY).......96             Women's Group.......................6
+        A VILLAGE SAVINGS GROUP                                                                                                                   NO.....2 >>
+I                                                                                             Don't know (but it is a company,
+        OR WOMEN'S GROUP...........7                                                                                                              FILTER 8
+                                                                                              organization, community
+D       DON'T KNOW OR
+                                                                                              group)..............................7
+        CANNOT SAY.................8
+                                                                                              Someone else/Other
+        SELF-EMPLOYED..............1
+                                                                                              (not a company, organization, or
+        OTHER (SPECIFY)...........96
+                                                                                              community group)....................8 >>
+                                                                                              IF THIS IS THE ONLY ANSWER >>Q42
+
+
+
+
+                                         Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                         Agriculture Questionnaire                                                                        35
+SECTION 12. DIGITAL FARMING INFORMATION
+
+  USER MODULE
+  INTERVIEWER READ: 36.                                            37.                  38.               39.           40.                  41.
+  I will now ask you     What insurance related services did you Did you receive a How satisfied were Did you pay Did you think the          Other than registering for,
+  about your             do with the digital insurance provider(s) pay-out from the you with the value of for insurance price of insurance   buying, or managing
+  experience with this in this 2023 rainy season (from April       digital insurance pay-out from the     in this 2023 was:                  insurance, did you also
+  organization(s),       until now)?                               provider(s) in this digital insurance  rainy season                       receive other farming-related
+  community group(s),                                              2023 rainy season provider(s)?         (from April                        services from the digital
+  or agent(s) who you SELECT ALL THAT APPLY                        (from April until                      until now)?                        insurance provider(s) this
+  purchased or                                                     now)?                                                                     2023 rainy season (from April
+  managed farm-                                                                                                                              until now)? Did you receive:
+  related insurance                                                IT IS POSSIBLE THAT
+                          Seeking or receiving                                           Very                            Very poor....1
+                                                                   FARMERS RECEIVE AN
+                                                                                         dissatisfied...1   YES....1
+  from using a digital    information about                        AUTOMATIC PAY-OUT IF                     NO.....2     Poor.........2      SELECT ALL THAT APPLY
+                          insurance policies............1                                Dissatisfied...2                Fair.........3
+H device.  Going                                                   THEY ARE REGISTERED   Neutral........3   >>  Q39
+                          Registering or signing up                FOR SOME TYPES OF
+                                                                                                                         Good.........4
+H forward, I will refer   for insurance.................2
+                                                                   INSURANCES AND THEY
+                                                                                         Satisifed......4                Very good....5
+  to them   as a digital  Making policy and/or                                           Very satisfied.5
+I                         premium payments..............3          DO   NOT NEED  TO                                                          Information on
+D insurance provider.     Making an insurance                      SUBMIT AN INSURANCE                                                        weather.............1
+                          claim.........................4          CLAIM                                                                      Information on
+                          Checking the status of an                                                                                           crop and livestock
+I                         insurance claim...............5                                                                                     management..........2
+                          Receiving a pay-out from an                                                                                         Farm inputs and/or
+D                                                                     YES....1                                                                farm
+                          insurance provider............6
+                          Other insurance related                     NO.....2 >>                                                             equipment...........3
+                          activity ....................96             Q37                                                                     A service related
+                                                                                                                                              to selling your
+                                                                                                                                              produce.............4
+                                                                                                                                              Credit..............5
+                                                                                                                                              Insurance...........6
+                                                                                                                                              A digital wallet....7
+                                                                                                                                              Other support
+                                                                                                                                              related to
+                                                                                                                                              farming (SPECIFY)..96
+
+                                                                                                                                                    >> GO TO Q47a
+
+
+
+
+                                           Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                           Agriculture Questionnaire                                                                    36
+SECTION 12. DIGITAL FARMING INFORMATION
+
+    NON-USER MODULE
+    FILTER 8      42.                              43.             44.              45.                            46.                            47.
+    IS THE        From whom did you register       Do you know of Did you have      Can you please tell me why you Can you please tell me why you If not this
+    RESPONDENT A for, buy, or manage insurance     any providers access to any of   did not have access to these   did not use these providers?   season, has your
+    NON-USER?     for your farm, farm assets, or   (e.g. companies these providers  providers?                                                    household ever
+    ENABLE Q41 IF livestock?                       or              this 2023 rainy                                                                received
+    Q27=1 AND                                      organisations) season (from April LIMITED CONNECTIVITY                                         insurance
+    Q29==4                                         that provide    until now)?       (PHONE OR INTERNET)...1        DID  NOT  NEED                through a
+                     A PRIVATE                                                       NOT COMFORTABLE WITH           INSURANCE.............1
+                     COMPANY...............1       farm, farm                        USING DIGITAL                  HAD OTHER WAYS OF             provider (e.g.
+                     AN NGO................2       asset, or       I.E. WOULD YOU    TOOLS.................2        PROTECTING FARM.......2       organization,
+                     A GOVERNMENT AGENCY,                                            TOO EXPENSIVE.........3        DID NOT UNDERSTAND
+                                                   livestock       HAVE BEEN ABLE                                   HOW INSURANCE WORKS...3
+                                                                                                                                                  community
+                     PROGRAM, OR                                                     SECURITY CONCERNS.....4
+                     INSTITUTION...........3       insurance on a TO PURCHASE OR TOO COMPLEX OR                     DID NOT LIKE THE              group, agent or
+                     A FARMER PRODUCER             mobile phone MANAGE FARM-         DIFFICULT TO USE......5        TERMS / UNFAVOURABLE          company) that
+H                    ORGANIZATION..........4                                         POWER OUTAGES OR               TERMS ................4
+H                    A VILLAGE LEVEL               or through an RELATED             INFRSTRUCTURE                  DID NOT HAVE FUNDS            offers insurance
+      YES...1        SAVINGS ASSOCIATION,          agent with a    INSURANCE FROM CHALLENGES............6           TO  PAY  FOR  IT.........5    on a mobile
+I     NO....2 >>     SAVINGS AND/OR                                                                                 DOES NOT TRUST
+                                                   digital device? ANY OF THESE      SERVICES DID NOT                                             phone or
+D     Q43            CREDIT GROUP..........5                                         CATER TO NEEDS........7        INSURANCE
+                     LOCAL TRADER,                                 PROVIDER(S) THIS OTHER (SPECIFY)......96         PROVIDERS.............6       through an
+                     WHOLESALER,                     YES...1                                                        NOT COMFORTABLE
+I                                                                  2023/24                                          WITH USING DIGITAL
+                                                                                                                                                  agent with a
+                     SHOPKEEPER............6         NO....2 >>
+D                    VILLAGE CHIEF OR VILLAGE        Q47a          AGRICULTURAL                                     TOOLS.................7       digital device?
+                     LEADER................7                       SEASON                                           FOUND THE DIGITAL
+                     FRIENDS, FAMILY,                                                                  >>Q47                  PLATFORM HARD TO
+                     ACQUAINTANCES.........8                                                                                  USE...................8
+                     OTHER, (SPECIFY).....96                                                                                  OTHER (SPECIFY).......9
+                                                                                                                                                        YES...1
+                                                                                                                                                        NO....2
+
+
+                                                                      YES...1 >>Q45
+                                                                      NO....2
+
+
+
+
+                                          Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                          Agriculture Questionnaire                                                                  37
+SECTION 12. DIGITAL FARMING INFORMATION
+
+                            Stacked Use
+    INTERVIEWER READ 48.                                   FILTER 9          49.                50.        FILTER 10            51.                 52.        FILTER 11
+    Thank you! I have a Since the last interview on [PP       CAPI: WAS      Did you purchase Did you      CAPI: WAS            Did you sell crops, Did you    CAPI: WAS
+    few final questions INTERVIEW DATE], which of             OPTION 1       or rent inputs     have       OPTION 2             livestock, and/or have access OPTION 3
+    about your other        these farming or livestock       SELECTED IN     and/or equipment access to SELECTED IN             livestock products to any of   SELECTED IN Q48?
+    farming activities this activities did you do?              Q47?         with the help of a any of     Q48?                 with the help of a these
+    season, and some                                                         provider (e.g.     these                           provider (e.g.      providers?
+    basic profile           SELECT ALL THAT APPLY                            organization or    providers?                      organization or
+    questions.                                                               company) that                                      company) that
+                                                                             farm-related                                       sells your produce
+                           Purchase or rent                                  inputs or           YES...1    YES...1             or shares
+                                                                                                 NO....2                                             YES...1
+                           inputs and/or                                                                    NO....2 >>
+                           equipment for your
+                                                                             equipment using a              FILTER11            information on       NO....2    YES...1
+                           farm...................1         YES...1          mobile phone or                                    buyers or prices                NO....2 >>
+H                                                           NO....2 >>                                                                                          Q54
+                           Sell crops, livestock                             through an agent                                   using a mobile
+H                          and/or livestock                 FILTER10
+I                          products from your                                with a digital                                     phone or through
+                           farm...................2                          device?                                            an agent with a
+D                          Borrow or manage
+                           credit for your                                                                                      digital device?
+                           farm...................3
+I
+D
+
+                                                                              YES...1 >>
+                                                                              FILTER10
+                                                                                                                                 YES...1 >>
+                                                                              NO....2                                            FILTER11
+
+                                                                                                                                 NO....2
+
+
+
+
+                                            Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                            Agriculture Questionnaire                                                                        38
+SECTION 12. DIGITAL FARMING INFORMATION
+
+    Stacked Use                                   RESILIENCE
+    53.                     54.                   55.                                56.                                            57.
+    Did you borrow or       Did you have          Imagine you have an                What would be your main option for             Which of the following was your household’s
+    manage credit for your access to any of       emergency, and you need to         coming up with 100,000 Naira in the next       main source of income in the last 6 months?
+    farm with the help of a these providers?      come up with 100,000 Naira         month?
+    provider (e.g.                                within the month. How easy or                                                     NOTE: EXPLAIN THIS AS 1 MAIN SOURCE WHICH
+    organization or                               difficult would it be to come up                                                  BRINGS IN THE LARGEST PORTION OF THE
+    company) that                                 with this money next month?                                                       HOUSEHOLD’S INCOME.
+    provides credit on a                                                               Not able to come up
+    mobile phone or                                                                    with the funds.................1
+    through an agent with                                                              Use money that you have saved..2
+                                                                                       Borrow money from a                            REGULAR WAGE/SALARY EARNING..........1
+    a digital device?                                                                  microfinance institution                       WAGES FROM OCCASIONAL JOB
+                                                                                       or bank........................3               (CONTRACT)...........................2
+H                                YES...1                                               Borrow money from                              INCOME FROM NON-FARM
+H                                NO....2                                               relatives or friends...........4               BUSINESS.............................3
+                                                                                       Borrow money from a money                      INCOME FROM SALE OF LIVESTOCK
+I                                                                                      lender.........................5               PRODUCE..............................4
+D                                                     Very difficult....1              Sell an asset..................6               INCOME FROM SALE OF CROPS............5
+                                                      Somewhat                         Use money from your                            AGRICULTURAL LABOUR..................6
+                                                      difficult.........2              business or paycheck...........7               CASUAL LABOUR (TEMPORARY)............7
+I     YES...1 >> Q55                                  Neither difficult                Do something else                              REMITTANCES..........................8
+D     NO....2                                         nor easy..........3              (please specify:..............96               PENSION..............................9
+                                                      Somewhat easy.....4              DON'T KNOW....................99               OTHER (SPECIFY).....................96
+                                                      Very easy.........5
+
+
+
+
+                                               Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                               Agriculture Questionnaire                                                                          39
+SECTION 11M. GPS MEASUREMENT
+
+
+     FILTER        1.                             2.                      3.                         4.                 CAPI FILTER   5.           6.
+     CAPI: WAS     INTERVIEWER:   INTERVIEWER:    WHY WAS [PLOT]          WHAT IS THE AREA OF        WHY WAS [PLOT] NOT IS Q1==1?     INTERVIEWER: INTERVIEWER:
+     [PLOT] NOT    WAS [PLOT]     WAS [PLOT]      NOT MEASURED            [PLOT]?                    MEASURED USING                   RECORD THE TAKE A PICTURE
+     MEASURED IN MEASURED BY      MEASURED BY     USING GPS?                                         GPS?                             COORDINATES OF THE PLOT
+     PP BUT IT WAS GPS?           THE SUSO                                GPS DEVICE MEASURED                                         FOR THE      FROM ONE OF
+     CULTIVATED                   FEATURE?                                IN SQ METER                                                 CENTER POINT THE CORNERS.
+     AND STILL                                                                                 WHY WAS [PLOT] NOT                     OF THE PLOT.
+     HAVE ACCESS                                                          MEASURE THE PLOT     MEASURED USING THE
+     TO IT?                                                               USING THE GPS UNIT   SUSO FEATURE?
+                                                   TOO FAR.........1      AND ENTER THE RESULT
+                                                   THE FIELD IS
+                                                   OUT OF LGA......2
+                                                                          HERE. DO NOT OMIT                       YES...1
+                                                   UNWILLINGNESS          RECORDING ZEROS TO                      NO....2 ►
+                   YES...1 ►Q3                     OF THE HOLDER...4      THE RIGHT OF THE                        NEXT PLOT
+                   NO....2                         OTHER                                        TOO FAR.........1
+      YES...1                                                             DECIMAL POINT.
+                                                   (SPECIFY)......96                            THE FIELD IS
+      NO....2 ►
+                                                                                                      OUT OF LGA......2
+      NEXT PLOT
+                                                                                                      UNWILLINGNESS
+                                                                                                      OF THE HOLDER...4
+                                                                                                      OTHER
+                                   YES...1 ►Q3
+                                                                                                      (SPECIFY)......96
+                                   NO....2
+                                                                              YES...1 ►Q4
+                                                                              NO....2
+
+
+                                                                                                                                      GPS
+                                                                                                     (►NEXT PLOT)                     MEASURED IN
+                                                                                                                                      SQ. METER
+ 1                                                                                                                                    _ _ _ _ . _ _
+ 2                                                                                                                                    _ _ _ _ . _ _
+ 3                                                                                                                                    _ _ _ _ . _ _
+ 4                                                                                                                                    _ _ _ _ . _ _
+ 5                                                                                                                                    _ _ _ _ . _ _
+ 6                                                                                                                                    _ _ _ _ . _ _
+ 7                                                                                                                                    _ _ _ _ . _ _
+ 8                                                                                                                                    _ _ _ _ . _ _
+ 9                                                                                                                                    _ _ _ _ . _ _
+10                                                                                                                                    _ _ _ _ . _ _
+
+
+                                         Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                         Agriculture Questionnaire                                                                40
+                                                           PRODUCTION UNIT & CROP CODES
+
+
+                                       CROP CODES                                                                                     SEED UNIT CODES
+
+CROP                  CODE   CROP                               CODE       CROP             CODE                  UNIT                 CODE    UNIT              CODE
+BEANS/COWPEA          1010   GARDEN EGG                         2080       ZOBO              2290                 Kilograms (Kg)         1     Piece Small        80
+CASSAVA               1020   GARLIC                             2090       APPLE             3010                 Grams (g)              2     Piece Medium       81
+COCOYAM               1040   GINGER                             2100       CASHEW            3020                 Litres (l)             3     Piece Large        82
+COTTON                1050   OKRO                               2120       COCOA             3040                 Centilitres (cl)       4
+GROUND NUT/PEANUTS    1060   ONION                              2130       COCONUT           3050                                              Heap Small         90
+GUINEA CORN/SORGHUM   1070   SWEET/BELL PEPPER (TATASHE)        2141       COFFE             3060                 Bin/basket            10     Heap Medium        91
+MAIZE                 1080   SMALL PEPPER (RODO)                2142       GRAPE FRUIT       3080                 Paint Rubber          11     Heap Large         92
+MELON                 1090   CHILLI PEPPER (SHOMBO)             3030       GUAVA             3090                 Milk cup              12
+MILLET/MAIWA          1100   PIGEON PEA                         2150       KOLANUT           3110                 Cigarette cup         13     Bunch Small       100
+RICE                  1110   PINEAPPLE                          2160       LEMON             3120                 Tin                   14     Bunch Medium      101
+WHITE YAM             1121   PLANTAIN                           2170       LIME              3130                                              Bunch Large       102
+YELLOW YAM            1122   IRISH POTATO                       2180       MANDARIN/TANGERINE3150                 Congo small           20
+WATER YAM             1123   SWEET POTATO                       2181       MANGO             3160                 Congo large           21     Basket Small      140
+THREE LEAVE YAM       1124   PUMPKIN                            2190       ORANGE            3170                                              Basket Medium     141
+ACHA                  2010   GREEN VEGETABLE                    2194       OIL PALM TREE     3180                 Mudu Small            30     Basket Large      142
+BAMBARA NUT           2020   SOYA BEANS                         2220       AGBONO(ORO SEED) 3190                  Mudu Large            31
+BANANA                2030   SUGAR CANE                         2230       OIL BEAN          3200                                              Basin Small       150
+BEENI-SEED/SESAME     2040   TEA                                2240       PAWPAW            3210                 Derica Small          40     Basin Medium      151
+CARROT                2050   TOBACCO                            2250       PEAR              3220                 Derica Medium         41     Basin Large       152
+CUCUMBER              2060   TOMATO                             2260       AVOCADO PEAR      3221                 Derica Large          42
+CABBAGE               2070   WALNUT                             2270       RUBBER            3230                 Derica Very Large     43     Bundle Small      160
+LETUS                 2071   WHEAT                              2280       OTHER(SPECIFY)    9999                                              Bundle Medium     161
+                                                                                                                  Tiya Small            50     Bundle Large      162
+                                                                                                                  Tiya Medium           51
+                                                                                                                  Tiya Large            52     Wheelbarrow       170
+                                                                                                                                               Pick-up           180
+                                                                                                                  Kobiowu Small         60
+                                                                                                                  Kobiowu Medium        61     Other (specify)   900
+                                                                                                                  Kobiowu Large         62
+
+                                                                                                                  Bowl Small            70
+                                                                                                                  Bowl Medium           71
+                                                                                                                  Bowl Large            72
+
+
+
+
+                                   Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                                   Agriculture Questionnaire                                                                           41
+                                            PRODUCTION UNIT & CROP CODES
+
+                                               CROP PRODUCTION UNIT CODES
+
+UNIT                                        CODE                           UNIT                                  CODE
+Kilograms (Kg)                                1                            Bunch Small                            100
+Grams (g)                                     2                            Bunch Medium                           101
+Litres (l)                                    3                            Bunch Large                            102
+Centilitres (cl)                              4
+                                                                           Stalk Small                           110
+Bin/basket                                    10                           Stalk Medium                          111
+Paint Rubber                                  11                           Stalk Large                           112
+Milk cup                                      12
+Cigarette cup                                 13                           Packet/sachet Small                   120
+Tin                                           14                           Packet/sachet Medium                  121
+                                                                           Packet/sachet Large                   122
+Congo small                                   20
+Congo large                                   21                           Sack/Bag Small                        130
+                                                                           Sack/Bag Medium                       131
+Mudu Small                                    30                           Sack/Bag Large                        132
+Mudu Large                                    31
+                                                                           Basket Small                          140
+Derica Small                                  40                           Basket Medium                         141
+Derica Medium                                 41                           Basket Large                          142
+Derica Large                                  42
+Derica Very Large                             43                           Basin Small                           150
+                                                                           Basin Medium                          151
+Tiya Small                                    50                           Basin Large                           152
+Tiya Medium                                   51
+Tiya Large                                    52                           Bundle Small                          160
+                                                                           Bundle Medium                         161
+Kobiowu Small                                 60                           Bundle Large                          162
+Kobiowu Medium                                61
+Kobiowu Large                                 62                           Wheelbarrow                           170
+                                                                           Pick-up                               180
+Bowl Small                                    70
+Bowl Medium                                   71                           Jerry can/rubber 10 Litres            190
+Bowl Large                                    72                           Jerry can/rubber 20 Litres            191
+                                                                           Jerry can/rubber 25 Litres            192
+Piece Small                                   80                           Jerry can/rubber 50 Litres            193
+Piece Medium                                  81
+Piece Large                                   82                           Other (specify)                       900
+
+Heap Small                                    90
+Heap Medium                                   91
+Heap Large                                    92
+
+
+
+
+                    Nigeria General Household Survey-Panel (GHS-Panel), Wave 5 (2023/2024), Post-Harvest Visit
+                                                    Agriculture Questionnaire                                           42
+

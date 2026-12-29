@@ -1,5 +1,6 @@
 
 import {
+  BadGatewayException,
   Injectable,
   Logger,
   ServiceUnavailableException,
@@ -7,6 +8,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../prisma/prisma.service';
+import { CropYieldDto } from './dto/crop-yield.dto';
 
 @Injectable()
 export class AiService {
@@ -74,6 +76,70 @@ export class AiService {
     });
 
     return farms;
+  }
+
+  async predictCropYield(dto: CropYieldDto) {
+    const baseUrl = (
+      this.config.get<string>('ML_SERVICE_URL') ??
+      'http://127.0.0.1:8001'
+    ).replace(/\/+$/, '');
+
+    let response: Response;
+
+    try {
+      response = await fetch(`${baseUrl}/predict/crop-yield`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(dto),
+        signal: AbortSignal.timeout(15_000),
+      });
+    } catch (error) {
+      this.logger.error(
+        `Could not reach the crop-yield ML service: ${
+          error instanceof Error ? error.message : 'Unknown error'
+        }`,
+      );
+
+      throw new ServiceUnavailableException(
+        'The crop-yield prediction service is temporarily unavailable. Please try again.',
+      );
+    }
+
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      this.logger.error(
+        `Crop-yield ML service returned HTTP ${response.status}.`,
+      );
+
+      if (response.status === 503) {
+        throw new ServiceUnavailableException(
+          'The crop-yield model is currently unavailable.',
+        );
+      }
+
+      throw new BadGatewayException(
+        'The crop-yield prediction service could not process the request.',
+      );
+    }
+
+    if (
+      !result ||
+      typeof result !== 'object' ||
+      Array.isArray(result)
+    ) {
+      throw new BadGatewayException(
+        'The crop-yield prediction service returned an invalid response.',
+      );
+    }
+
+    return {
+      success: true,
+      prediction: result,
+    };
   }
 
   private readonly instructions = `

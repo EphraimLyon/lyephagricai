@@ -1,10 +1,12 @@
 
 fastapi[standard]
 pandas
-numpys
+numpy
 scikit-learn
 joblib
 pydantic
 sqlalchemy
 psycopg[binary]
 python-dotenv
+scipy
+pyreadstat

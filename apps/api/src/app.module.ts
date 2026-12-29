@@ -33,7 +33,6 @@ import { AiModule } from './ai/ai.module';
     MarketplaceModule,
     PaymentsModule,
     DisputesModule,
-    ConfigModule.forRoot({ isGlobal: true }),
     ScheduleModule.forRoot()
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
