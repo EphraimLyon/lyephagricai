@@ -16,6 +16,7 @@ import {
 import { JwtAuthGuard } from '../common/jwt-auth.guard';
 import { ChatDto } from './dto/chat.dto';
 import { CropYieldDto } from './dto/crop-yield.dto';
+import { GhsWave5CropYieldDto } from './dto/ghs-wave5-crop-yield.dto';
 import { AiService } from './ai.service';
 
 @ApiTags('AI Assistant')
@@ -52,4 +53,16 @@ export class AiController {
   ) {
     return this.aiService.predictCropYield(dto);
   }
+
+  @Post('ghs-wave5/crop-yield/predict')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Predict experimental crop yield using the GHS Wave 5 model',
+  })
+  async predictGhsWave5CropYield(
+    @Body() dto: GhsWave5CropYieldDto,
+  ) {
+    return this.aiService.predictGhsWave5CropYield(dto);
+  }
+
 }

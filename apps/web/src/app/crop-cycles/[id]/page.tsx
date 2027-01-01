@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api, num, str } from '@/lib/api';
 import Link from 'next/link';
+import GhsWave5Predictor from '@/components/GhsWave5Predictor';
 import {
   Alert,
   AppShell,
@@ -179,6 +180,7 @@ export default function CropCyclePage({ params }: { params: { id: string } }) {
           />
         </div>
       </Card>
+      <GhsWave5Predictor farmId={farm.id} plotId={cycle.plotId} />
       {cycle.status === 'HARVESTED' && (cycle.yieldQuantity ?? 0) > 0 && (
         <Card className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">

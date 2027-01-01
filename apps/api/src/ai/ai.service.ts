@@ -9,6 +9,7 @@ import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../prisma/prisma.service';
 import { CropYieldDto } from './dto/crop-yield.dto';
+import { GhsWave5CropYieldDto } from './dto/ghs-wave5-crop-yield.dto';
 
 @Injectable()
 export class AiService {
@@ -133,6 +134,78 @@ export class AiService {
     ) {
       throw new BadGatewayException(
         'The crop-yield prediction service returned an invalid response.',
+      );
+    }
+
+    return {
+      success: true,
+      prediction: result,
+    };
+  }
+
+  async predictGhsWave5CropYield(dto: GhsWave5CropYieldDto) {
+    const baseUrl = (
+      this.config.get<string>('ML_SERVICE_URL') ??
+      'http://127.0.0.1:8001'
+    ).replace(/\/+$/, '');
+
+    let response: Response;
+
+    try {
+      response = await fetch(
+        `${baseUrl}/predict/ghs-wave5/crop-yield`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(dto),
+          signal: AbortSignal.timeout(15_000),
+        },
+      );
+    } catch (error) {
+      this.logger.error(
+        `Could not reach the GHS Wave 5 ML service: ${
+          error instanceof Error ? error.message : 'Unknown error'
+        }`,
+      );
+
+      throw new ServiceUnavailableException(
+        'The GHS Wave 5 prediction service is temporarily unavailable.',
+      );
+    }
+
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      if (response.status === 503) {
+        throw new ServiceUnavailableException(
+          'The experimental GHS Wave 5 model is currently unavailable.',
+        );
+      }
+
+      if (response.status === 422) {
+        throw new BadGatewayException(
+          typeof result?.detail === 'string'
+            ? result.detail
+            : 'The supplied GHS category is not supported by this model.',
+        );
+      }
+
+      throw new BadGatewayException(
+        'The GHS Wave 5 prediction service could not process the request.',
+      );
+    }
+
+    if (
+      !result ||
+      typeof result !== 'object' ||
+      Array.isArray(result) ||
+      typeof result.predicted_yield_kg_per_hectare !== 'number'
+    ) {
+      throw new BadGatewayException(
+        'The GHS Wave 5 service returned an invalid prediction response.',
       );
     }
 
